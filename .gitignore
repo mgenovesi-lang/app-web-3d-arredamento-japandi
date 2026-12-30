@@ -1,0 +1,18 @@
+# scaricati o generati dagli script in sorgenti/
+sorgenti/assets/
+sorgenti/art/
+sorgenti/exr/
+sorgenti/tiles/
+sorgenti/out/
+sorgenti/house.blend*
+sorgenti/t.blend*
+sorgenti/geo.json
+sorgenti/geo.npz
+sorgenti/walls.json
+__pycache__/
+*.log
+# ambienti, pacchetti e segreti
+env/
+.venv/
+node_modules/
+.env*

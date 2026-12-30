@@ -1,0 +1,90 @@
+"""merge lighting pano (A) with 6 detail faces (B) -> graded webp cube faces day/evening"""
+from comb import *
+import subprocess
+FACES=dict(px=((1,0,0),(0,0,-1),(0,1,0)),nx=((-1,0,0),(0,0,1),(0,1,0)),py=((0,1,0),(1,0,0),(0,0,-1)),ny=((0,-1,0),(1,0,0),(0,0,1)),pz=((0,0,1),(1,0,0),(0,1,0)),nz=((0,0,-1),(-1,0,0),(0,1,0)))
+OV=32; EPS=.03
+@njit(parallel=True,fastmath=True,cache=True)
+def jbf(E,aL,nL,zL,MX,MY,aH,nH,zH,out):
+    h,w,c=E.shape; H,W,_=out.shape
+    for Y in prange(H):
+        for X in range(W):
+            fy=MY[Y,X]; fx=MX[Y,X]; y0=int(np.floor(fy)); x0=int(np.floor(fx)); ws=1e-12; acc=np.zeros(c,np.float32); lz=np.log(zH[Y,X]+1e-3)
+            for j in range(-1,3):
+                yy=min(max(y0+j,0),h-1); dy=fy-(y0+j)
+                for i in range(-1,3):
+                    xx=(x0+i)%w; dx=fx-(x0+i); dn=0.;da=0.
+                    for k in range(3): dn+=(nL[yy,xx,k]-nH[Y,X,k])**2; da+=(aL[yy,xx,k]-aH[Y,X,k])**2
+                    dz=np.log(zL[yy,xx]+1e-3)-lz; g=np.exp(-(dx*dx+dy*dy)*.9)
+                    q=g*(np.exp(-dn*9.-da*14.-dz*dz*500.)+1e-6); ws+=q
+                    for k in range(c): acc[k]+=q*E[yy,xx,k]
+            for k in range(c): out[Y,X,k]=acc[k]/ws
+    return out
+def dirs(k,N):
+    f,r,u=[np.array(v,np.float32) for v in FACES[k]]; a=((np.arange(N)+.5)/N*2-1)*N/(N-2*OV); U,V=np.meshgrid(a,a); U=U.astype(np.float32);V=V.astype(np.float32)
+    return f+U[...,None]*r-V[...,None]*u
+def lowmap(d,W,H):
+    th=np.arctan2(d[...,1],d[...,0]); ph=np.arctan2(d[...,2],np.hypot(d[...,0],d[...,1]))
+    return ((-(th-np.pi/2)/(2*np.pi)+.5)%1*W-.5).astype(np.float32),((.5-ph/np.pi)*H-.5).astype(np.float32)
+def kabsch(P,Q):  # R minimizing |P R - Q|
+    U,_,Vt=np.linalg.svd(P.T@Q); return (U@Vt).astype(np.float32)
+def node(name):
+    t=time.time(); A=load(S+f'exr/{name}_A.exr'); aA=np.clip(F(A['Denoising Albedo']),0,1); nA=np.clip(F(A['N']),-1,1); env=F(A['Environment']); em=F(A['Emission'])
+    aAd=denoise(aA,quality='high'); d=denoise(np.maximum(F(A['Combined_day'])-env,0),albedo=aA,normal=nA,hdr=True); l=denoise(np.maximum(F(A['Combined_lamp'])-em,0),albedo=aA,normal=nA,hdr=True)
+    zA=np.minimum(A['Denoising Depth.Z'],60).astype(np.float32); E=np.concatenate([d/(aAd+EPS),l/(aAd+EPS)],-1).astype(np.float32); h,w=zA.shape
+    G=stats(d,l+em,env); out={}
+    for k in FACES:
+        b=load(S+f'exr/{name}_{k}.exr'); g=lambda a:np.ascontiguousarray(a[:,::-1])
+        aB=g(np.clip(F(b['Denoising Albedo']),0,1)); nB=g(np.clip(F(b['N']),-1,1)); zB=g(np.minimum(b['Denoising Depth.Z'],60).astype(np.float32)); eB=g(F(b['Emission'])); vB=g(F(b['Environment'])); vB=denoise(np.maximum(vB,0),albedo=aB,hdr=True) if vB.max()>0 else vB; N=aB.shape[0]
+        mx,my=lowmap(dirs(k,N),w,h); ss=slice(8,None,23); nl=cv2.remap(nA,mx[ss,ss],my[ss,ss],cv2.INTER_NEAREST,borderMode=cv2.BORDER_WRAP).reshape(-1,3); nh=nB[ss,ss].reshape(-1,3)
+        ok=(np.linalg.norm(nl,axis=1)>.95)&(np.linalg.norm(nh,axis=1)>.95); R=kabsch(nh[ok],nl[ok]); 
+        for _ in range(4): e=np.linalg.norm(nh@R-nl,axis=1); o2=ok&(e<max(.2,np.median(e[ok])*2)); R=kabsch(nh[o2],nl[o2])
+        nB=(nB.reshape(-1,3)@R).reshape(nB.shape).astype(np.float32)
+        aBd=denoise(aB,albedo=aB,normal=np.clip(nB,-1,1),quality='high') if DN else aB
+        o=np.zeros((N,N,6),np.float32); jbf(E,aAd,nA,zA,mx,my,aBd,nB,zB,o)
+        D=np.maximum(o[...,:3]*(aBd+EPS),0); L=np.maximum(o[...,3:]*(aBd+EPS),0)+eB
+        c=slice(OV,N-OV); out[k]=[im[c,c] for im in finish(D,L,vB,G)]
+        if k=='px': print(name,'fit',round(float(np.median(np.linalg.norm(nh@R-nl,axis=1)[ok])),3),'e',[round(float(v),2) for v in G['e']])
+    print(name,'tiles',round(time.time()-t,1),flush=True); return out
+DN=True
+def stats(D,L,V):
+    day=D*WBI+L*KL*np.array([.94,1.0,1.08],np.float32); e,g=expo(day+V*.02,.52,.82,2.2,18); ev=D*np.array([.010,.016,.034],np.float32)+L; e2,g2=expo(ev,.22,.75,.3,6)
+    return dict(e=(e,g,e2,g2),w1=awb(day*e,.42),w2=awb(ev*e2,.22),ex=min(1.,.55+.45*e/9)*KE)
+def finish(D,L,V,G):
+    e,_,e2,_=G['e']; nt=np.array([.010,.016,.034],np.float32)
+    day=(D*WBI+L*KL*np.array([.94,1.0,1.08],np.float32))*e*G['w1']; ev=(D*nt+L)*e2*G['w2']
+    r=[agx((day+V*G['ex'])*WBD,1.2,1.12),agx((ev+V*nt*min(e2,1.6))*WBE,1.2,1.08)]
+    o=[]
+    for x in r:
+        x=x.astype(np.float32); bl=cv2.GaussianBlur(x,(0,0),1.1); o.append(u8(np.clip(x+(x-bl)*.45,0,1)))
+    return o
+def save(name,out,q=85):
+    from PIL import Image
+    n=name.split('_')[1]; os.makedirs(S+'tiles',exist_ok=True); tot=0
+    for k,(a,b) in out.items():
+        for m,im in (('d',a),('e',b)):
+            if im.shape[0]!=2048: im=cv2.resize(im,(2048,2048),interpolation=cv2.INTER_CUBIC)
+            p=S+f'tiles/{m}-{n}-{k}.webp'; Image.fromarray(im).save(p,quality=q,method=5); tot+=os.path.getsize(p)
+            lo=cv2.resize(im,(256,256),interpolation=cv2.INTER_AREA); cv2.imwrite(S+f'tiles/lo-{m}-{n}-{k}.png',lo[...,::-1])
+    print(name,'MB',round(tot/1e6,2),flush=True)
+def view(out,yaw,pitch,fov,w,h,i=0):
+    f=w/2/np.tan(np.radians(fov/2)); u,v=np.meshgrid(np.arange(w)-w/2+.5,h/2-.5-np.arange(h)); p=np.radians(pitch); yw=np.radians(yaw)
+    X=f*np.ones_like(u); Z=v*np.cos(p)+X*np.sin(p); X=X*np.cos(p)-v*np.sin(p); Y=-u; x=X*np.cos(yw)-Y*np.sin(yw); y=X*np.sin(yw)+Y*np.cos(yw); P=np.stack([x,y,Z],-1); R=np.zeros((h,w,3),np.uint8)
+    for k,(ff,r,uu) in FACES.items():
+        m=P@np.array(ff,float); a=P@np.array(r,float)/np.maximum(m,1e-9); b=-(P@np.array(uu,float))/np.maximum(m,1e-9); M=(m>0)&(abs(a)<=1)&(abs(b)<=1); N=out[k][i].shape[0]
+        im=cv2.remap(out[k][i],((a+1)/2*N-.5).astype(np.float32),((b+1)/2*N-.5).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); R[M]=im[M]
+    return R
+if __name__=='__main__':
+    if sys.argv[1]=='watch':
+        import percorsi; sys.path.insert(0,percorsi.H); import nodes; todo=list(nodes.N)
+        while todo:
+            for n in list(todo):
+                b=S+f'exr/f_{n}'
+                if os.path.exists(b+'.tiled'): todo.remove(n)
+                elif os.path.exists(b+'.done'):
+                    try: o=node('f_'+n); save('f_'+n,o); cv2.imwrite(S+f'out/v_{n}.jpg',np.concatenate([np.concatenate([view(o,y,-8,90,700,525,i) for y in (0,90,180,270)],1) for i in (0,1)],0)[...,::-1],[1,88])
+                    except Exception as e: print('ERR',n,repr(e),flush=True); time.sleep(5); continue
+                    open(b+'.tiled','w').write('1'); [os.remove(b+x) for x in ['_A.exr','.done']+[f'_{k}.exr' for k in FACES]]; todo.remove(n)
+            time.sleep(2)
+        print('ALL DONE')
+    else:
+        n=sys.argv[1]; o=node(n); save(n,o); y,p,f=map(float,sys.argv[2:5]); a=[view(o,y,p,f,1400,900,i) for i in (0,1)]; cv2.imwrite(S+f'out/{n}_v.jpg',np.concatenate(a,0)[...,::-1],[1,93])
