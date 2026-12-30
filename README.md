@@ -4,7 +4,9 @@ Tour 3D fotorealistico di una casa con studio professionale, arredata in stile j
 
 ## Aprire l'app
 
-È un sito statico, senza niente da compilare. Serve un piccolo server locale, perché i file non si caricano aprendo `index.html` con un doppio clic:
+Online: https://mgenovesi-lang.github.io/app-web-3d-arredamento-japandi/ (GitHub Pages, si aggiorna a ogni push su `main`).
+
+Sul proprio computer: è un sito statico, senza niente da compilare. Serve un piccolo server locale, perché i file non si caricano aprendo `index.html` con un doppio clic:
 
 ```
 python3 -m http.server 8000
