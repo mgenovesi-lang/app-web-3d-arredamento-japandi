@@ -26,7 +26,7 @@ Poi si apre http://localhost:8000. Serve un browser con WebGL 2.
 ```
 cd sorgenti
 python dl.py                                  # modelli e texture
-python art.py && python art2.py && python art3.py   # quadri e poster (servono i font Inter e DejaVu)
+python art.py && python art2.py && python art3.py && python art4.py   # quadri, poster e ricami (servono i font Inter e DejaVu)
 cd house
 python scene.py                               # costruisce la scena
 python exportgeo.py                           # geometria per camminare
@@ -36,7 +36,7 @@ python tiles.py watch                         # prepara le immagini, finisce qua
 python gains.py && python pack.py             # allinea le luci e copia tutto nell'app
 ```
 
-- Gli arredi sono in `house/rooms.py`, una funzione per stanza; muri, porte e finestre in `house/shell.py`; i punti di vista in `house/nodes.py` e in cima ad `app.js`.
+- Gli arredi sono in `house/rooms.py`, una funzione per stanza (macchina da ricamo, iMac e mobili della neonata in `house/nuovi.py`); muri, porte e finestre in `house/shell.py`; i punti di vista in `house/nodes.py` e in cima ad `app.js`.
 - Per la pianta: `house/planrender.py`, poi `planimg.py` e `planpost.py`.
 - Con la variabile `CASA_LAVORO` si sceglie un'altra cartella per i file pesanti.
 - Le prove sono in `sorgenti/test/` e usano Playwright, per esempio `node e2e.js st1 '#studio' sedute`.

@@ -72,7 +72,7 @@ def build_shell():
     wall((14.45,7.85),(14.45,5.05),-.0001+ -.34*-1,W,ops=[(7.85-6.98,7.85-6.04,0,DH)],name='w_atrE')
     # interior
     wall((0,3.15),(3.87,3.15),.1,W,ops=[(2.72,3.52,0,DH)],name='w_studioN')
-    wall((2.6,3.25),(2.6,5.6),.12,W,ops=[(.7,1.45,0,DH)],name='w_bimboE')
+    wall((2.6,3.25),(2.6,5.6),.12,W,ops=[(.7,1.45,0,DH)],name='w_neonataE')
     wall((3.87,0),(3.87,4.33),.1,W,name='w_st_cam')
     wall((3.77,4.33),(10.87,4.33),.1,W,ops=[(5.85-3.77,6.65-3.77,0,DH),(9.66-3.77,10.46-3.77,0,DH)],name='w_corrS')
     wall((7.65,0),(7.65,4.33),.1,W,name='w_cam_sal')
@@ -105,7 +105,7 @@ def build_shell():
     with sframe(): window(1.19,2.39,.9,2.5,.3); window(-1.48,-.36,.98,2.5,.3)
     # doors
     with at(0,3.15): doorway(2.72,3.52,.1,hinge=1,side=-1,ang=88)          # studio, opens into studio
-    with at(2.6,3.25,0,90): doorway(.7,1.45,.12,leaf=None)       # bimbo opens into room
+    with at(2.6,3.25,0,90): doorway(.7,1.45,.12,leaf=None)       # neonata: opens into room
     with at(3.77,4.33): doorway(5.85-3.77,6.65-3.77,.1,hinge=1,side=-1,ang=87); doorway(9.66-3.77,10.46-3.77,.1,leaf=None)
     with at(8.98,5.6): doorway(.77,1.52,.12,leaf=None)
     with at(11.02,4.43,0,90): doorway(.17,.97,.32,hinge=0,side=-1,ang=84,m=oak)     # home entrance, opens to waiting room side
@@ -159,7 +159,7 @@ def portals():
         o=light('AREA',x,y,z,1,'#ffffff',w,h,rx=90,r=r,lg='day',name='portal'); o.data.cycles.is_portal=True; o['room']=room
     # area light looks along -Z local; rx=90 -> looks +y
     P(1.30,-.36,1.7,1.4,1.65,0,'studio'); P(5.285,-.36,1.7,1.45,1.65,0,'camera'); P(9.44,-.36,1.25,1.45,2.55,0,'salotto')
-    P(-.36,4.675,1.7,1.12,1.65,-90,'bimbo'); P(8.62,7.055,1.85,1.12,1.25,-90,'bagno')
+    P(-.36,4.675,1.7,1.12,1.65,-90,'neonata'); P(8.62,7.055,1.85,1.12,1.25,-90,'bagno')
     with sframe(): P(1.79,-.32,1.7,1.25,1.65,0,'sedute'); P(-.92,-.32,1.74,1.16,1.56,0,'cucina')
 def world(sun=7.0,sky=1.0,rot=140,elev=33,az=237):
     s=bpy.context.scene; w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; nt=w.node_tree; nt.nodes.clear(); N=nt.nodes.new; L=nt.links.new

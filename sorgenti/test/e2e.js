@@ -15,7 +15,7 @@ await p.touchscreen.tap(195,520);await p.waitForTimeout(300);s2=await st();const
 // light
 await p.click('#eve');await p.waitForFunction(()=>casa.S.mode==='e'&&!casa.S.fade,null,{timeout:20000});await p.waitForTimeout(1500);await p.screenshot({path:'../out/e3.png'});ok('evening',(await st()).m==='e');await p.click('#day');await p.waitForFunction(()=>casa.S.mode==='d'&&!casa.S.fade,null,{timeout:20000});
 // plan
-await p.click('#map');await p.waitForTimeout(200);await p.screenshot({path:'../out/e4.png'});await p.click('#big button[data-r='+(process.argv[4]||'bimbo')+']');await p.waitForTimeout(300);await rest();await p.waitForTimeout(1500);s2=await st();ok('plan jump',s2.h==='#'+(process.argv[4]||'bimbo'),JSON.stringify(s2));
+await p.click('#map');await p.waitForTimeout(200);await p.screenshot({path:'../out/e4.png'});await p.click('#big button[data-r='+(process.argv[4]||'neonata')+']');await p.waitForTimeout(300);await rest();await p.waitForTimeout(1500);s2=await st();ok('plan jump',s2.h==='#'+(process.argv[4]||'neonata'),JSON.stringify(s2));
 // room text
 await p.click('#room');ok('room text',await p.isVisible('#rd'));await p.waitForTimeout(400);await p.screenshot({path:'../out/e5.png'});await p.click('#room');
 // hold walk
