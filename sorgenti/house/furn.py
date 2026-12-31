@@ -20,19 +20,23 @@ def drape(name,m,th=.03,sub=1,puff=0):
             if v.normal.z>.5: v.co.z+=puff*(.5+.8*noise.noise(v.co*3.2)+.4*noise.noise(v.co*8))
     me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.shade_smooth(); me.materials.append(m); o=link(me,name)
     s=o.modifiers.new('s','SOLIDIFY'); s.thickness=th; s.offset=1; u=o.modifiers.new('u','SUBSURF'); u.levels=u.render_levels=sub; return o
-def pic(x,y,z,r,w,h,im,fr=None,pas=.06,d=.03,ft=.018):
-    """framed picture: back on wall (local y=0), looking towards -y; z=centre"""
-    fr=fr or g('oak')
+def pic(x,y,z,r,w,h,im,fr=None,pas=.06,d=.046,ft=.024):
+    """quadro a cassetta: dietro sul muro (y=0 locale), guarda verso -y, z=centro; cornice profonda d, passe-partout spesso con lo smusso, stampa incassata"""
+    fr=fr or g('oak'); p=mat('pass','#f1ece1',.9); ps=mat('pass2','#fbf8f0',.9)
     with at(x,y,z,r):
-        W,H=w/2,h/2
-        boxes([(-W,-d,-H,-W+ft,0,H),(W-ft,-d,-H,W,0,H),(-W,-d,H-ft,W,0,H),(-W,-d,-H,W,0,-H+ft)],fr,bev=.0015,name='frame')
-        quad([(-W+ft,-.012,-H+ft),(W-ft,-.012,-H+ft),(W-ft,-.012,H-ft),(-W+ft,-.012,H-ft)],mat('pass','#f1ece1',.9),name='pas')
-        a,b=W-ft-pas,H-ft-pas
-        quad([(-a,-.0135,-b),(a,-.0135,-b),(a,-.0135,b),(-a,-.0135,b)],imat('i_'+im,A(im),.75),name='art')
-def slats(L,z0,z1,m=None,pitch=.05,w=.03,d=.024,back=True):
+        W,H=w/2,h/2; ym=-d+(.013 if d>.03 else .008); ya=ym+(.007 if pas>.004 else 0)
+        boxes([(-W,-d,-H,-W+ft,0,H),(W-ft,-d,-H,W,0,H),(-W+.0005,-d+.0006,H-ft,W-.0005,0,H-.0004),(-W+.0005,-d+.0006,-H+.0004,W-.0005,0,-H+ft)],fr,bev=.003,seg=3,name='frame')
+        a,b=W-ft-pas,H-ft-pas; A_,B_=W-ft*.6,H-ft*.6
+        if pas>.004:
+            s=.005; R4=lambda u,v,y_:[(-u,y_,-v),(u,y_,-v),(u,y_,v),(-u,y_,v)]; E=R4(A_,B_,ym); I=R4(a+s,b+s,ym); F_=R4(a,b,ya)
+            for i in range(4): k=(i+1)%4; quad([E[i],E[k],I[k],I[i]],p,name='pas'); quad([I[i],I[k],F_[k],F_[i]],ps,name='pas')
+        else: a,b=A_,B_; 
+        u,v=((W-ft-pas),(H-ft-pas)); eu,ev=(a-u)/(2*u),(b-v)/(2*v)
+        quad([(-a,ya,-b),(a,ya,-b),(a,ya,b),(-a,ya,b)],imat('i_'+im,A(im),.75),name='art',uv=((-eu,-ev),(1+eu,-ev),(1+eu,1+ev),(-eu,1+ev)))
+def slats(L,z0,z1,m=None,pitch=.05,w=.03,d=.034,back=True):
     m=m or g('oak'); n=int(L/pitch); p=L/n
     if back: box(0,-.006,z0,L,0,z1,mat('felt','#1b1917',.95),bev=0)
-    boxes([(i*p+(p-w)/2,-.006-d,z0,i*p+(p+w)/2,-.005,z1) for i in range(n)],m,bev=.002,axis=2,name='slats')
+    boxes([(i*p+(p-w)/2,-.006-d,z0,i*p+(p+w)/2,-.005,z1) for i in range(n)],m,bev=.003,seg=2,axis=2,name='slats')
 def akari(x,y,z,r=.3,sq=.85,power=40,cord=True,ribs=True,wood=True):
     pr=[]; n=26
     for i in range(n*4+1):
@@ -70,17 +74,18 @@ def spot(x,y,p=22,z=3.2,ang=95):
 def pot(x,y,r,h,m,plant=None,z=0):
     lathe([(0,0),(r*.72,0),(r*.8,.01),(r,h-.015),(r,h),(r-.02,h),(r-.025,h-.05),(0,h-.05)],m,x,y,name='pot') if z==0 else None
     lathe([(0,h-.055),(r-.026,h-.05)],mat('soil','#2a1f18',.98,bump=1,bscale=90),x,y,name='soil')
-def rug(x0,y0,x1,y1,m,th=.012,rnd=False,fringe=False,border=None):
+def rug(x0,y0,x1,y1,m,th=.024,rnd=False,fringe=False,border=None):
+    """tappeto spesso th, con il bordo stondato"""
     if rnd: 
-        cx,cy=(x0+x1)/2,(y0+y1)/2; r=(x1-x0)/2; lathe([(0,0),(r-.004,0),(r,th*.5),(r-.006,th),(0,th)],m,cx,cy,seg=72,name='rug')
+        cx,cy=(x0+x1)/2,(y0+y1)/2; r=(x1-x0)/2; q=th/2; lathe([(0,0),(r-q*.6,0)]+[(r-q+q*math.cos(a),q+q*math.sin(a)) for a in [math.radians(-60+150*i/8) for i in range(9)]]+[(0,th)],m,cx,cy,seg=96,name='rug',ang=60)
     else:
-        box(x0,y0,.001,x1,y1,th,m,bev=.005,seg=2,name='rug')
-        if border: boxes([(x0+.09,y0+.09,th-.003,x1-.09,y0+.11,th+.0012),(x0+.09,y1-.11,th-.003,x1-.09,y1-.09,th+.0012),(x0+.09,y0+.09,th-.003,x0+.11,y1-.09,th+.0012),(x1-.11,y0+.09,th-.003,x1-.09,y1-.09,th+.0012)],border,bev=0)
+        box(x0,y0,.001,x1,y1,th,m,bev=th*.42,seg=4,name='rug')
+        if border: boxes([(x0+.09,y0+.09,th-.003,x1-.09,y0+.11,th+.0030),(x0+.09,y1-.11,th-.003,x1-.09,y1-.09,th+.0030),(x0+.09,y0+.09,th-.003,x0+.11,y1-.09,th+.0030),(x1-.11,y0+.09,th-.003,x1-.09,y1-.09,th+.0030)],border,bev=.0012)
         if fringe:
             L=[]
             for i in range(int((y1-y0)/.012)): 
                 yy=y0+i*.012+.004
-                for xx,s in ((x0,-1),(x1,1)): l_=.05+R.random()*.012; L.append((min(xx,xx+s*l_),yy,.001,max(xx,xx+s*l_),yy+.005,.004))
+                for xx,s in ((x0,-1),(x1,1)): l_=.05+R.random()*.012; L.append((min(xx,xx+s*l_),yy,.001,max(xx,xx+s*l_),yy+.006,.007))
             boxes(L,g('linenw'),bev=0,name='fringe')
 def sofa(w,d=.95,m=None,seats=2,sh=.43,arm=.12):
     """back against y=0, faces -y, x 0..w"""
@@ -95,7 +100,7 @@ def sofa(w,d=.95,m=None,seats=2,sh=.43,arm=.12):
         x=arm+i*sw; soft(x+.004,-d+.02,.20,x+sw-.004,-.18,sh,m,r=.055,puff=.022)
         with at(x+sw/2,-.255,sh+.215,0,rx=-13): soft(-sw/2+.012,-.085,-.215,sw/2-.012,.085,.225,m,r=.075,puff=.03)
 def cush(x,y,z,r,rx,m,w=.46,h=.46,t=.17):
-    with at(x,y,z,r,rx=rx): pillow(w,h,t,m)
+    with at(x,y,z,r,rx=rx): pillow(w,h,t*1.12,m)
 def chair(x,y,r,seat=None,wood=None):
     """round-back dining chair, faces -y"""
     w=wood or g('oak'); s=seat or tmat('cord','hessian_230',.35,gray=True,val=1.6,tint='#d9c19a',nor=1.5)
@@ -110,9 +115,9 @@ def chair(x,y,r,seat=None,wood=None):
         soft(-.205,-.19,.425,.205,.19,.452,s,r=.012,puff=-.008)
         boxes([(-.05+i*.04,.222,.44,-.03+i*.04,.232,.725) for i in range(3)],w,axis=2)
 def rtable(x,y,d,h,m=None,legs=3,th=.03):
-    m=m or g('oak'); r=d/2
+    m=m or g('oak'); r=d/2; th*=1.4; q=min(.010,th*.3)
     with at(x,y):
-        lathe([(0,h-th),(r-.03,h-th),(r-.004,h-th*.45),(r,h-.006),(r-.006,h),(0,h)],m,seg=96,name='top')
+        lathe([(0,h-th),(r-.022,h-th),(r-.004,h-th*.55)]+[(r-q+q*math.cos(a),h-q+q*math.sin(a)) for a in [math.pi/2*i/5 for i in range(6)]]+[(0,h)],m,seg=96,name='top')
         for i in range(legs):
             a=2*math.pi*i/legs+.5; c,s=math.cos(a),math.sin(a); tube([(c*r*.72,s*r*.72,0),(c*r*.55,s*r*.55,h-th)],.020,m,seg=16)
         lathe([(0,h-th-.03),(r*.62,h-th-.03),(r*.62,h-th),(0,h-th)],m,seg=48)
@@ -173,7 +178,7 @@ def games(x,y,z,ids,w=.29,d=.29,t=.068):
             q=[(-ww/2+.002,-d/2-.0006,.002),(ww/2-.002,-d/2-.0006,.002),(ww/2-.002,-d/2-.0006,tt-.002),(-ww/2+.002,-d/2-.0006,tt-.002)]; quad(q,imat(f'g{i}',A(f'g_{i:02d}'),.4),name='gface')
         z+=tt+.0005
     return z
-def shelf(w,h,d,cols,rows,m=None,back=None,th=.022,z0=.0,plinth=.06,widths=None,heights=None):
+def shelf(w,h,d,cols,rows,m=None,back=None,th=.028,z0=.0,plinth=.06,widths=None,heights=None):
     """returns list of cells [(x0,x1,z0,z1)] row-major from bottom; back y=0"""
     m=m or g('oak'); L=[(0,-d,z0,th,0,z0+h),(w-th,-d,z0,w,0,z0+h),(0,-d,z0+h-th,w,0,z0+h)]
     if plinth: L.append((th,-d+.03,z0,w-th,0,z0+plinth))
@@ -182,9 +187,9 @@ def shelf(w,h,d,cols,rows,m=None,back=None,th=.022,z0=.0,plinth=.06,widths=None,
     for q in wd: xs.append(xs[-1]+IW*q/sum(wd)+th)
     zs=[z0+plinth+th]
     for q in hd: zs.append(zs[-1]+IH*q/sum(hd)+th)
-    for i in range(1,cols): L.append((xs[i]-th,-d+.002,z0+plinth,xs[i],0,z0+h-th))
-    for j in range(0,rows): L.append((th,-d+.002,zs[j]-th,w-th,0,zs[j]))
-    boxes(L,m,bev=.0015,name='shelf'); box(th,-.008,z0+plinth,w-th,0,z0+h,back or m,bev=0,axis=2)
+    for i in range(1,cols): L.append((xs[i]-th,-d+.004,z0+plinth,xs[i],0,z0+h-th))
+    for j in range(0,rows): L.append((th,-d+.010,zs[j]-th,w-th,0,zs[j]))
+    boxes(L,m,bev=.0025,seg=2,name='shelf'); box(th,-.008,z0+plinth,w-th,0,z0+h,back or m,bev=0,axis=2)
     return [[(xs[i],xs[i+1]-th,zs[j],zs[j+1]-th) for i in range(cols)] for j in range(rows)]
 def loft(secs,m,seg=56,n=2.6,cap=True,name='loft'):
     """secs: (cx,cy,a,b,z[,n])"""

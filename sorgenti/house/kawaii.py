@@ -160,13 +160,13 @@ def poltronaorso(x,y,r=0,c='#cfa67c'):
         P=[(.300*math.cos(a),.02+.275*math.sin(a),.43+.07*max(0,math.sin(a))) for a in [math.radians(-32+t*244/18) for t in range(19)]]; tube(P,.092,m,seg=26,smooth_curve=True); [pal(*p,.094,.094,.092,m) for p in (P[0],P[-1])]
         with at(0,.265,.40,0,rx=-7): S=corpo(.305,.105,.47,m,k=.8,n=2.6); viso(S,.300,.105,'w',.021)
         for q in (-1,1): pal(q*.225,.30,.880,.085,.050,.085,m); pal(q*.225,.262,.880,.050,.025,.050,l)
-def tappetofiore(cx,cy,a,b,m,n=8,th=.018,k=.11,centro=None,r=0):
+def tappetofiore(cx,cy,a,b,m,n=8,th=.028,k=.11,centro=None,r=0):
     """tappeto a petali (o a nuvola, con pochi lobi)"""
     P=[]
     for i in range(n*14): t=2*math.pi*i/(n*14); q=1-k+k*1.6*abs(math.sin(n*t/2))**.75; P.append((a*q*math.cos(t),b*q*math.sin(t)))
-    bm=bmesh.new(); l=bm.loops.layers.uv.verify(); f0=.010
+    bm=bmesh.new(); l=bm.loops.layers.uv.verify(); f0=.016
     with at(cx,cy,0,r):
-        G=[[bm.verts.new((x*s,y*s,z)) for x,y in P] for s,z in ((1,0),(1,th*.55),(1-f0/a*.5,th*.9),(1-f0/a*1.3,th))]
+        G=[[bm.verts.new((x*s,y*s,z)) for x,y in P] for s,z in ((1-f0/a*.35,0),(1-f0/a*.05,th*.2),(1,th*.45),(1-f0/a*.12,th*.72),(1-f0/a*.5,th*.92),(1-f0/a*1.1,th))]
         for u,v in zip(G,G[1:]):
             for i in range(len(P)): j=(i+1)%len(P); bm.faces.new((u[i],u[j],v[j],v[i]))
         c=bm.verts.new((0,0,th))
@@ -182,7 +182,7 @@ def festone(p0,p1,cs,n=9,w=.10,h=.12,g_=.10):
     a=math.degrees(math.atan2(p1[1]-p0[1],p1[0]-p0[0]))
     for i in range(n):
         q=f((i+.5)/n); c=cs[i%len(cs)]
-        with at(q.x,q.y,q.z,a): prism(fillet([(-w/2,0,.002),(0,-h,.006),(w/2,0,.002)],3),-.0016,.0016,tmat('ba'+c,'rough_linen',.3,gray=True,val=1.75,tint=c,sheen=.3),r=.0008,k=2,name='bandiera')
+        with at(q.x,q.y,q.z,a): imbottito(fillet([(-w/2,0,.010),(0,-h,.012),(w/2,0,.010)],4),.007,.016,tmat('ba'+c,'rough_linen',.3,gray=True,val=1.75,tint=c,sheen=.3),R=.022,passo=.012,dietro=.45,name='bandiera')
 def coperta(x0,y0,x1,y1,z,h,c,tex='rough_linen',r=.05,sc=.4): return soft(x0,y0,z,x1,y1,z+h,tmat('cop'+c,tex,sc,gray=True,val=1.75,tint=c,sheen=.35,spec=.1),r=r,puff=.022,n=26,wr=.010)
 def lettocasetta(L=1.66,D=.80):
     """letto basso a casetta: ci si sale da soli; dietro y=0, cuscino verso x=L"""
@@ -233,9 +233,9 @@ def cubi(x,y,z,r=0,s=1):
             with at(bx,by,bz,a): box(-.025,-.025,0,.025,.025,.0495,g_c(c),bev=.003)
 def libretti_fronte(ims,W=.98,m=None):
     """mensola bassa con i libri di faccia"""
-    o=m or g('oak'); box(0,-.085,0,W,0,.016,o,bev=.002); box(0,-.085,.016,W,-.075,.062,o,bev=.002); n=len(ims)
+    o=m or g('oak'); box(0,-.100,-.010,W,0,.016,o,bev=.004,seg=3); box(0,-.100,.010,W,-.082,.066,o,bev=.005,seg=3); n=len(ims)
     for i,im in enumerate(ims):
-        with at(W*(i+.5)/n,-.050,.017,0,rx=-10): ww=.24 if im not in('a_star','a_bonsai') else .19; box(-ww/2,0,0,ww/2,.012,.25,mat('lcov','#e9dfca',.6),bev=.002); quad([(-ww/2+.003,-.0007,.003),(ww/2-.003,-.0007,.003),(ww/2-.003,-.0007,.247),(-ww/2+.003,-.0007,.247)],imat('i_'+im,A(im),.45),name='art')
+        with at(W*(i+.5)/n,-.074,.0165,0,rx=-10): ww=.24 if im not in('a_star','a_bonsai') else .19; c=mat('lcov','#e9dfca',.6); boxes([(-ww/2,0,0,ww/2,.0045,.25),(-ww/2,.0235,0,ww/2,.028,.25),(-ww/2,.001,0,-ww/2+.006,.027,.25)],c,bev=.0018,seg=3); box(-ww/2+.004,.004,.004,ww/2-.005,.024,.245,mat('pagine','#f7efdf',.9),bev=0); quad([(-ww/2+.003,-.0006,.003),(ww/2-.003,-.0006,.003),(ww/2-.003,-.0006,.247),(-ww/2+.003,-.0006,.247)],imat('i_'+im,A(im),.45),name='art')
 def ciotola_mochi(x,y,z,r=0):
     """tre dolcetti mochi con la faccina su un piattino"""
     with at(x,y,z,r):

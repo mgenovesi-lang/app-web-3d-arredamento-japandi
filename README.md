@@ -45,6 +45,7 @@ python gains.py && python pack.py             # allinea le luci e copia tutto ne
 
 - Lo stile si sceglie con la variabile `STILE`: `kawaii` (predefinito) oppure `foto` per quello realistico. Ogni stile vuole la sua cartella `CASA_LAVORO`; `assets` e `art` possono essere collegamenti alla stessa cartella. I colori e le forme della versione kawaii sono in `house/stile.py`. `pack.py` va lanciato per primo con `STILE=foto`, perché la geometria per camminare è una sola.
 - Gli arredi sono in `house/rooms.py`, una funzione per stanza (macchina da ricamo, iMac e mobili della neonata in `house/nuovi.py`, personaggi kawaii e mobili per i 3 e 6 anni in `house/kawaii.py`); muri, porte e finestre in `house/shell.py`; i punti di vista in `house/nodes.py` e in cima ad `app.js`. Le tappe del tour sono in `TOUR`, in `app.js`.
+- Il volume degli oggetti viene da due cose: gli spessori dei modelli (cornici in `pic`, stoffe imbottite in `imbottito`, tappeti in `rug`, mensole in `shelf`) e le ombre di contatto, che `render.ombre` calcola in alta definizione e `tiles.py` applica; la loro forza è in `OMB`, in `tiles.py`.
 - Per provare in fretta: `house/anteprima.py` fa una vista singola, `house/controllo.py` cerca oggetti sospesi o compenetrati.
 - Per la pianta: `house/planrender.py`, poi `planimg.py` e `planpost.py`.
 - Con la variabile `CASA_LAVORO` si sceglie un'altra cartella per i file pesanti.

@@ -12,6 +12,9 @@ def setup(w=1024,h=512,spp=32,groups=True,pano=True):
     vl.cycles.denoising_store_passes=True; vl.use_pass_z=True
     s.view_settings.view_transform='AgX'
     return s
+def ombre(si=True,d=.32):
+    """passata delle ombre di contatto: quanto ogni punto e' coperto da cio' che gli sta entro d metri"""
+    s=bpy.context.scene; s.view_layers[0].use_pass_ambient_occlusion=si; s.world.light_settings.distance=d
 def cam(x,y,z=1.55,yaw=0,pano=True,fov=80,pitch=0):
     s=bpy.context.scene; o=bpy.data.objects.get('cam')
     if not o: o=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); s.collection.objects.link(o); s.camera=o

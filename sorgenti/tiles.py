@@ -2,7 +2,7 @@
 from comb import *
 import subprocess,pickle
 FACES=dict(px=((1,0,0),(0,0,-1),(0,1,0)),nx=((-1,0,0),(0,0,1),(0,1,0)),py=((0,1,0),(1,0,0),(0,0,-1)),ny=((0,-1,0),(1,0,0),(0,0,1)),pz=((0,0,1),(1,0,0),(0,1,0)),nz=((0,0,-1),(-1,0,0),(0,1,0)))
-OV=32; EPS=.03; from percorsi import KAW
+OV=32; EPS=.012; from percorsi import KAW
 @njit(parallel=True,fastmath=True,cache=True)
 def jbf(E,aL,nL,zL,MX,MY,aH,nH,zH,out):
     h,w,c=E.shape; H,W,_=out.shape
@@ -42,7 +42,7 @@ def node(name,base=None):   # base: punto da cui riprendere esposizione e rotazi
         R=M['R'].get(k,R) if base else R; M['R'][k]=R; nB=(nB.reshape(-1,3)@R).reshape(nB.shape).astype(np.float32)
         aBd=denoise(aB,albedo=aB,normal=np.clip(nB,-1,1),quality='high') if DN else aB
         o=np.zeros((N,N,6),np.float32); jbf(E,aAd,nA,zA,mx,my,aBd,nB,zB,o)
-        D=np.maximum(o[...,:3]*(aBd+EPS),0); L=np.maximum(o[...,3:]*(aBd+EPS),0)+eB
+        q=ombra(coperto({c:g(v) for c,v in b.items() if c.startswith(('Ambient','AO'))},aBd,np.clip(nB,-1,1)),nB); D=np.maximum(o[...,:3]*(aBd+EPS),0)*q; L=np.maximum(o[...,3:]*(aBd+EPS),0)*q+eB
         c=slice(OV,N-OV); out[k]=[im[c,c] for im in finish(D,L,vB,G)]
         if k=='px': print(name,'fit',round(float(np.median(np.linalg.norm(nh@R-nl,axis=1)[ok])),3),'e',[round(float(v),2) for v in G['e']])
     if not base: pickle.dump(M,open(mem,'wb'))
@@ -52,6 +52,12 @@ DL=np.array([.50,.52,.56],np.float32) if KAW else np.array([.94,1.0,1.08],np.flo
 def stats(D,L,V):
     day=D*WBI+L*KL*DL; e,g=expo(day+V*.02,.52,.82,2.2,18); ev=D*np.array([.010,.016,.034],np.float32)+L; e2,g2=expo(ev,.22,.75,.3,6)
     return dict(e=(e,g,e2,g2),w1=awb(day*e,.52 if KAW else .42),w2=awb(ev*e2,.36 if KAW else .22),ex=min(1.,.55+.45*e/9)*KE)
+def coperto(A,al,nn):
+    """ombre di contatto dalla passata AO, ripulite"""
+    k=[c for c in A if c.startswith('Ambient Occlusion') or c.startswith('AO')]; o=A[k[0]]; o=np.ascontiguousarray((o if o.ndim==2 else o[...,0]).astype(np.float32)); o=np.clip(np.nan_to_num(o,nan=1),0,1); return np.clip(denoise(np.repeat(o[...,None],3,2),albedo=al,normal=nn,hdr=True)[...,0],0,1)   # hdr: senza, i punti bui vengono schiariti
+OMB=((.74,.88,.80),.16,1.10) if KAW else ((.80,.82,.84),.05,1.05)   # forza dell'ombra per r,g,b (nel kawaii un filo rosata), luce in piu' sulle facce rivolte in alto, compenso della luminosita'
+def ombra(o,n):
+    a=np.clip(o,.12,1)[...,None]**np.array(OMB[0],np.float32); return (a*OMB[2]*(1+OMB[1]*np.clip(n[...,2:3],-1,1)*.5)).astype(np.float32)
 def morb(x,k,sat,g,w=3.4):
     """sviluppo kawaii: curva morbida, ombre sollevate, bianchi pieni, tinta conservata"""
     lum=np.array([.2126,.7152,.0722],np.float32); f=lambda v:v*(1+v/(w*w))/(1+v); x=np.maximum(x,0)*k; lu=(x@lum)[...,None]+1e-6

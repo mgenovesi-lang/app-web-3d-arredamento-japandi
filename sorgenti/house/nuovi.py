@@ -33,6 +33,34 @@ def prism(P,y0,y1,m,r=.003,k=4,name='prisma',smooth=True,back=True):
     if smooth:
         smooth_angle(o,40); w=o.modifiers.new('wn','WEIGHTED_NORMAL'); w.keep_sharp=True; w.weight=100
     return o
+def imbottito(P,y,t,m,R=.03,passo=.011,dietro=.35,name='imbottito',uvb=None):
+    """sagoma (x,z) imbottita come un cuscinetto: dorso piatto a y, pancia che sporge di t verso -y e si arrotonda su una fascia larga R dal bordo; uvb=(x0,z0,x1,z1) per le stampe"""
+    from mathutils.geometry import delaunay_2d_cdt
+    if GEO: return prism(P,y-t,y,m,r=t*.3,name=name)
+    P=[Vector(p[:2]) for p in P]; Q=[]
+    for i,p in enumerate(P): q=P[(i+1)%len(P)]; n=max(1,int((q-p).length/passo)); Q+=[p+(q-p)*k/n for k in range(n)]
+    C=np.array([tuple(p) for p in Q]); D=np.roll(C,-1,0)
+    def dist(X):
+        e=D-C; w=X[:,None]-C[None]; k=np.clip((w*e).sum(-1)/np.maximum((e*e).sum(-1),1e-12),0,1); return np.sqrt(((w-k[...,None]*e)**2).sum(-1)).min(1)
+    def dentro(X): a,b=C[:,1][None],D[:,1][None]; x,z=X[:,:1],X[:,1:]; s=((a>z)!=(b>z)); xx=C[:,0]+(z-a)*(D[:,0]-C[:,0])/np.where(np.abs(b-a)<1e-12,1e-12,b-a); return (s&(x<xx)).sum(1)%2==1
+    lo,hi=C.min(0),C.max(0); gx,gz=np.meshgrid(np.arange(lo[0],hi[0]+passo,passo),np.arange(lo[1],hi[1]+passo,passo*.87)); gx[1::2]+=passo/2; X=np.stack([gx.ravel(),gz.ravel()],1); X=X[dentro(X)]
+    anelli=[]   # punti fitti vicino al bordo, dove la curva e' piu' stretta
+    for f in (.12,.35):
+        a=np.roll(C,1,0); n_=np.roll(C,-1,0)-a; n_=np.stack([-n_[:,1],n_[:,0]],1); n_/=np.maximum(np.linalg.norm(n_,axis=1,keepdims=True),1e-9); ar=(C[:,0]*D[:,1]-D[:,0]*C[:,1]).sum(); Y=C+n_*(1 if ar>0 else -1)*R*f; Y=Y[dentro(Y)]; Y=Y[np.abs(dist(Y)-R*f)<R*f*.25]; anelli.append(Y)
+    dx=dist(X); X=X[dx>R*.5 if R*.5>passo*.6 else dx>passo*.6]; A_=np.concatenate([C]+anelli+[X]); N=len(C)
+    V,E,F_,ov,_,_=delaunay_2d_cdt([Vector(p) for p in A_],[(i,(i+1)%N) for i in range(N)],[],1,1e-6)
+    v=np.array([tuple(p) for p in V]); d=dist(v); h=np.sqrt(np.clip(1-(1-np.clip(d/R,0,1))**2,0,1)); bm=bmesh.new(); l=bm.loops.layers.uv.verify(); bordo=d<1e-5; yb=y-t*dietro
+    f=[bm.verts.new((p[0],yb-(t*(1-dietro))*k,p[1])) for p,k in zip(v,h)]; b=[f[i] if bordo[i] else bm.verts.new((v[i][0],yb+t*dietro*min(1,h[i]*1.3),v[i][1])) for i in range(len(v))]
+    for a in F_:
+        try: bm.faces.new([f[i] for i in a])
+        except ValueError: pass
+        if not all(bordo[i] for i in a):
+            try: bm.faces.new([b[i] for i in a[::-1]])
+            except ValueError: pass
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces); ox,oy=random.random()*3,random.random()*3
+    for q in bm.faces:
+        for lp in q.loops: c=lp.vert.co; lp[l].uv=((c.x-uvb[0])/(uvb[2]-uvb[0]),(c.z-uvb[1])/(uvb[3]-uvb[1])) if uvb else (c.x+ox,c.z+oy)
+    from lib import _finish; return _finish(bm,name,m,True,uv=False)
 def rr_(x0,z0,x1,z1,r): return fillet([(x0,z0,r),(x1,z0,r),(x1,z1,r),(x0,z1,r)])
 def piano(P,y,m,box_,name='faccia',lg=None):
     """faccia piatta con contorno P sul piano y, uv sul rettangolo box_=(x0,z0,x1,z1)"""
@@ -148,7 +176,7 @@ def magic(kx,ky,mx,my):
 FILI='#7d3b2a #b4532f #c96f4f #cf8276 #d99a8c #e6b1a2 #f0cdbf #f5e6d8 #efe6d6 #e4d2ae #dcb878 #dcb060 #c08a3e #8a7a3e #a9b08a #97a58c #7f8f74 #55705c #33483f #86a3ab #6e8794 #3c5a72 #22304a #4a4666 #8a7aa0 #b79ab8 #d9a5bb #c25a78 #8c3a4c #262b36'.split()
 def fili(w,h,n=5):
     """mensoline a muro con le bobine dei fili, ordinate per colore"""
-    o=g('oak'); d=.050; boxes([(0,-d,0,.014,0,h),(w-.014,-d,0,w,0,h),(0,-d,h-.014,w,0,h),(0,-d,0,w,0,.014)],o,bev=.0015); box(.01,-.008,.01,w-.01,0,h-.01,o,bev=0,axis=0); wh=mat('bob','#f4f2ee',.4); st=(h-.014)/n; tot=int((w-.034)/.0335); rr=random.Random(4)
+    o=g('oak'); d=.058; boxes([(-.006,-d,-.006,.014,0,h+.006),(w-.014,-d,-.006,w+.006,0,h+.006),(-.005,-d+.0005,h-.014,w+.005,0,h+.006),(-.005,-d+.0005,-.006,w+.005,0,.014)],o,bev=.003,seg=2); box(.01,-.008,.01,w-.01,0,h-.01,o,bev=0,axis=0); wh=mat('bob','#f4f2ee',.4); st=(h-.014)/n; tot=int((w-.034)/.0335); rr=random.Random(4)
     if not GEO:
         ms={}
         for j in range(n):
@@ -163,9 +191,9 @@ def fili(w,h,n=5):
     else: box(.016,-.042,.016,w-.016,-.010,h-.03,g_c('#b4532f'),bev=0)
 def telaietto(x,z,r,im):
     """ricamo finito appeso nel suo telaio tondo"""
-    with at(x,-.012,z,0,rx=90):
-        lathe([(r-.004,-.008),(r+.006,-.008),(r+.007,0),(r+.006,.008),(r-.004,.008),(r-.005,0),(r-.004,-.008)],g('oak'),seg=72); box(-.010,r+.004,-.006,.010,r+.022,.006,g('oak'),bev=.002); cyl_x(0,r+.015,0,.003,.034,g('brass'))
-    n=48; piano([((r-.003)*math.cos(2*math.pi*i/n)+x,(r-.003)*math.sin(2*math.pi*i/n)+z) for i in range(n)],-.014,imat(im,A(im),.85),(x-r,z-r,x+r,z+r),name='art')
+    with at(x,-.0165,z,0,rx=90):
+        t=.016; q=.005; c=[(r-.005+q,-t+0),(r+.011-q,-t),(r+.011-q*.3,-t+q*.3),(r+.011,-t+q),(r+.011,t-q),(r+.011-q*.3,t-q*.3),(r+.011-q,t),(r-.005+q,t),(r-.005+q*.3,t-q*.3),(r-.005,t-q),(r-.005,-t+q),(r-.005+q*.3,-t+q*.3)]; lathe(c+c[:1],g('oak'),seg=72,ang=50); box(-.013,r+.008,-.010,.013,r+.032,.010,g('oak'),bev=.004,seg=3); cyl_x(0,r+.022,0,.0042,.044,g('brass'))
+    n=56; imbottito([((r-.003)*math.cos(2*math.pi*i/n)+x,(r-.003)*math.sin(2*math.pi*i/n)+z) for i in range(n)],-.006,.022,imat(im,A(im),.85),R=r*.8,passo=.014,uvb=(x-r,z-r,x+r,z+r),name='art')
 def stoffe(x,y,z,cs,w=.26,d=.20,r=0,seed=1):
     rr=random.Random(seed)
     for c in cs:
@@ -257,17 +285,19 @@ def abitino(x,z,k,c,s=1.0):
        'sacco':[(-.135,-.50,.07),(-.100,-.16,.05),(-.095,-.10,.02),(-.100,-.04,.02),(-.045,-.016,.012),(0,-.05,.05),(.045,-.016,.012),(.100,-.04,.02),(.095,-.10,.02),(.100,-.16,.05),(.135,-.50,.07),(0,-.515,.3)]}[k]
     with at(x,0,z,0,s_=s):
         tube([(-.075,y,-.028),(-.03,y,-.008),(0,y,.0),(.03,y,-.008),(.075,y,-.028)],.0045,o,smooth_curve=True,seg=10); tube([(0,y,.0),(0,y,.028),(.010,y,.040),(0,y,.052),(-.010,y,.046)],.0013,g('brass'),smooth_curve=True,seg=6)
-        prism(fillet(P,5),y-.012,y+.012,m,r=.0085,k=5,name='capo')
-        if k=='abito': boxes([(-.079,y-.0135,-.137,.079,y+.0135,-.128)],rosaf(),bev=.002)
-        if k=='sacco': box(-.0012,y-.0128,-.48,.0012,y-.0115,-.06,mat('zip','#cdbfa9',.4),bev=0)
+        imbottito(fillet(P,5),y+.022,.052,m,R=.034,passo=.010,dietro=.38,name='capo')
+        if k=='abito': boxes([(-.077,y-.0325,-.140,.077,y+.017,-.126)],rosaf(),bev=.005,seg=3); [ball_(q*.017,y-.036,-.133,.016,.007,.011,rosaf(),ry=q*18) for q in (-1,1)]
+        if k=='sacco': box(-.0022,y-.0315,-.46,.0022,y-.0285,-.085,mat('zip','#cdbfa9',.4),bev=.001); [cyl_y(0,y-.031,-.10-i*.07,.0062,.004,mat('zip','#cdbfa9',.4)) for i in range(5)]
         if k=='body':
             S=[]
             for i in range(10): q=(.022 if i%2==0 else .0105); S.append((q*math.sin(math.pi*i/5),-.14+q*math.cos(math.pi*i/5)))
-            poly3_(S,y-.0132,.002,g_c('#d58c78'))
+            prism(fillet([(*p,.003) for p in S],3),y-.0345,y-.026,g_c('#d58c78'),r=.003,name='stella')
+def ball_(x,y,z,a,b,c,m,ry=0):
+    from rooms import ball; return ball(x,y,z,a,b,c,m,ry=ry,seg=18)
 def pioli(w,n):
-    o=g('oak'); box(0,-.016,-.032,w,0,.032,o,bev=.004,axis=0)
+    o=g('oak'); box(0,-.026,-.036,w,0,.036,o,bev=.007,seg=3,axis=0)
     for i in range(n): x=w*(i+.5)/n; 
-    for i in range(n): cyl_y(w*(i+.5)/n,-.012,0,.0085,.055,o); cyl_y(w*(i+.5)/n,-.060,0,.0125,.012,o)
+    for i in range(n): cyl_y(w*(i+.5)/n,-.018,0,.0095,.052,o); ball_(w*(i+.5)/n,-.070,0,.0155,.0115,.0155,o)
 def fasciatoio(w,d,h):
     """cassettiera con vassoio e materassino per il cambio; dietro y=0"""
     o=g('oak'); bk=g('blackm'); box(0,-d,.12,w,0,h,o,bev=.004); hh=(h-.12-.012)/3
@@ -283,8 +313,8 @@ def libretti(x0,x1,z,y,seed=3):
     """libri per bambini: coste sottili in tinte tenui"""
     rr=random.Random(seed); x=x0; C=['#d58c78','#97a58c','#e4d2ae','#dcb878','#8fa6ae','#e6b1a2','#f0e2cf','#b9705f','#a9b59d','#6e8794']; k=0
     while True:
-        t=rr.uniform(.009,.020); h=rr.uniform(.17,.235); d=h*.72
+        t=rr.uniform(.014,.027); h=rr.uniform(.17,.235); d=h*.72
         if x+t>x1: break
-        box(x,y,z,x+t-.0008,y+d,z+h,g_c(C[(k*7+seed)%10]),bev=.0015); q=rr.uniform(.55,.8)*h; box(x+.0015,y-.0004,z+q,x+t-.0023,y+.002,z+q+.012,g_c('#f6efe2'),bev=0); x+=t; k+=1
+        c_=g_c(C[(k*7+seed)%10]); e=x+t-.0008; boxes([(x,y,z,e,y+.010,z+h),(x,y+.003,z,x+.0026,y+d,z+h),(e-.0026,y+.003,z,e,y+d,z+h)],c_,bev=.0012,seg=2); box(x+.002,y+.008,z+.003,e-.002,y+d-.005,z+h-.006,mat('pagine','#f7efdf',.9),bev=0); q=rr.uniform(.55,.8)*h; box(x+.0015,y-.0004,z+q,x+t-.0023,y+.002,z+q+.012,g_c('#f6efe2'),bev=0); x+=t; k+=1
 def pannolini(x,y,z,n=5):
     for i in range(n): soft(x-.10,y-.055,z+i*.021,x+.10,y+.055,z+i*.021+.022,mat('pann','#f8f5ef',.9,bump=.3,bscale=250),r=.010,puff=.001,n=8,wr=.003)

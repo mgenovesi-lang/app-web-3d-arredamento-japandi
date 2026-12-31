@@ -11,10 +11,10 @@ def go(name,x,y,rooms,z=1.5,WA=2048,SA=18,N=2048,SB=4,out=B+'exr/',mode='AB',fac
     s.render.image_settings.file_format='OPEN_EXR_MULTILAYER'; s.render.image_settings.color_depth='16'; s.render.image_settings.exr_codec='NONE'
     vl=s.view_layers[0]; vl.use_pass_emit=True; vl.use_pass_environment=True; render.cull(rooms)
     if 'A' in mode:
-        render.setup(WA,WA//2,SA); render.cam(x,y,z,90)
+        render.setup(WA,WA//2,SA); render.ombre(False); render.cam(x,y,z,90)
         bordo(s,qa); s.render.filepath=out+name+'_A.exr'; t=time.time(); bpy.ops.render.render(write_still=True); print(name,'A',round(time.time()-t,1),flush=True)
     if 'B' in mode:
-        t=time.time(); render.setup(N+2*OV,N+2*OV,SB,groups=False); s.cycles.max_bounces=1; s.cycles.diffuse_bounces=0; s.cycles.glossy_bounces=1; s.cycles.transmission_bounces=0; s.cycles.volume_bounces=0; s.cycles.use_adaptive_sampling=False  # 1 riflesso: gli specchi mostrano cio' che riflettono
+        t=time.time(); render.setup(N+2*OV,N+2*OV,SB,groups=False); render.ombre(); s.cycles.max_bounces=1; s.cycles.diffuse_bounces=0; s.cycles.glossy_bounces=1; s.cycles.transmission_bounces=0; s.cycles.volume_bounces=0; s.cycles.use_adaptive_sampling=False  # 1 riflesso: gli specchi mostrano cio' che riflettono
         cam=render.cam(x,y,z,0,pano=False,fov=math.degrees(2*math.atan((N+2*OV)/N)))
         L=[o for o in s.objects if o.type=='LIGHT' and not o.hide_render]
         for o in L: o.hide_render=True
