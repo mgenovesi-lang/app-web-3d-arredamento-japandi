@@ -248,7 +248,7 @@ def salotto():
     rug(8.0,.55,10.1,3.15,tmat('rgs','caban',.4,gray=True,val=1.9,tint='#d9cdb8',sheen=.4,nor=1.5),border=g('ink'),fringe=False,th=.016)
     with at(7.67,.78,0,90):
         sofa(2.5,.98,g('teddy'),2); cush(.38,-.50,.62,12,62,g('sagef'),.50,.50,.17); cush(.86,-.55,.58,-8,60,g('rust'),.38,.38,.14); cush(2.10,-.50,.62,-14,62,tmat('chk','wool_boucle' if os.path.exists(TEX+'wool_boucle_diff.jpg') else 'poly_wool_herringbone',.3,gray=True,val=1.4,tint='#4c5563',sheen=.3),.50,.50,.17)
-        onigiri(1.66,-.46,.466,-5,14,.34); capibara(1.26,-.66,.437,16,.78)
+        onigiri(1.66,-.46,.466 if KAW else .460,-5,14,.34); capibara(1.26,-.66,.437,16,.78)
         # sopra il divano
         pic(.62,.02,1.72,0,.74,.98,'a_wave',o); pic(1.62,.02,1.72,0,.98,.74,'a_mtn',o)
     with at(7.98,3.80):
@@ -267,7 +267,7 @@ def salotto():
         boxes([(.437,-.078,.967,2.023,-.03,.98),(.437,-.078,1.86,2.023,-.03,1.873),(.437,-.078,.967,.45,-.03,1.873),(2.01,-.078,.967,2.023,-.03,1.873),(.5,-.05,1.0,1.95,-.03,1.84)],bk,bev=.001)
         light('AREA',1.23,-.10,1.42,3.5,'#ffc9a6',1.5,.8,rx=90,spread=150)
         z=.665
-        asset('gaming_console',.40,-.28,z,-6,.95); asset('gamepad',.78,-.32,z,10,.8); maneki(2.16,-.28,z,10,1.25); asset('potted_plant_04',.13,-.25,z,0,1.05); zz=bookstack(1.82,-.28,z,3,14,90); d20(1.82,-.28,zz-.0005,.04,g_c('#b4532f'),15)
+        asset('gaming_console',.40,-.28,z,-6,.95); asset('gamepad',.78,-.32,z,10,.8); maneki(2.16,-.28,z,10,1.25); asset('potted_plant_04',.13,-.25,z,0,1.05); zz=bookstack(1.82,-.28,z,3,14,90); d20(1.82,-.28,zz-(.0005 if KAW else .004),.04,g_c('#b4532f'),15)
         led_strip(.05,-.05,3.165,2.42,-.04,3.175,8)
         box(1.0,-.36,z,1.5,-.27,z+.06,bk,bev=.012,seg=3)
     # piante e tende
