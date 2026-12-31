@@ -26,15 +26,15 @@ const SEE = {
   se3: ['se1', 'se2', 'se4'], se4: ['se1', 'se2', 'se3']
 };
 const ROOMS = {
-  salotto: { n: 'Salotto', m: '13,4 m²', at: 'sa1', yaw: 252, p: [9.2, 2.1], d: 'Divano in bouclé su base di rovere, boiserie a listelli dietro la TV e lampade di carta. Una poltrona da orsetto, un capibara e un onigiri di peluche; scacchiera sul tavolino e balcone davanti.' },
-  cucina: { n: 'Cucina', m: '14,5 m²', at: 'cu2', yaw: 62, p: [12.35, 1.3], d: 'Fronti neri, piano effetto cemento e colonne in rovere. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; tazze con le orecchie da gatto e un poster di sushi sorridenti.' },
+  salotto: { n: 'Salotto', m: '13,4 m²', at: 'sa1', yaw: 252, p: [9.2, 2.1], d: 'Divano in bouclé su base di rovere, boiserie a listelli dietro la TV e lampade di carta. Una poltrona da orsetto, un capibara e un onigiri di peluche; scacchiera sul tavolino e balcone con vista sui tetti.', k: 'Divano panna dalle forme tonde, tappeto a quadretti pesca e lampade di carta. Una poltrona da orsetto, un capibara e un onigiri di peluche; dal balcone si vedono tetti, cupola e colline di pasta modellabile.' },
+  cucina: { n: 'Cucina', m: '14,5 m²', at: 'cu2', yaw: 62, p: [12.35, 1.3], d: 'Fronti neri, piano effetto cemento e colonne in rovere. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; tazze con le orecchie da gatto e un poster di sushi sorridenti.', k: 'Fronti rosa confetto, piastrelle a quadretti bianchi e rosa, colonne color biscotto. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; tazze con le orecchie da gatto e un poster di sushi sorridenti.' },
   camera: { n: 'Camera', m: '15,9 m²', at: 'ca2', yaw: 42, p: [5.75, 2.1], d: 'Letto basso con pedana in rovere, testata a listelli e fasi lunari. Armadio a tutta parete con ante effetto shoji; sul comodino il globo è un D20 e un axolotl aspetta fra i cuscini.' },
   studio: { n: 'Studio', m: '11,9 m²', at: 'st1', yaw: 338, p: [2.0, 1.4], d: 'Due scrivanie una di fronte all’altra. Da un lato il computer da gaming davanti ai listelli; dall’altro la macchina da ricamo Brother Innov-is NV880E e un iMac rosa, con i fili ordinati per colore alla parete. L’angolo retrogaming è fra le due, accanto alla finestra, e la sedia ha le orecchie da gatto.' },
   neonata: { n: 'Stanza della neonata', m: '5,9 m²', at: 'bi1', yaw: 128, p: [1.0, 4.6], d: 'Lettino a sbarre lontano dalla finestra, con dentro solo il materasso. Poltrona a dondolo per allattare, fasciatoio con cassetti e palestrina in legno; sulla parete colline, luna e Orsa minore, in alto un sistema solare di feltro.' },
   corridoio: { n: 'Corridoio', m: '10,9 m²', at: 'co1', yaw: 8, p: [6.6, 5.0], d: 'Mensola lunga quasi cinque metri con luce sotto: robot, razzi, macchine fotografiche e piccoli mochi. Sopra, il codice Konami, un labirinto e l’attrattore di Lorenz.' },
-  bagno: { n: 'Bagno', m: '4,5 m²', at: 'ba1', yaw: 62, p: [9.9, 6.95], d: 'Mobile in rovere con lavabo d’appoggio, specchio tondo retroilluminato con le orecchie da gatto e doccia in mosaico bianco con un cuore a pixel.' },
+  bagno: { n: 'Bagno', m: '4,5 m²', at: 'ba1', yaw: 62, p: [9.9, 6.95], d: 'Mobile in rovere con lavabo d’appoggio, specchio tondo retroilluminato con le orecchie da gatto e doccia in mosaico bianco con un cuore a pixel.', k: 'Mobile color biscotto con lavabo d’appoggio, specchio tondo retroilluminato con le orecchie da gatto e doccia in mosaico chiaro con un cuore a pixel.' },
   attesa: { n: 'Sala d’attesa', m: '9 m²', at: 'at1', yaw: 335, p: [13.65, 5.2], s: 1, d: 'Due poltrone davanti alla boiserie, sgabelli a fungo per i più piccoli, scaffale di giochi da tavolo, angolo tisane. È cieca, quindi la luce è pensata anche per il giorno.' },
-  wc: { n: 'Antibagno e WC', m: '2,4 m²', at: 'wc1', yaw: 40, p: [11.75, 7.2], s: 1, d: 'Lavabo con mensola in rovere e specchio ovale; il WC è un piccolo ambiente color argilla con un gatto a pixel.' },
+  wc: { n: 'Antibagno e WC', m: '2,4 m²', at: 'wc1', yaw: 40, p: [11.75, 7.2], s: 1, d: 'Lavabo con mensola in rovere e specchio ovale; il WC è un piccolo ambiente color argilla con un gatto a pixel.', k: 'Lavabo con mensola in legno chiaro e specchio ovale; il WC è un piccolo ambiente color pesca con un gatto a pixel.' },
   sedute: { n: 'Sala sedute', m: '18,7 m²', at: 'se4', yaw: 263, p: [15.85, 1.75], s: 1, d: 'Verso la finestra la zona gioco: tenda per leggere, trenino, tavolo della sabbia, lavagna, tavolino da disegno e quattro mochi delle emozioni. Verso l’ingresso la scrivania per i colloqui, con due sedie per i genitori.' }
 };
 /* la cameretta cresce: a 3 e 6 anni cambia la stanza intera (bi1) e cio' che se ne vede dal corridoio */
@@ -92,7 +92,7 @@ function route(a, b) {              // percorso piu' corto fra due punti (Dijkst
 }
 
 /* ---------- stato ---------- */
-const S = { node: 'sa1', mode: 'd', pos: [9.95, 3.55], yaw: 252, pitch: -7, zoom: 1, age: 0, tr: null, queue: [], v: 0, steer: true, end: null, endP: -6, fade: null, wantMode: null, wantAge: null, hold: false, vy: 0, vp: 0, rings: 1 };
+const S = { node: 'sa1', mode: 'd', pos: [9.95, 3.55], yaw: 252, pitch: -7, zoom: 1, age: 0, style: 'f', tr: null, queue: [], v: 0, steer: true, end: null, endP: -6, fade: null, wantMode: null, wantAge: null, wantStyle: null, hold: false, vy: 0, vp: 0, rings: 1 };
 const DRIFT = { on: !calm, t: 0 };
 let prevNode = null;
 
@@ -191,15 +191,16 @@ async function loadLo(key) {
   if (lo[key]) return lo[key].ready;
   const t = lo[key] = { tex: null }, g = gl;
   t.ready = (async () => {
-    const b = await blob(`t/lo-${key}.webp`), im = await Promise.all(FACE.map((_, i) => bitmap(b, i * LO, 0, LO, LO)));
+    const [dir, k] = path(key), b = await blob(`${dir}lo-${k}.webp`), im = await Promise.all(FACE.map((_, i) => bitmap(b, i * LO, 0, LO, LO)));
     const x = cube(LO, g.RGBA8, 9, g.LINEAR); im.forEach((m, i) => { g.texSubImage2D(g.TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, 0, 0, g.RGBA, g.UNSIGNED_BYTE, m); m.close && m.close(); });
     g.generateMipmap(g.TEXTURE_CUBE_MAP); if (lo[key] === t) t.tex = x; wake();
   })();
   t.ready.catch(() => { if (lo[key] === t) delete lo[key]; }); return t.ready;
 }
 const queueUp = []; let decoding = 0; const queueDec = [];
-const keyOf = (n, m = S.mode, a = S.age) => m + (a && GROWS[n] ? a : '') + '-' + n;
-const tile = (key, i) => { const n = key.slice(key.indexOf('-') + 1); return `t/${key[1] === '-' || GROWS[n].includes(FACE[i]) ? key : key[0] + '-' + n}-${FACE[i]}.webp`; }; // le facce che non cambiano sono le stesse per ogni eta'
+const keyOf = (n, m = S.mode, a = S.age, k = S.style) => m + (a && GROWS[n] ? a : '') + '-' + n + (k === 'k' ? '~' : ''); // la tilde segna lo stile kawaii
+const path = key => key.endsWith('~') ? ['k/', key.slice(0, -1)] : ['t/', key];
+const tile = (key, i) => { const [dir, k] = path(key), n = k.slice(k.indexOf('-') + 1); return `${dir}${k[1] === '-' || GROWS[n].includes(FACE[i]) ? k : k[0] + '-' + n}-${FACE[i]}.webp`; }; // le facce che non cambiano sono le stesse per ogni eta'
 function pinned() {
   const k = new Set([keyOf(S.node)]);
   if (S.tr) { k.add(keyOf(S.tr.a)); k.add(keyOf(S.tr.b)); }
@@ -236,14 +237,15 @@ function onRest() {                 // da fermi: carica qui in HD, poi prepara i
   const near = NEXT[S.node].map(e => e.to);
   Promise.allSettled([loadLo(keyOf(S.node)), ...near.map(n => loadLo(keyOf(n)))]);
   const net = navigator.connection; if (net && (net.saveData || /2g|3g/.test(net.effectiveType || ''))) return;
-  const here = S.node, m = S.mode;
+  const here = S.node, m = S.mode, k0 = S.style, moved = () => S.node !== here || S.mode !== m || S.style !== k0;
   idleT = setTimeout(async function step() {
-    if (S.node !== here || S.mode !== m || S.tr) return;
+    if (moved() || S.tr) return;
     const s = slots.find(q => q.key === keyOf(here)); if (!s || s.up.some(x => !x)) { idleT = setTimeout(step, 250); return; }
     const best = ahead(here, S.yaw) || NEXT[here][0], order = [best.to, ...near.filter(n => n !== best.to)];
     if (POOL > 2) { lookahead = new Set([keyOf(best.to)]); wantHD(keyOf(best.to), true); }
     const list = T.next ? [keyOf(T.next.n, m, T.next.a ?? S.age)] : []; if (here === 'bi1') { for (const a of AGES) if (a !== S.age) { if (a) loadAge(a).catch(() => { }); loadLo(keyOf(here, m, a)).catch(() => { }); list.push(keyOf(here, m, a)); } }
-    for (const k of [...list, ...order.map(n => keyOf(n))]) for (let i = 0; i < 6; i++) { if (S.node !== here || S.mode !== m) return; try { await blob(tile(k, i)); } catch (e) { return; } }
+    const twin = keyOf(here, m, S.age, other(k0)); loadLo(twin).catch(() => { }); // per ultimo lo stesso punto nell'altro stile
+    for (const k of [...list, ...order.map(n => keyOf(n)), twin]) for (let i = 0; i < 6; i++) { if (moved()) return; try { await blob(tile(k, i)); } catch (e) { return; } }
   }, 350);
 }
 async function unpack(j) {
@@ -256,7 +258,7 @@ async function unpack(j) {
   return { v: V, i: I, nb: (j.nb || j.nt) * 3 };
 }
 async function loadGeo() {
-  const j = await (await fetch('geo.json')).json(), u = await unpack(j), g = {}; for (const k in j.g || {}) { g[k] = j.g[k]; g[k.slice(3) + k.slice(0, 3)] = { d: j.g[k].d.map(v => 1 / v), e: j.g[k].e.map(v => 1 / v) }; }
+  const j = await (await fetch('geo.json')).json(), u = await unpack(j), g = { f: {}, k: {} }; for (const [t, G] of [['f', j.g || {}], ['k', j.gk || {}]]) for (const k in G) { g[t][k] = G[k]; g[t][k.slice(3) + k.slice(0, 3)] = { d: G[k].d.map(v => 1 / v), e: G[k].e.map(v => 1 / v) }; }
   geoData = { ...u, g }; uploadGeo(); if (S.age) loadAge(S.age).catch(() => { });
 }
 
@@ -306,7 +308,7 @@ function draw() {
   let a = keyOf(S.node), b = a, s = 0;
   if (S.tr) { a = keyOf(S.tr.a); b = keyOf(S.tr.b); s = smooth(.12, .88, S.tr.s / S.tr.c.len); if (!lo[b] || !lo[b].tex) s = 0; }
   else if (S.fade) { a = S.fade.from; s = smooth(0, 1, S.fade.t); }
-  let g = S.tr && geoData && geoData.g[S.tr.a + S.tr.b]; g = g ? g[S.mode] : [1, 1, 1];
+  let g = S.tr && geoData && geoData.g[S.style][S.tr.a + S.tr.b]; g = g ? g[S.mode] : [1, 1, 1];
   const gains = p => { gl.uniform3f(p.u.gA, ...g.map(v => Math.pow(v, s))); gl.uniform3f(p.u.gB, ...g.map(v => Math.pow(v, s - 1))); };
   gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
   const deep = !!(S.tr && geo && depthFaces(S.tr.a, 6) & depthFaces(S.tr.b, 6)); gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.DEPTH_TEST);
@@ -344,15 +346,16 @@ function arrive() {
     el.onclick = () => { S.end = null; walkTo(e.to); }; $('tags').append(el); const p = e.door || NODES[e.to]; tagEls.push({ el, p: [p[0], p[1], 1.18] });
   }
   roomInfo(here); ageUI();
-  const m = S.wantMode, a = S.wantAge; S.wantMode = S.wantAge = null; if (m) light(m); if (a !== null) grow(a);
+  const m = S.wantMode, a = S.wantAge, k = S.wantStyle; S.wantMode = S.wantAge = S.wantStyle = null; if (m) light(m); if (a !== null) grow(a); if (k) style(k);
 }
 const yawOf = r => r === 'neonata' && S.age ? 150 : ROOMS[r].yaw; // da grande si guarda verso la finestra: scrivania e letto insieme
 const nameOf = r => r === 'neonata' ? GROWN[S.age].n : ROOMS[r].n, slug = r => r === 'neonata' && S.age ? r + '-' + S.age : r;
-function address() { try { history.replaceState(null, '', '#' + (T.on ? 'tour' : shown)); } catch (e) { } }
-function parse(h) { const m = /^#?([a-z]+)(?:-(3|6))?$/.exec(h), r = m && ROOMS[m[1]]; return r && NODES[r.at] ? { r: m[1], a: m[1] === 'neonata' ? +(m[2] || 0) : null } : null; }
-let shown = null;
+function address() { try { history.replaceState(null, '', '#' + (T.on ? 'tour' : shown) + (S.style === 'k' ? '-kawaii' : '')); } catch (e) { } }
+function parse(h) { const m = /^#?([a-z]+)(?:-(3|6))?(?:-kawaii)?$/.exec(h), r = m && ROOMS[m[1]]; return r && NODES[r.at] ? { r: m[1], a: m[1] === 'neonata' ? +(m[2] || 0) : null } : null; }
+const dressed = (o, k = 'd') => S.style === 'k' && o.k || o[k]; // il testo giusto per lo stile
+let shown = null, told = '';
 function roomInfo(r) {
-  const k = slug(r); if (shown === k) return; shown = k; const R = ROOMS[r]; $('rn').textContent = nameOf(r); $('rm').textContent = R.m; $('rd').textContent = r === 'neonata' ? GROWN[S.age].d : R.d; if (!T.on) $('live').textContent = nameOf(r);
+  const k = slug(r); if (told === k + S.style) return; told = k + S.style; shown = k; const R = ROOMS[r]; $('rn').textContent = nameOf(r); $('rm').textContent = R.m; $('rd').textContent = dressed(r === 'neonata' ? GROWN[S.age] : R); if (!T.on) $('live').textContent = nameOf(r);
   document.querySelectorAll('#big button').forEach(b => b.setAttribute('aria-current', b.dataset.r === r)); address();
 }
 function project(vp, p) { const x = vp[0] * p[0] + vp[4] * p[1] + vp[8] * p[2] + vp[12], y = vp[1] * p[0] + vp[5] * p[1] + vp[9] * p[2] + vp[13], w = vp[3] * p[0] + vp[7] * p[1] + vp[11] * p[2] + vp[15]; return w > .05 ? [(x / w * .5 + .5) * W, (.5 - y / w * .5) * H, w] : null; }
@@ -475,8 +478,8 @@ function go(dir) { if (S.tr) return; const e = ahead(S.node, S.yaw + dir, null, 
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; if ($('plan').classList.contains('on')) { if (e.key === 'Escape') plan(false); return; } if (e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
   if (T.on && tourKey(e)) return;
-  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd', 'q', 'e', 'm', 'l'].includes(k)) return; e.preventDefault(); DRIFT.on = false; hideHint();
-  if (k === 'm') { plan(true); return; } if (k === 'l') { light(S.mode === 'd' ? 'e' : 'd'); return; } if (keys.has(k)) return; keys.add(k);
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd', 'q', 'e', 'm', 'l', 'k'].includes(k)) return; e.preventDefault(); DRIFT.on = false; hideHint();
+  if (k === 'm') { plan(true); return; } if (k === 'l') { light(S.mode === 'd' ? 'e' : 'd'); return; } if (k === 'k') { style(other(S.style)); return; } if (keys.has(k)) return; keys.add(k);
   if (k === 'ArrowUp' || k === 'w') { S.hold = true; go(0); } else if (k === 'ArrowDown' || k === 's') go(180); else if (k === 'a') go(90); else if (k === 'd') go(-90); wake();
 });
 addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys.delete(k); if (k === 'ArrowUp' || k === 'w') S.hold = false; });
@@ -486,10 +489,12 @@ wb.addEventListener('pointerdown', e => { e.preventDefault(); try { wb.setPointe
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => wb.addEventListener(t, stop)); wb.addEventListener('contextmenu', e => e.preventDefault());
 wb.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); if (ahead(S.node, S.yaw)) go(0); else turnTo(bearing(S.node, ahead(S.node, S.yaw, null, 181))); } });
 const lit = m => { $('day').setAttribute('aria-pressed', m === 'd'); $('eve').setAttribute('aria-pressed', m === 'e'); };
+const has = key => lo[key] && lo[key].tex; let sun = null; // l'ultima luce chiesta
 async function light(m) {
-  lit(m); if (S.tr) { S.wantMode = m; return; } if (S.mode === m) return; const n = S.node, old = S.mode; // camminando si aspetta l'arrivo
-  try { await loadLo(keyOf(n, m)); } catch (e) { lit(old); return; }
-  if (S.tr) { S.wantMode = m; return; } const from = keyOf(S.node); S.mode = m; if (S.node === n) S.fade = { from, t: 0 };
+  sun = m; lit(m); if (S.tr) { S.wantMode = m; return; } if (S.mode === m) return; // camminando si aspetta l'arrivo
+  try { await loadLo(keyOf(S.node, m)); } catch (e) { if (sun === m) lit(S.mode); return; }
+  if (sun !== m || S.mode === m) return; if (S.tr) { S.wantMode = m; return; } if (!has(keyOf(S.node, m))) return light(m); // vince l'ultimo tocco; se intanto e' cambiato altro si ricomincia
+  const from = keyOf(S.node); S.mode = m; S.fade = { from, t: 0 };
   onRest(); try { localStorage.setItem('casa-luce', m); } catch (e) { } wake();
 }
 /* ---------- la cameretta cresce ---------- */
@@ -500,14 +505,26 @@ async function grow(a) {
   if (GROWS[n]) {                   // prima si preparano immagine e geometria, poi la dissolvenza
     const k = keyOf(n, m, a); try { await Promise.all([loadLo(k), a ? loadAge(a).catch(() => { }) : 0]); } catch (e) { if (goal === a) { goal = S.age; ageUI(); } return; }
     if (goal !== a) return; if (!S.tr && S.node === n && S.mode === m) { wantHD(k); await sharp(k, 1200); }
-    if (goal !== a) return; if (S.tr) { S.wantAge = a; return; }
+    if (goal !== a) return; if (S.tr) { S.wantAge = a; return; } if (!has(keyOf(S.node, S.mode, a))) return grow(a);
   } else if (a) loadAge(a).catch(() => { });
   const from = keyOf(S.node); S.age = a; if (keyOf(S.node) !== from) S.fade = { from, t: 0 };
   dress();
   if (GROWS[S.node]) arrive(); onRest(); wake();
 }
-function dress() {                  // pianta ed etichette seguono l'eta'
-  document.querySelectorAll('.pl .grow').forEach(i => { if (S.age) i.src = `plan-${S.age}.webp`; i.hidden = !S.age; }); const l = document.querySelector('#big [data-r=neonata] span'); if (l) l.textContent = nameOf('neonata');
+/* ---------- realistica o kawaii: stessa casa, stesso punto, altre immagini ---------- */
+const other = k => k === 'k' ? 'f' : 'k', worn = k => { $('real').setAttribute('aria-pressed', k === 'f'); $('kaw').setAttribute('aria-pressed', k === 'k'); }; let look = null; // l'ultimo stile chiesto
+async function style(k) {
+  look = k; worn(k); if (S.tr) { S.wantStyle = k; return; } if (S.style === k) return;
+  const key = keyOf(S.node, S.mode, S.age, k); try { await loadLo(key); } catch (e) { if (look === k) worn(S.style); return; }
+  if (look === k && !S.tr) { wantHD(key); await sharp(key, 1200); }   // si aspetta un attimo l'immagine nitida, poi la dissolvenza
+  if (look !== k || S.style === k) return; if (S.tr) { S.wantStyle = k; return; } if (!has(keyOf(S.node, S.mode, S.age, k))) return style(k);
+  const from = keyOf(S.node); S.style = k; S.fade = { from, t: 0 }; dress(); roomInfo(NODES[S.node][2]); if (T.on) tourText(); onRest();
+  try { localStorage.setItem('casa-stile', k); } catch (e) { } wake();
+  setTimeout(() => { const pin = pinned(), twin = keyOf(S.node, S.mode, S.age, other(S.style)); for (const q in lo) if (has(q) && q.endsWith('~') !== (S.style === 'k') && q !== twin && !pin.has(q)) { gl.deleteTexture(lo[q].tex); delete lo[q]; } }, 2500); // le miniature dell'altro stile non servono piu'
+}
+function dress() {                  // pianta, colori dei comandi ed etichette seguono stile ed eta'
+  const kw = S.style === 'k', p = kw ? 'plan-k' : 'plan'; document.documentElement.classList.toggle('kw', kw); if (kw) font('Zen+Maru+Gothic:wght@500;700');
+  document.querySelectorAll('.pl .all').forEach(i => { if (i.getAttribute('src') !== p + '.webp') i.src = p + '.webp'; }); document.querySelectorAll('.pl .grow').forEach(i => { if (S.age) i.src = `${p}-${S.age}.webp`; i.hidden = !S.age; }); const l = document.querySelector('#big [data-r=neonata] span'); if (l) l.textContent = nameOf('neonata');
 }
 const ag = $('age'); let agp = null; // null, oppure la posizione del dito sul cursore (0-2)
 function ageUI() {
@@ -523,9 +540,9 @@ ag.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, Arr
 
 /* ---------- la visita guidata ---------- */
 const TOUR = [
-  { n: 'sa1', y: [298, 215], p: -9, s: 9, r: 'Salotto', t: 'Boiserie a listelli dietro la TV, balcone in fondo e un divano in bouclé su base di rovere.' },
+  { n: 'sa1', y: [298, 215], p: -9, s: 9, r: 'Salotto', t: 'Boiserie a listelli dietro la TV, balcone in fondo e un divano in bouclé su base di rovere.', k: 'Tutto più tondo e color pastello: listelli biscotto, tappeto a quadretti e il balcone sui tetti.' },
   { n: 'sa2', y: [152, 78], p: -9, s: 8, r: 'Salotto', t: 'La poltrona è un orsetto. Sul divano abitano un onigiri e un capibara con lo yuzu in testa.' },
-  { n: 'cu2', y: [98, 18], p: -9, s: 9, r: 'Cucina', t: 'Fronti neri e colonne in rovere. Le tazze hanno le orecchie da gatto e i mochi in tavola sorridono.' },
+  { n: 'cu2', y: [98, 18], p: -9, s: 9, r: 'Cucina', t: 'Fronti neri e colonne in rovere. Le tazze hanno le orecchie da gatto e i mochi in tavola sorridono.', k: 'Fronti rosa confetto e piastrelle a quadretti. Le tazze hanno le orecchie da gatto e i mochi in tavola sorridono.' },
   { n: 'ba1', y: [82, 2], p: -4, s: 7, r: 'Bagno', t: 'Doccia in mosaico con un cuore a pixel. Lo specchio retroilluminato ha le orecchie.' },
   { n: 'ca2', y: [84, 14], p: -9, s: 8, r: 'Camera', t: 'Letto basso, testata a listelli e fasi lunari. Un axolotl e un gatto dormono fra i cuscini.' },
   { n: 'st1', y: [228, 146], p: -9, s: 8, r: 'Studio', t: 'Il lato gaming: tre schermi, sedia con le orecchie e la libreria dei giochi.' },
@@ -546,9 +563,10 @@ async function jump(n) {            // dissolvenza da un punto a un altro, senza
   const i = T.i, dip = !!S.tr; try { await Promise.all([loadLo(keyOf(n)), dip && new Promise(r => { S.queue = []; cv.style.opacity = 0; setTimeout(r, 240); })]); } catch (e) { cv.style.opacity = 1; tourPause(); return; }
   cv.style.opacity = 1; if (!T.play || T.i !== i) return; const from = keyOf(S.node); S.tr = null; S.queue = []; S.end = null; S.v = 0; S.node = n; S.pos = NODES[n].slice(0, 2); if (!dip) S.fade = { from, t: 0 }; arrive(); onRest(); wake();
 }
+const tourText = () => { const s = TOUR[T.i]; $('tn').textContent = s.r; $('tt').textContent = dressed(s, 't'); };
 function tourGo(skip) {             // raggiunge la tappa corrente
   const s = TOUR[T.i], from = S.tr ? S.tr.b : S.node; T.st = 'go'; T.w = 0; T.next = TOUR[T.i + 1] || null; turn = null; S.vy = S.vp = 0; S.zoom = 1;
-  $('tn').textContent = s.r; $('tt').textContent = s.t; $('live').textContent = s.r + '. ' + s.t; const age = tourAge(T.i); if (age !== goal) grow(age);
+  tourText(); $('live').textContent = s.r + '. ' + dressed(s, 't'); const age = tourAge(T.i); if (age !== goal) grow(age);
   let far = 0, k = from; for (const n of route(from, s.n)) { far += NEXT[k].find(e => e.to === n).c.len; k = n; }
   if (far > .1 && (calm || far > (skip ? 4 : 14))) jump(s.n);
   else { walkTo(s.n, panAt(s, T.t)); S.endP = s.p; if (!S.tr) turnTo(panAt(s, T.t), s.p); }
@@ -581,7 +599,7 @@ $('ts').append(...TOUR.map(() => document.createElement('i')));
 $('go').onclick = () => tourStart(); $('tp').onclick = () => T.play ? tourPause() : tourPlay(); $('tb').onclick = () => tourMove(-1); $('tf').onclick = () => tourMove(1); $('tx').onclick = tourStop;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && T.play) { T.lock = null; awake(true); } });
 
-$('day').onclick = () => light('d'); $('eve').onclick = () => light('e');
+$('day').onclick = () => light('d'); $('eve').onclick = () => light('e'); $('real').onclick = () => style('f'); $('kaw').onclick = () => style('k');
 $('room').onclick = () => { const b = $('room'); b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); };
 let back = null; function plan(on) { if (on) tourPause(); $('plan').classList.toggle('on', on); if (on) { back = document.activeElement; $('close').focus(); } else if (back) back.focus({ preventScroll: true }); }
 $('map').onclick = () => plan(true); $('close').onclick = () => plan(false);
@@ -591,25 +609,26 @@ for (const r in ROOMS) {
   b.style.left = (R.p[1] - PLAN.y0) / (PLAN.y1 - PLAN.y0) * 100 + '%'; b.style.top = (R.p[0] - PLAN.x0) / (PLAN.x1 - PLAN.x0) * 100 + '%'; b.disabled = !NODES[R.at]; if (b.disabled) b.title = 'In arrivo'; b.onclick = () => { plan(false); visit(r); }; $('big').append(b);
 }
 function visit(r) { tourStop(); walkTo(ROOMS[r].at, yawOf(r)); }
-for (const e of [$('me1'), $('me2')]) e.innerHTML = '<svg viewBox="-28 -28 56 56"><path d="M0 0-14-24A28 28 0 0 1 14-24Z" fill="#e2502f" opacity=".45"/><circle r="6" fill="#e2502f" stroke="#fff" stroke-width="2.4"/></svg>';
-addEventListener('hashchange', () => { if (location.hash === '#tour') { if (!T.on) tourStart(); return; } const h = parse(location.hash); if (h && h.r + (h.a ? '-' + h.a : '') !== shown) { if (h.a !== null) grow(h.a); if (NODES[S.node][2] !== h.r) visit(h.r); } });
+for (const e of [$('me1'), $('me2')]) e.innerHTML = '<svg viewBox="-28 -28 56 56"><path d="M0 0-14-24A28 28 0 0 1 14-24Z" opacity=".45"/><circle r="6" stroke="#fff" stroke-width="2.4"/></svg>';
+addEventListener('hashchange', () => { if (/-kawaii$/.test(location.hash)) style('k'); if (/^#tour(-kawaii)?$/.test(location.hash)) { if (!T.on) tourStart(); return; } const h = parse(location.hash); if (h && h.r + (h.a ? '-' + h.a : '') !== shown) { if (h.a !== null) grow(h.a); if (NODES[S.node][2] !== h.r) visit(h.r); } });
 
 /* ---------- avvio ---------- */
-function font() { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap'; document.head.append(l); }
+const fonts = new Set(); function font(f) { if (!inked || fonts.has(f)) return; fonts.add(f); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${f}&display=swap`; document.head.append(l); }
+let inked = false; // i caratteri arrivano dopo la prima immagine
 async function start() {
   gl = cv.getContext('webgl2', { alpha: false, antialias: true, depth: true, powerPreference: 'high-performance' });
   if (!gl) { $('err').style.display = 'grid'; return; }
-  try { if (localStorage.getItem('casa-hint')) { hinted = true; $('hint').classList.add('off'); } if (localStorage.getItem('casa-luce') === 'e') { S.mode = 'e'; $('day').setAttribute('aria-pressed', false); $('eve').setAttribute('aria-pressed', true); } } catch (e) { }
-  const auto = location.hash === '#tour', h = parse(location.hash) || { r: START }; S.age = goal = h.a || 0; S.node = ROOMS[h.r].at; S.yaw = yawOf(h.r); if (auto) { S.node = TOUR[0].n; S.yaw = TOUR[0].y[0]; S.pitch = TOUR[0].p; } S.pos = NODES[S.node].slice(0, 2);
+  try { if (localStorage.getItem('casa-hint')) { hinted = true; $('hint').classList.add('off'); } if (localStorage.getItem('casa-luce') === 'e') { S.mode = 'e'; $('day').setAttribute('aria-pressed', false); $('eve').setAttribute('aria-pressed', true); } if (localStorage.getItem('casa-stile') === 'k') S.style = 'k'; } catch (e) { } if (/-kawaii$/.test(location.hash)) S.style = 'k'; worn(S.style);
+  const auto = /^#tour(-kawaii)?$/.test(location.hash), h = parse(location.hash) || { r: START }; S.age = goal = h.a || 0; S.node = ROOMS[h.r].at; S.yaw = yawOf(h.r); if (auto) { S.node = TOUR[0].n; S.yaw = TOUR[0].y[0]; S.pitch = TOUR[0].p; } S.pos = NODES[S.node].slice(0, 2);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; });
   cv.addEventListener('webglcontextrestored', () => { POOL = 2; resScale = Math.min(resScale, .8); S.tr = null; S.queue = []; S.pos = NODES[S.node].slice(0, 2); setupGL(); size(); arrive(); onRest(); });
   setupGL(); new ResizeObserver(size).observe(cv); size(); dress(); arrive();
   const first = loadLo(keyOf(S.node)); wantHD(keyOf(S.node));
-  try { await first; } catch (e) { } font(); wake(); onRest(); if (auto && !T.on) tourStart();
+  try { await first; } catch (e) { } inked = true; font('Zen+Kaku+Gothic+New:wght@400;500;700'); dress(); wake(); onRest(); if (auto && !T.on) tourStart();
   loadGeo().catch(() => setTimeout(() => loadGeo().catch(() => { }), 3000));
   for (const n of Object.keys(NODES)) { try { await loadLo(keyOf(n)); } catch (e) { } }
 }
 window.casa = { S, wake, near: n => { const e = NEXT[n][0]; return { to: e.to, yaw: bearing(n, e) }; }, N: NODES, hd: n => { loadLo(keyOf(n)); wantHD(keyOf(n), false); }, reset: () => { S.tr = null; S.queue = []; arrive(); onRest(); wake(); },
-  pose: (b, u) => { const a = S.tr ? S.tr.a : S.node, c = NEXT[a].find(e => e.to === b).c; S.tr = { a, b, c, s: c.len * u }; S.pos = along(c, c.len * u); S.rings = 0; frozen = true; draw(); marker(); }, visit, walkTo, light, grow, T, TOUR, tour: tourStart, tourMove, slots: () => slots, ready: () => ({ geo: !!geo, depth: Object.values(depth).filter(d => d.k > 5).length, lo: Object.values(lo).filter(l => l.tex).length, hd: slots.map(s => [s.key, s.up.join('')]) }) };
+  pose: (b, u) => { const a = S.tr ? S.tr.a : S.node, c = NEXT[a].find(e => e.to === b).c; S.tr = { a, b, c, s: c.len * u }; S.pos = along(c, c.len * u); S.rings = 0; frozen = true; draw(); marker(); }, visit, walkTo, light, grow, style, key: keyOf, T, TOUR, tour: tourStart, tourMove, slots: () => slots, ready: () => ({ geo: !!geo, depth: Object.values(depth).filter(d => d.k > 5).length, lo: Object.values(lo).filter(l => l.tex).length, hd: slots.map(s => [s.key, s.up.join('')]) }) };
 start();
 }
