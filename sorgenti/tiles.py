@@ -69,7 +69,7 @@ def save(name,out,q=85):
             if n in varianti.VEDE:
                 c=S+f'tiles/crudo-{m}-{n}-{k}.png'; Q=varianti.maschera(n,k,2048)
                 if not v and Q.any(): cv2.imwrite(c,im[...,::-1],[16,1])
-                if v: q=cv2.GaussianBlur(Q.astype(np.float32),(0,0),1.2)[...,None]; im=np.clip(cv2.imread(c)[...,::-1]*(1-q)+im*q+.5,0,255).astype(np.uint8)
+                if v: mz=cv2.GaussianBlur(Q.astype(np.float32),(0,0),1.2)[...,None]; im=np.clip(cv2.imread(c)[...,::-1]*(1-mz)+im*mz+.5,0,255).astype(np.uint8)
             p=S+f'tiles/{m}{v}-{n}-{k}.webp'; Image.fromarray(im).save(p,quality=q,method=5); tot+=os.path.getsize(p)
             lo=cv2.resize(im,(256,256),interpolation=cv2.INTER_AREA); cv2.imwrite(S+f'tiles/lo-{m}{v}-{n}-{k}.png',lo[...,::-1])
     print(name,'MB',round(tot/1e6,2),flush=True)
