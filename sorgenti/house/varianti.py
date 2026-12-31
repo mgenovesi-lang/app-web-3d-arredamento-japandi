@@ -38,4 +38,4 @@ if __name__=='__main__':
             q=f'f{e}_{n}'
             if os.path.exists(B+f'exr/{q}.done') or os.path.exists(B+f'exr/{q}.tiled'): continue
             x,y,r,_=nodes.N[n]; r=[f'neo{e}' if k=='neonata' else k for k in r]; h=n in ('bi1','co3'); qa,qf=(None,{}) if n=='bi1' else riquadri(n)
-            pano.go(q,x,y,r,WA=1536,SA=12,N=2048 if h else 1536,SB=3 if h else 2,faces=list(qf) or None,qa=qa,qf=qf); open(B+f'exr/{q}.done','w').write('1')
+            pano.go(q,x,y,r,WA=1536,SA=8,N=2048 if h else 1536,SB=2,faces=list(qf) or None,qa=qa,qf=qf); open(B+f'exr/{q}.done','w').write('1')
