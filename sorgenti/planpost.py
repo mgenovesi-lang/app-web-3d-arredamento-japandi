@@ -1,11 +1,11 @@
 """pianta: immagine renderizzata dall'alto (se c'e') + muri pieni dal modello"""
 import json,os,numpy as np; from PIL import Image,ImageDraw
 from percorsi import S,O,KAW,PK; NERO,CHIARO,FONDO=('#8f6a75','#fff6f0','#fbe9e2') if KAW else ('#191917','#f4f1ea','#e4ddd2')   # muri, soglie, sfondo
- X0,X1,Y0,Y1=-.6,18.5,-2.6,8.5; K=4; PX=66; W,H=int((Y1-Y0)*PX),int((X1-X0)*PX)
+X0,X1,Y0,Y1=-.6,18.5,-2.6,8.5; K=4; PX=66; W,H=int((Y1-Y0)*PX),int((X1-X0)*PX)
 P=lambda p:((p[1]-Y0)*PX*K,(p[0]-X0)*PX*K)
 def furniture(im):   # mobili alti tagliati dalla sezione: legno invece di nero
     import cv2
-    a=np.array(im); m=(a.max(-1)<14).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((4,4),np.uint8)); m[770:918,601:]=0; n,l,st,_=cv2.connectedComponentsWithStats(m)
+    a=np.array(im); m=(a.max(-1)<(70 if KAW else 14)).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((4,4),np.uint8)); m[770:918,601:]=0; n,l,st,_=cv2.connectedComponentsWithStats(m)
     q=np.zeros_like(m)
     for i in range(1,n):
         if st[i,4]>60: q[l==i]=1
