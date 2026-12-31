@@ -26,16 +26,23 @@ const SEE = {
   se3: ['se1', 'se2', 'se4'], se4: ['se1', 'se2', 'se3']
 };
 const ROOMS = {
-  salotto: { n: 'Salotto', m: '13,4 m²', at: 'sa1', yaw: 252, p: [9.2, 2.1], d: 'Divano in bouclé su base di rovere, boiserie a listelli dietro la TV e lampade di carta. Scacchiera sul tavolino, console a portata di mano, balcone davanti.' },
-  cucina: { n: 'Cucina', m: '14,5 m²', at: 'cu2', yaw: 62, p: [12.35, 1.3], d: 'Fronti neri, piano effetto cemento e colonne in rovere. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; ramen e bonsai in pixel art alle pareti.' },
-  camera: { n: 'Camera', m: '15,9 m²', at: 'ca2', yaw: 42, p: [5.75, 2.1], d: 'Letto basso con pedana in rovere, testata a listelli e fasi lunari. Armadio a tutta parete con ante effetto shoji; sul comodino il globo è un D20.' },
-  studio: { n: 'Studio', m: '11,9 m²', at: 'st1', yaw: 338, p: [2.0, 1.4], d: 'Due scrivanie una di fronte all’altra. Da un lato il computer da gaming davanti ai listelli; dall’altro la macchina da ricamo Brother Innov-is NV880E e un iMac rosa, con i fili ordinati per colore alla parete. L’angolo retrogaming è fra le due, accanto alla finestra.' },
+  salotto: { n: 'Salotto', m: '13,4 m²', at: 'sa1', yaw: 252, p: [9.2, 2.1], d: 'Divano in bouclé su base di rovere, boiserie a listelli dietro la TV e lampade di carta. Una poltrona da orsetto, un capibara e un onigiri di peluche; scacchiera sul tavolino e balcone davanti.' },
+  cucina: { n: 'Cucina', m: '14,5 m²', at: 'cu2', yaw: 62, p: [12.35, 1.3], d: 'Fronti neri, piano effetto cemento e colonne in rovere. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; tazze con le orecchie da gatto e un poster di sushi sorridenti.' },
+  camera: { n: 'Camera', m: '15,9 m²', at: 'ca2', yaw: 42, p: [5.75, 2.1], d: 'Letto basso con pedana in rovere, testata a listelli e fasi lunari. Armadio a tutta parete con ante effetto shoji; sul comodino il globo è un D20 e un axolotl aspetta fra i cuscini.' },
+  studio: { n: 'Studio', m: '11,9 m²', at: 'st1', yaw: 338, p: [2.0, 1.4], d: 'Due scrivanie una di fronte all’altra. Da un lato il computer da gaming davanti ai listelli; dall’altro la macchina da ricamo Brother Innov-is NV880E e un iMac rosa, con i fili ordinati per colore alla parete. L’angolo retrogaming è fra le due, accanto alla finestra, e la sedia ha le orecchie da gatto.' },
   neonata: { n: 'Stanza della neonata', m: '5,9 m²', at: 'bi1', yaw: 128, p: [1.0, 4.6], d: 'Lettino a sbarre lontano dalla finestra, con dentro solo il materasso. Poltrona a dondolo per allattare, fasciatoio con cassetti e palestrina in legno; sulla parete colline, luna e Orsa minore, in alto un sistema solare di feltro.' },
-  corridoio: { n: 'Corridoio', m: '10,9 m²', at: 'co1', yaw: 8, p: [6.6, 5.0], d: 'Mensola lunga quasi cinque metri con luce sotto: robot, razzi e macchine fotografiche. Sopra, il codice Konami, un labirinto e l’attrattore di Lorenz.' },
-  bagno: { n: 'Bagno', m: '4,5 m²', at: 'ba1', yaw: 62, p: [9.9, 6.95], d: 'Mobile in rovere con lavabo d’appoggio, specchio tondo retroilluminato e doccia in mosaico bianco con un cuore a pixel.' },
-  attesa: { n: 'Sala d’attesa', m: '9 m²', at: 'at1', yaw: 335, p: [13.65, 5.2], s: 1, d: 'Due poltrone davanti alla boiserie, scaffale di giochi da tavolo e libri da sfogliare, angolo tisane. È cieca, quindi la luce è pensata anche per il giorno.' },
+  corridoio: { n: 'Corridoio', m: '10,9 m²', at: 'co1', yaw: 8, p: [6.6, 5.0], d: 'Mensola lunga quasi cinque metri con luce sotto: robot, razzi, macchine fotografiche e piccoli mochi. Sopra, il codice Konami, un labirinto e l’attrattore di Lorenz.' },
+  bagno: { n: 'Bagno', m: '4,5 m²', at: 'ba1', yaw: 62, p: [9.9, 6.95], d: 'Mobile in rovere con lavabo d’appoggio, specchio tondo retroilluminato con le orecchie da gatto e doccia in mosaico bianco con un cuore a pixel.' },
+  attesa: { n: 'Sala d’attesa', m: '9 m²', at: 'at1', yaw: 335, p: [13.65, 5.2], s: 1, d: 'Due poltrone davanti alla boiserie, sgabelli a fungo per i più piccoli, scaffale di giochi da tavolo, angolo tisane. È cieca, quindi la luce è pensata anche per il giorno.' },
   wc: { n: 'Antibagno e WC', m: '2,4 m²', at: 'wc1', yaw: 40, p: [11.75, 7.2], s: 1, d: 'Lavabo con mensola in rovere e specchio ovale; il WC è un piccolo ambiente color argilla con un gatto a pixel.' },
-  sedute: { n: 'Sala sedute', m: '18,7 m²', at: 'se4', yaw: 263, p: [15.85, 1.75], s: 1, d: 'Verso la finestra la zona gioco: tenda per leggere, trenino, tavolo della sabbia, lavagna e tavolino da disegno ad altezza di bambino. Verso l’ingresso la scrivania per i colloqui, con due sedie per i genitori.' }
+  sedute: { n: 'Sala sedute', m: '18,7 m²', at: 'se4', yaw: 263, p: [15.85, 1.75], s: 1, d: 'Verso la finestra la zona gioco: tenda per leggere, trenino, tavolo della sabbia, lavagna, tavolino da disegno e quattro mochi delle emozioni. Verso l’ingresso la scrivania per i colloqui, con due sedie per i genitori.' }
+};
+/* la cameretta cresce: a 3 e 6 anni cambia la stanza intera (bi1) e cio' che se ne vede dal corridoio */
+const AGES = [0, 3, 6], GROWS = { bi1: 'px nx py ny pz nz', di1: 'nx nz', co1: 'nx', co2: 'nx', co3: 'nx' };
+const GROWN = {
+  0: { n: ROOMS.neonata.n, d: ROOMS.neonata.d },
+  3: { n: 'Cameretta, 3 anni', d: 'Letto basso a casetta, da cui si scende da soli. Giochi e libri stanno alla sua altezza, il tavolino ha gli sgabelli a fungo e sul metro ci sono i primi tre compleanni. Murale, pianeti e orsetto sono rimasti.' },
+  6: { n: 'Cameretta, 6 anni', d: 'Letto singolo con i cassettoni e la testata da gatto, scrivania sotto la finestra e libreria con le orecchie. Lo zainetto è pronto per la scuola, il metro arriva a 116 centimetri e l’orsetto dorme ancora lì.' }
 };
 const START = 'salotto';
 /* riquadro della pianta (metri) */
@@ -85,7 +92,7 @@ function route(a, b) {              // percorso piu' corto fra due punti (Dijkst
 }
 
 /* ---------- stato ---------- */
-const S = { node: 'sa1', mode: 'd', pos: [9.95, 3.55], yaw: 252, pitch: -7, zoom: 1, tr: null, queue: [], v: 0, steer: true, end: null, fade: null, hold: false, vy: 0, vp: 0, rings: 1 };
+const S = { node: 'sa1', mode: 'd', pos: [9.95, 3.55], yaw: 252, pitch: -7, zoom: 1, age: 0, tr: null, queue: [], v: 0, steer: true, end: null, endP: -6, fade: null, wantMode: null, wantAge: null, hold: false, vy: 0, vp: 0, rings: 1 };
 const DRIFT = { on: !calm, t: 0 };
 let prevNode = null;
 
@@ -148,16 +155,25 @@ function setupGL() {
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   P = {}; for (const k in SRC) P[k] = program(SRC[k]);
   slots = Array.from({ length: POOL }, () => ({ tex: cube(HD, gl.RGBA8, 1, gl.LINEAR), key: null, m: new Float32Array(6), up: [0, 0, 0, 0, 0, 0], used: 0 }));
-  lo = {}; depth = {}; geo = null; queueUp.length = 0;
+  lo = {}; depth = {}; geo = null; ageGeo = {}; queueUp.length = 0;
   quad = gl.createVertexArray(); gl.bindVertexArray(quad); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.bindVertexArray(null);
   if (geoData) uploadGeo();
 }
-function uploadGeo() {
+function vao(g) {
   const v = gl.createVertexArray(); gl.bindVertexArray(v);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, geoData.v, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, geoData.i, gl.STATIC_DRAW); gl.bindVertexArray(null);
-  geo = { vao: v, n: geoData.i.length, fb: gl.createFramebuffer() }; wake();
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, g.v, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.i, gl.STATIC_DRAW); gl.bindVertexArray(null);
+  return { vao: v, n: g.i.length, nb: g.nb };
+}
+function uploadGeo() { geo = { ...vao(geoData), fb: gl.createFramebuffer() }; for (const a in ageData) ageGeo[a] = vao(ageData[a]); wake(); }
+const ageData = {}, ageWait = {}; let ageGeo = {};
+function loadAge(a) { return ageWait[a] = ageWait[a] || fetch(`geo-${a}.json`).then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(unpack).then(g => { ageData[a] = g; if (geo) { ageGeo[a] = vao(g); wake(); } }).catch(e => { delete ageWait[a]; throw e; }); }
+const dk = n => S.age && GROWS[n] ? n + S.age : n; // la profondita' vista da un punto dipende dall'eta' solo se da li' si vede la cameretta
+const solid = n => geo && !(S.age && GROWS[n] && !ageGeo[S.age]);
+function house() {                  // la casa, piu' la cameretta dell'eta' scelta
+  const k = S.age && ageGeo[S.age]; gl.bindVertexArray(geo.vao); gl.drawElements(gl.TRIANGLES, S.age ? geo.nb : geo.n, gl.UNSIGNED_INT, 0);
+  if (k) { gl.bindVertexArray(k.vao); gl.drawElements(gl.TRIANGLES, k.n, gl.UNSIGNED_INT, 0); }
 }
 
 /* ---------- caricamento ---------- */
@@ -182,11 +198,12 @@ async function loadLo(key) {
   t.ready.catch(() => { if (lo[key] === t) delete lo[key]; }); return t.ready;
 }
 const queueUp = []; let decoding = 0; const queueDec = [];
-const keyOf = (n, m = S.mode) => m + '-' + n;
+const keyOf = (n, m = S.mode, a = S.age) => m + (a && GROWS[n] ? a : '') + '-' + n;
+const tile = (key, i) => { const n = key.slice(key.indexOf('-') + 1); return `t/${key[1] === '-' || GROWS[n].includes(FACE[i]) ? key : key[0] + '-' + n}-${FACE[i]}.webp`; }; // le facce che non cambiano sono le stesse per ogni eta'
 function pinned() {
   const k = new Set([keyOf(S.node)]);
   if (S.tr) { k.add(keyOf(S.tr.a)); k.add(keyOf(S.tr.b)); }
-  if (S.fade) k.add(S.fade.from + '-' + S.node); return k;
+  if (S.fade) k.add(S.fade.from); return k;
 }
 function wantHD(key, extra) {       // assegna una texture HD e mette in coda le sei facce, prima quelle inquadrate
   let s = slots.find(q => q.key === key);
@@ -197,7 +214,7 @@ function wantHD(key, extra) {       // assegna una texture HD e mette in coda le
   }
   s.used = performance.now(); if (s.asked) return; s.asked = true;
   const f = forward(), ord = [0, 1, 2, 3, 4, 5].sort((a, b) => dot(FDIR[b], f) - dot(FDIR[a], f));
-  for (const i of ord) queueDec.push({ s, key, i, u: `t/${key}-${FACE[i]}.webp`, extra }); pump();
+  for (const i of ord) queueDec.push({ s, key, i, u: tile(key, i), extra }); pump();
 }
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 function pump() {
@@ -225,18 +242,22 @@ function onRest() {                 // da fermi: carica qui in HD, poi prepara i
     const s = slots.find(q => q.key === keyOf(here)); if (!s || s.up.some(x => !x)) { idleT = setTimeout(step, 250); return; }
     const best = ahead(here, S.yaw) || NEXT[here][0], order = [best.to, ...near.filter(n => n !== best.to)];
     if (POOL > 2) { lookahead = new Set([keyOf(best.to)]); wantHD(keyOf(best.to), true); }
-    for (const n of order) for (const f of FACE) { if (S.node !== here || S.mode !== m) return; try { await blob(`t/${keyOf(n)}-${f}.webp`); } catch (e) { return; } }
+    const list = T.next ? [keyOf(T.next.n, m, T.next.a ?? S.age)] : []; if (here === 'bi1') { for (const a of AGES) if (a !== S.age) { if (a) loadAge(a).catch(() => { }); loadLo(keyOf(here, m, a)).catch(() => { }); list.push(keyOf(here, m, a)); } }
+    for (const k of [...list, ...order.map(n => keyOf(n))]) for (let i = 0; i < 6; i++) { if (S.node !== here || S.mode !== m) return; try { await blob(tile(k, i)); } catch (e) { return; } }
   }, 350);
 }
-async function loadGeo() {
-  const j = await (await fetch('geo.json')).json(), raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unpack(j) {
+  const raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   let b = raw(j.i), k = 0; const rd = () => { let r = 0, s = 0, c; do { c = b[k++]; r |= (c & 127) << s; s += 7; } while (c & 128); return r >>> 0; };
   const I = new Uint32Array(j.nt * 3); let hw = 0;
   for (let i = 0; i < I.length; i++) { const d = rd(); I[i] = d ? hw - d : hw++; if (i % 150000 === 149999) await new Promise(r => setTimeout(r)); }
   b = raw(j.v); k = 0; const V = new Float32Array(j.nv * 3);
   for (let c = 0; c < 3; c++) { let p = 0; for (let i = 0; i < j.nv; i++) { const z = rd(); p += (z >>> 1) ^ -(z & 1); V[i * 3 + c] = p * j.q + j.o[c]; } await new Promise(r => setTimeout(r)); }
-  const g = {}; for (const k in j.g || {}) { g[k] = j.g[k]; g[k.slice(3) + k.slice(0, 3)] = { d: j.g[k].d.map(v => 1 / v), e: j.g[k].e.map(v => 1 / v) }; }
-  geoData = { v: V, i: I, g }; uploadGeo();
+  return { v: V, i: I, nb: (j.nb || j.nt) * 3 };
+}
+async function loadGeo() {
+  const j = await (await fetch('geo.json')).json(), u = await unpack(j), g = {}; for (const k in j.g || {}) { g[k] = j.g[k]; g[k.slice(3) + k.slice(0, 3)] = { d: j.g[k].d.map(v => 1 / v), e: j.g[k].e.map(v => 1 / v) }; }
+  geoData = { ...u, g }; uploadGeo(); if (S.age) loadAge(S.age).catch(() => { });
 }
 
 /* ---------- matrici ---------- */
@@ -252,24 +273,24 @@ function tans() { const a = W / H, v = a >= 1.6 ? 60 : a >= 1 ? 72 - (a - 1) * 2
 /* ---------- profondita' vista da ogni punto (una faccia alla volta) ---------- */
 const CUBECAM = [[[0, 0, -1], [0, -1, 0], [1, 0, 0]], [[0, 0, 1], [0, -1, 0], [-1, 0, 0]], [[1, 0, 0], [0, 0, 1], [0, 1, 0]], [[1, 0, 0], [0, 0, -1], [0, -1, 0]], [[1, 0, 0], [0, -1, 0], [0, 0, 1]], [[-1, 0, 0], [0, -1, 0], [0, 0, -1]]];
 function depthFaces(n, max) {
-  if (!geo) return false;
-  let d = depth[n];
+  if (!solid(n)) return false;
+  let d = depth[dk(n)];
   if (!d) {
-    d = depth[n] = { tex: cube(DS, gl.DEPTH_COMPONENT16, 1, gl.LINEAR), k: 0 };
+    d = depth[dk(n)] = { tex: cube(DS, gl.DEPTH_COMPONENT16, 1, gl.LINEAR), k: 0 };
     gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
   }
   if (d.k > 5) return true;
-  gl.bindFramebuffer(gl.FRAMEBUFFER, geo.fb); gl.viewport(0, 0, DS, DS); gl.useProgram(P.z.p); gl.bindVertexArray(geo.vao); gl.enable(gl.DEPTH_TEST); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, geo.fb); gl.viewport(0, 0, DS, DS); gl.useProgram(P.z.p); gl.enable(gl.DEPTH_TEST); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2);
   const e = [NODES[n][0], NODES[n][1], EYE];
   while (d.k < 6 && max-- > 0) {
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_CUBE_MAP_POSITIVE_X + d.k, d.tex, 0); gl.drawBuffers([gl.NONE]); gl.clear(gl.DEPTH_BUFFER_BIT);
-    const [r, u, f] = CUBECAM[d.k]; gl.uniformMatrix4fv(P.z.u.vp, false, viewProj({ r, u, f }, e, 1, 1, DN, DF)); gl.drawElements(gl.TRIANGLES, geo.n, gl.UNSIGNED_INT, 0); d.k++;
+    const [r, u, f] = CUBECAM[d.k]; gl.uniformMatrix4fv(P.z.u.vp, false, viewProj({ r, u, f }, e, 1, 1, DN, DF)); house(); d.k++;
   }
   gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return d.k > 5;
 }
 function depthIdle() {
   const seen = new Set([S.node]), q = [S.node];
-  while (q.length) { const n = q.shift(); if (!depth[n] || depth[n].k < 6) { depthFaces(n, 1); return true; } for (const e of NEXT[n]) if (!seen.has(e.to)) { seen.add(e.to); q.push(e.to); } }
+  while (q.length) { const n = q.shift(); const d = depth[dk(n)]; if ((!d || d.k < 6) && solid(n)) { depthFaces(n, 1); return true; } for (const e of NEXT[n]) if (!seen.has(e.to)) { seen.add(e.to); q.push(e.to); } }
   return false;
 }
 
@@ -284,26 +305,26 @@ function draw() {
   const B = basis(), [tx, ty] = tans(), e = [S.pos[0], S.pos[1], EYE], vp = viewProj(B, e, tx, ty, .03, 90);
   let a = keyOf(S.node), b = a, s = 0;
   if (S.tr) { a = keyOf(S.tr.a); b = keyOf(S.tr.b); s = smooth(.12, .88, S.tr.s / S.tr.c.len); if (!lo[b] || !lo[b].tex) s = 0; }
-  else if (S.fade) { a = S.fade.from + '-' + S.node; s = smooth(0, 1, S.fade.t); }
+  else if (S.fade) { a = S.fade.from; s = smooth(0, 1, S.fade.t); }
   let g = S.tr && geoData && geoData.g[S.tr.a + S.tr.b]; g = g ? g[S.mode] : [1, 1, 1];
   const gains = p => { gl.uniform3f(p.u.gA, ...g.map(v => Math.pow(v, s))); gl.uniform3f(p.u.gB, ...g.map(v => Math.pow(v, s - 1))); };
   gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
   const deep = !!(S.tr && geo && depthFaces(S.tr.a, 6) & depthFaces(S.tr.b, 6)); gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.DEPTH_TEST);
-  const bindDepth = () => { gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_CUBE_MAP, deep ? depth[S.tr.a].tex : dummyDepth()); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_CUBE_MAP, deep ? depth[S.tr.b].tex : dummyDepth()); };
+  const bindDepth = () => { gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_CUBE_MAP, deep ? depth[dk(S.tr.a)].tex : dummyDepth()); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_CUBE_MAP, deep ? depth[dk(S.tr.b)].tex : dummyDepth()); };
   gl.useProgram(P.sky.p); bindDepth(); gl.uniform1i(P.sky.u.far, deep ? 1 : 0);
   if (deep) for (const [u, n] of [['eA', S.tr.a], ['eB', S.tr.b]]) gl.uniform3f(P.sky.u[u], S.pos[0] - NODES[n][0], S.pos[1] - NODES[n][1], 0);
   bindView(P.sky, a, 0); bindView(P.sky, b, 2); gains(P.sky); gl.uniform1f(P.sky.u.s, s);
   gl.uniformMatrix3fv(P.sky.u.cam, false, [...B.r, ...B.u, -B.f[0], -B.f[1], -B.f[2]]); gl.uniform2f(P.sky.u.tn, tx, ty); gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   if (deep) {
     const A = NODES[S.tr.a], Z = NODES[S.tr.b], p = P.mesh; gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
-    gl.bindVertexArray(geo.vao); gl.useProgram(P.z.p); gl.uniformMatrix4fv(P.z.u.vp, false, vp); gl.colorMask(false, false, false, false); gl.drawElements(gl.TRIANGLES, geo.n, gl.UNSIGNED_INT, 0); // prima solo la profondita': ogni pixel si colora una volta
+    gl.useProgram(P.z.p); gl.uniformMatrix4fv(P.z.u.vp, false, vp); gl.colorMask(false, false, false, false); house(); // prima solo la profondita': ogni pixel si colora una volta
     gl.colorMask(true, true, true, true); gl.depthFunc(gl.LEQUAL); gl.useProgram(p.p); gains(p);
     bindView(p, a, 0); bindView(p, b, 2); bindDepth();
     gl.uniform3f(p.u.A, A[0], A[1], EYE); gl.uniform3f(p.u.B, Z[0], Z[1], EYE); gl.uniform1f(p.u.s, s); gl.uniformMatrix4fv(p.u.vp, false, vp);
-    gl.bindVertexArray(geo.vao); gl.drawElements(gl.TRIANGLES, geo.n, gl.UNSIGNED_INT, 0);
+    house();
   }
   if (S.rings > .01) {
-    const p = P.ring, d = depth[S.node]; gl.useProgram(p.p); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(quad);
+    const p = P.ring, d = depth[dk(S.node)]; gl.useProgram(p.p); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(quad);
     const ok = d && d.k > 5; gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_CUBE_MAP, ok ? d.tex : dummyDepth()); gl.uniform1i(p.u.hasD, ok ? 1 : 0);
     gl.uniform3f(p.u.A, NODES[S.node][0], NODES[S.node][1], EYE); gl.uniformMatrix4fv(p.u.vp, false, vp);
     for (const n of around) { gl.uniform3f(p.u.c, NODES[n][0], NODES[n][1], .03); gl.uniform1f(p.u.k, S.rings); gl.uniform1f(p.u.h, n === hover ? 1 : 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
@@ -319,15 +340,20 @@ function arrive() {
   $('tags').textContent = ''; tagEls = [];
   const here = NODES[S.node][2], done = new Set([here]);
   for (const e of NEXT[S.node]) {
-    const r = NODES[e.to][2]; if (done.has(r)) continue; done.add(r); const el = document.createElement('button'), sp = document.createElement('span'); el.className = 'tag'; sp.textContent = ROOMS[r].n; el.append(sp);
+    const r = NODES[e.to][2]; if (done.has(r)) continue; done.add(r); const el = document.createElement('button'), sp = document.createElement('span'); el.className = 'tag'; sp.textContent = nameOf(r); el.append(sp);
     el.onclick = () => { S.end = null; walkTo(e.to); }; $('tags').append(el); const p = e.door || NODES[e.to]; tagEls.push({ el, p: [p[0], p[1], 1.18] });
   }
-  roomInfo(here);
+  roomInfo(here); ageUI();
+  const m = S.wantMode, a = S.wantAge; S.wantMode = S.wantAge = null; if (m) light(m); if (a !== null) grow(a);
 }
+const yawOf = r => r === 'neonata' && S.age ? 150 : ROOMS[r].yaw; // da grande si guarda verso la finestra: scrivania e letto insieme
+const nameOf = r => r === 'neonata' ? GROWN[S.age].n : ROOMS[r].n, slug = r => r === 'neonata' && S.age ? r + '-' + S.age : r;
+function address() { try { history.replaceState(null, '', '#' + (T.on ? 'tour' : shown)); } catch (e) { } }
+function parse(h) { const m = /^#?([a-z]+)(?:-(3|6))?$/.exec(h), r = m && ROOMS[m[1]]; return r && NODES[r.at] ? { r: m[1], a: m[1] === 'neonata' ? +(m[2] || 0) : null } : null; }
 let shown = null;
 function roomInfo(r) {
-  if (shown === r) return; shown = r; const R = ROOMS[r]; $('rn').textContent = R.n; $('rm').textContent = R.m; $('rd').textContent = R.d; $('live').textContent = R.n;
-  document.querySelectorAll('#big button').forEach(b => b.setAttribute('aria-current', b.dataset.r === r)); try { history.replaceState(null, '', '#' + r); } catch (e) { }
+  const k = slug(r); if (shown === k) return; shown = k; const R = ROOMS[r]; $('rn').textContent = nameOf(r); $('rm').textContent = R.m; $('rd').textContent = r === 'neonata' ? GROWN[S.age].d : R.d; if (!T.on) $('live').textContent = nameOf(r);
+  document.querySelectorAll('#big button').forEach(b => b.setAttribute('aria-current', b.dataset.r === r)); address();
 }
 function project(vp, p) { const x = vp[0] * p[0] + vp[4] * p[1] + vp[8] * p[2] + vp[12], y = vp[1] * p[0] + vp[5] * p[1] + vp[9] * p[2] + vp[13], w = vp[3] * p[0] + vp[7] * p[1] + vp[11] * p[2] + vp[15]; return w > .05 ? [(x / w * .5 + .5) * W, (.5 - y / w * .5) * H, w] : null; }
 function tags(vp) {
@@ -345,8 +371,8 @@ function ringAt(x, y) { let b = null, s = 46; if (lastVP && !S.tr) for (const n 
 
 /* ---------- camminare ---------- */
 function walkTo(n, end) {
-  hideHint(); DRIFT.on = false; const from = S.tr ? S.tr.b : S.node; S.queue = n === from ? [] : route(from, n); S.end = end || null; S.steer = true;
-  if (!S.tr) { if (S.queue.length) hop(); else if (end) turnTo(end); } wake();
+  hideHint(); DRIFT.on = false; const from = S.tr ? S.tr.b : S.node; S.queue = n === from ? [] : route(from, n); S.end = end || null; S.endP = -6; S.steer = true;
+  if (!S.tr) { if (S.queue.length) hop(); else if (end) turnTo(end, S.endP); } wake();
 }
 function hop() {
   const a = S.node, b = S.queue.shift(), e = NEXT[a].find(q => q.to === b); S.fade = null; prevNode = a; S.tr = { a, b, c: e.c, s: 0 };
@@ -356,7 +382,7 @@ function hop() {
 }
 function facing(a, b) {              // arrivando, lo sguardo va verso la stanza e non contro il muro
   const c = NEXT[a].find(e => e.to === b).c, n = c.pts.length, h = Math.atan2(c.pts[n - 1][1] - c.pts[n - 2][1], c.pts[n - 1][0] - c.pts[n - 2][0]) / D2R, R = ROOMS[NODES[b][2]];
-  if (R.at === b && Math.abs(adiff(R.yaw, h)) < 115) return R.yaw; const e = ahead(b, h, a, 75); return e ? bearing(b, e) : null;
+  const y = yawOf(NODES[b][2]); if (R.at === b && Math.abs(adiff(y, h)) < 115) return y; const e = ahead(b, h, a, 75); return e ? bearing(b, e) : null;
 }
 let turn = null; function turnTo(yaw, pitch = -6) { turn = { yaw, pitch }; wake(); }
 let frozen = false; // solo per le prove: ferma il cammino a meta' strada
@@ -365,7 +391,7 @@ function step(dt) {
   if (S.tr) {
     busy = true; let left = S.tr.c.len - S.tr.s; let k = S.tr.b; for (const n of S.queue) { left += NEXT[k].find(e => e.to === n).c.len; k = n; }
     if (S.hold && !S.queue.length && S.tr.s > S.tr.c.len * .35) { const e = ahead(S.tr.b, S.yaw, S.tr.a, 55); if (e) { S.queue.push(e.to); left += e.c.len; loadLo(keyOf(e.to)).catch(() => { }); } }
-    const ready = lo[keyOf(S.tr.b)] && lo[keyOf(S.tr.b)].tex, vmax = calm ? 9 : left > 5 ? 3 : 1.75; S.v = Math.min(S.v + 3 * dt, vmax, Math.sqrt(2 * 2.4 * left) + .06); if (!ready && S.tr.s > S.tr.c.len * .1) S.v = 0;
+    const ready = lo[keyOf(S.tr.b)] && lo[keyOf(S.tr.b)].tex, vmax = calm ? 9 : T.play ? (left > 5 ? 2.5 : 1.5) : left > 5 ? 3 : 1.75; S.v = Math.min(S.v + 3 * dt, vmax, Math.sqrt(2 * 2.4 * left) + .06); if (!ready && S.tr.s > S.tr.c.len * .1) S.v = 0;
     S.tr.s += S.v * dt;
     while (S.tr && S.tr.s >= S.tr.c.len - 1e-3) {
       const over = S.tr.s - S.tr.c.len; S.node = S.tr.b; S.tr = null;
@@ -376,16 +402,17 @@ function step(dt) {
       if (S.steer && !drag) {
         const u = S.tr.s / S.tr.c.len, q = along(S.tr.c, S.tr.s + .55), r = along(S.tr.c, S.tr.s - .15); let y = Math.atan2(q[1] - r[1], q[0] - r[0]) / D2R, w = 3.4;
         if (!S.queue.length && S.end !== null && u > .35) { y = S.end; w = 3; }
-        S.yaw += adiff(y, S.yaw) * (1 - Math.exp(-dt * w)); S.pitch += (-6 - S.pitch) * (1 - Math.exp(-dt * 1.5));
+        S.yaw += adiff(y, S.yaw) * (1 - Math.exp(-dt * w)); S.pitch += ((S.queue.length ? -6 : S.endP) - S.pitch) * (1 - Math.exp(-dt * 1.5));
       }
-    } else if (S.end !== null && S.steer) { turnTo(S.end); S.end = null; }
+    } else if (S.end !== null && S.steer) { turnTo(S.end, S.endP); S.end = null; }
   }
   if (turn) { const d = adiff(turn.yaw, S.yaw), p = turn.pitch - S.pitch, k = calm ? 1 : 1 - Math.exp(-dt * 4); S.yaw += d * k; S.pitch += p * k; if (Math.abs(d) < .15 && Math.abs(p) < .15) turn = null; busy = true; }
   if (S.fade) { S.fade.t += dt / (calm ? .15 : .7); if (S.fade.t >= 1) S.fade = null; busy = true; }
   if (!drag && (Math.abs(S.vy) > .5 || Math.abs(S.vp) > .5)) { S.yaw += S.vy * dt; S.pitch = clamp(S.pitch + S.vp * dt, -85, 85); const k = Math.exp(-dt * 4.5); S.vy *= k; S.vp *= k; busy = true; }
   if (keys.size && !S.tr || keys.size && turnKeys()) { const t = turnKeys(); if (t) { S.steer = false; turn = null; S.yaw += t * 78 * dt; busy = true; } }
   if (DRIFT.on) { DRIFT.t += dt; S.yaw += Math.cos(DRIFT.t * .33) * 1.5 * dt; busy = true; if (DRIFT.t > 24) DRIFT.on = false; }
-  const rt = S.tr ? 0 : 1; if (S.rings !== rt) { S.rings = clamp(S.rings + (rt ? dt * 4 : -dt * 7), 0, 1); busy = true; }
+  if (T.play && tourStep(dt)) busy = true;
+  const rt = S.tr || T.on ? 0 : 1; if (S.rings !== rt) { S.rings = clamp(S.rings + (rt ? dt * 4 : -dt * 7), 0, 1); busy = true; }
   for (const s of slots) for (let i = 0; i < 6; i++) if (s.up[i] && s.m[i] < 1) { s.m[i] = Math.min(1, s.m[i] + dt * 5); busy = true; }
   return busy;
 }
@@ -395,7 +422,7 @@ let raf = 0, last = 0, slow = 0, cnt = 0;
 function wake() { if (!raf && gl) { raf = requestAnimationFrame(frame); } }
 function frame(t) {
   raf = 0; if (gl.isContextLost()) return; const gap = t - last, dt = clamp(gap / 1000, .001, .05); last = t;
-  const up = uploadOne(), busy = step(gap > 300 ? .016 : dt); draw(); marker(); progress();
+  const up = uploadOne(), busy = step(gap > 300 ? .016 : dt); draw(); marker(); progress(); if (T.on) tourBar();
   let more = false; if (!S.tr && geo && !up) more = depthIdle();
   if (S.tr && gap < 300) { slow += gap; if (++cnt === 24) { if (slow / cnt > 24 && resScale > .55) { resScale *= .8; size(); } slow = cnt = 0; } }
   if (busy || up || more || drag || keys.size || queueUp.length) wake();
@@ -411,10 +438,10 @@ let mk = ''; function marker() {
 }
 
 /* ---------- comandi ---------- */
-const ptr = new Map(); let drag = false, moved = 0, pinch = 0, tDown = 0, hinted = false; const keys = new Set();
+const ptr = new Map(); let quiet = false, drag = false, moved = 0, pinch = 0, tDown = 0, hinted = false; const keys = new Set();
 function hideHint() { if (!hinted) { hinted = true; $('hint').classList.add('off'); try { localStorage.setItem('casa-hint', '1'); } catch (e) { } } }
 cv.addEventListener('pointerdown', e => {
-  cv.focus({ preventScroll: true }); try { cv.setPointerCapture(e.pointerId); } catch (x) { } ptr.set(e.pointerId, [e.clientX, e.clientY]); DRIFT.on = false; turn = null; S.vy = S.vp = 0;
+  cv.focus({ preventScroll: true }); try { cv.setPointerCapture(e.pointerId); } catch (x) { } ptr.set(e.pointerId, [e.clientX, e.clientY]); quiet = T.play; tourPause(); DRIFT.on = false; turn = null; S.vy = S.vp = 0;
   if (ptr.size === 1) { drag = true; moved = 0; tDown = e.timeStamp; cv.classList.add('drag'); lastMove = e.timeStamp; } else pinch = spread(); wake();
 });
 const spread = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; }; let lastMove = 0;
@@ -430,7 +457,7 @@ cv.addEventListener('pointermove', e => {
 function up(e) {
   if (!ptr.delete(e.pointerId)) return; if (ptr.size) return; drag = false; cv.classList.remove('drag');
   if (e.timeStamp - lastMove > 90 || calm) S.vy = S.vp = 0; S.vy = clamp(S.vy, -260, 260); S.vp = clamp(S.vp, -160, 160);
-  if (e.type === 'pointerup' && moved < 6 && e.timeStamp - tDown < 500) tap(e.clientX, e.clientY); wake();
+  if (!quiet && e.type === 'pointerup' && moved < 6 && e.timeStamp - tDown < 500) tap(e.clientX, e.clientY); wake();
 }
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 function tap(x, y) {
@@ -442,11 +469,12 @@ function tap(x, y) {
   }
   if (best) walkTo(best);
 }
-cv.addEventListener('wheel', e => { e.preventDefault(); S.zoom = clamp(S.zoom * Math.exp(e.deltaY * .0012), .38, 1.2); wake(); }, { passive: false });
+cv.addEventListener('wheel', e => { e.preventDefault(); tourPause(); S.zoom = clamp(S.zoom * Math.exp(e.deltaY * .0012), .38, 1.2); wake(); }, { passive: false });
 const turnKeys = () => (keys.has('ArrowLeft') || keys.has('q') ? 1 : 0) - (keys.has('ArrowRight') || keys.has('e') ? 1 : 0);
 function go(dir) { if (S.tr) return; const e = ahead(S.node, S.yaw + dir, null, 60); if (!e) return; const y = S.yaw; S.end = null; walkTo(e.to); if (dir) { S.steer = false; S.end = null; S.yaw = y; } }
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; if ($('plan').classList.contains('on')) { if (e.key === 'Escape') plan(false); return; } if (e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
+  if (T.on && tourKey(e)) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd', 'q', 'e', 'm', 'l'].includes(k)) return; e.preventDefault(); DRIFT.on = false; hideHint();
   if (k === 'm') { plan(true); return; } if (k === 'l') { light(S.mode === 'd' ? 'e' : 'd'); return; } if (keys.has(k)) return; keys.add(k);
   if (k === 'ArrowUp' || k === 'w') { S.hold = true; go(0); } else if (k === 'ArrowDown' || k === 's') go(180); else if (k === 'a') go(90); else if (k === 'd') go(-90); wake();
@@ -457,24 +485,114 @@ const wb = $('walk'), stop = () => { S.hold = false; };
 wb.addEventListener('pointerdown', e => { e.preventDefault(); try { wb.setPointerCapture(e.pointerId); } catch (x) { } S.hold = true; hideHint(); DRIFT.on = false; if (!S.tr) { if (ahead(S.node, S.yaw)) go(0); else turnTo(bearing(S.node, ahead(S.node, S.yaw, null, 181))); } });
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => wb.addEventListener(t, stop)); wb.addEventListener('contextmenu', e => e.preventDefault());
 wb.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); if (ahead(S.node, S.yaw)) go(0); else turnTo(bearing(S.node, ahead(S.node, S.yaw, null, 181))); } });
+const lit = m => { $('day').setAttribute('aria-pressed', m === 'd'); $('eve').setAttribute('aria-pressed', m === 'e'); };
 async function light(m) {
-  if (S.mode === m || S.tr) return; $('day').setAttribute('aria-pressed', m === 'd'); $('eve').setAttribute('aria-pressed', m === 'e'); const n = S.node, from = S.mode;
-  try { await loadLo(m + '-' + n); } catch (e) { $('day').setAttribute('aria-pressed', from === 'd'); $('eve').setAttribute('aria-pressed', from === 'e'); return; }
-  if (S.tr || S.node !== n) { S.mode = m; if (S.tr) { loadLo(keyOf(S.tr.a)); loadLo(keyOf(S.tr.b)); wantHD(keyOf(S.tr.b)); } else onRest(); wake(); return; }
-  S.fade = { from, t: 0 }; S.mode = m; onRest(); try { localStorage.setItem('casa-luce', m); } catch (e) { } wake();
+  lit(m); if (S.tr) { S.wantMode = m; return; } if (S.mode === m) return; const n = S.node, old = S.mode; // camminando si aspetta l'arrivo
+  try { await loadLo(keyOf(n, m)); } catch (e) { lit(old); return; }
+  if (S.tr) { S.wantMode = m; return; } const from = keyOf(S.node); S.mode = m; if (S.node === n) S.fade = { from, t: 0 };
+  onRest(); try { localStorage.setItem('casa-luce', m); } catch (e) { } wake();
 }
+/* ---------- la cameretta cresce ---------- */
+const sharp = (key, ms) => new Promise(ok => { const t0 = performance.now(), f = () => { const s = slots.find(q => q.key === key); if (!s || s.up.every(x => x) || performance.now() - t0 > ms) ok(); else setTimeout(f, 40); }; f(); });
+let goal = 0;
+async function grow(a) {
+  goal = a; ageUI(); if (S.tr) { S.wantAge = a; return; } if (S.age === a) return; const n = S.node, m = S.mode;
+  if (GROWS[n]) {                   // prima si preparano immagine e geometria, poi la dissolvenza
+    const k = keyOf(n, m, a); try { await Promise.all([loadLo(k), a ? loadAge(a).catch(() => { }) : 0]); } catch (e) { if (goal === a) { goal = S.age; ageUI(); } return; }
+    if (goal !== a) return; if (!S.tr && S.node === n && S.mode === m) { wantHD(k); await sharp(k, 1200); }
+    if (goal !== a) return; if (S.tr) { S.wantAge = a; return; }
+  } else if (a) loadAge(a).catch(() => { });
+  const from = keyOf(S.node); S.age = a; if (keyOf(S.node) !== from) S.fade = { from, t: 0 };
+  dress();
+  if (GROWS[S.node]) arrive(); onRest(); wake();
+}
+function dress() {                  // pianta ed etichette seguono l'eta'
+  document.querySelectorAll('.pl .grow').forEach(i => { if (S.age) i.src = `plan-${S.age}.webp`; i.hidden = !S.age; }); const l = document.querySelector('#big [data-r=neonata] span'); if (l) l.textContent = nameOf('neonata');
+}
+const ag = $('age'); let agp = null; // null, oppure la posizione del dito sul cursore (0-2)
+function ageUI() {
+  const on = !T.on && NODES[S.tr ? S.tr.b : S.node][2] === 'neonata'; ag.classList.toggle('off', !on); ag.tabIndex = on ? 0 : -1;
+  const i = AGES.indexOf(goal); ag.style.setProperty('--i', agp ?? i); ag.setAttribute('aria-valuenow', goal); ag.setAttribute('aria-valuetext', goal ? goal + ' anni' : 'neonata'); [...ag.children].slice(1).forEach((c, k) => c.classList.toggle('on', k === Math.round(agp ?? i)));
+}
+const agAt = e => { const b = ag.getBoundingClientRect(); return clamp((e.clientX - b.left - 4) / (b.width - 8) * 3 - .5, 0, 2); };
+ag.addEventListener('pointerdown', e => { e.preventDefault(); try { ag.setPointerCapture(e.pointerId); } catch (x) { } agp = agAt(e); ag.classList.add('drag'); ageUI(); });
+ag.addEventListener('pointermove', e => { if (agp === null) return; agp = agAt(e); const a = AGES[Math.round(agp)]; if (a !== goal && Math.abs(agp - Math.round(agp)) < .3) grow(a); ageUI(); });
+ag.addEventListener('pointerup', () => { if (agp === null) return; const a = AGES[Math.round(agp)]; agp = null; ag.classList.remove('drag'); grow(a); });
+ag.addEventListener('pointercancel', () => { agp = null; ag.classList.remove('drag'); ageUI(); });
+ag.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, Home: -9, End: 9 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); grow(AGES[clamp(AGES.indexOf(goal) + d, 0, 2)]); });
+
+/* ---------- la visita guidata ---------- */
+const TOUR = [
+  { n: 'sa1', y: [298, 215], p: -9, s: 9, r: 'Salotto', t: 'Boiserie a listelli dietro la TV, balcone in fondo e un divano in bouclé su base di rovere.' },
+  { n: 'sa2', y: [152, 78], p: -9, s: 8, r: 'Salotto', t: 'La poltrona è un orsetto. Sul divano abitano un onigiri e un capibara con lo yuzu in testa.' },
+  { n: 'cu2', y: [98, 18], p: -9, s: 9, r: 'Cucina', t: 'Fronti neri e colonne in rovere. Le tazze hanno le orecchie da gatto e i mochi in tavola sorridono.' },
+  { n: 'ba1', y: [82, 2], p: -4, s: 7, r: 'Bagno', t: 'Doccia in mosaico con un cuore a pixel. Lo specchio retroilluminato ha le orecchie.' },
+  { n: 'ca2', y: [84, 14], p: -9, s: 8, r: 'Camera', t: 'Letto basso, testata a listelli e fasi lunari. Un axolotl e un gatto dormono fra i cuscini.' },
+  { n: 'st1', y: [228, 146], p: -9, s: 8, r: 'Studio', t: 'Il lato gaming: tre schermi, sedia con le orecchie e la libreria dei giochi.' },
+  { n: 'st1', y: [302, 372], p: -13, s: 8, r: 'Studio', t: 'Di fronte, la macchina da ricamo Brother e l’iMac rosa, con i fili in ordine di colore.' },
+  { n: 'bi1', y: [196, 102], p: -15, s: 8, r: 'La cameretta, da neonata', t: 'Lettino vicino al murale, poltrona per allattare, fasciatoio e palestrina in legno.', a: 0 },
+  { n: 'bi1', y: [102, 198], p: -15, s: 8, r: 'La cameretta a 3 anni', t: 'Letto a casetta da cui si scende da soli, giochi e libri alla sua altezza, sgabelli a fungo.', a: 3 },
+  { n: 'bi1', y: [198, 104], p: -15, s: 8, r: 'La cameretta a 6 anni', t: 'Letto con cassettoni, scrivania sotto la finestra e libreria da gatto. L’orsetto è sempre lui.', a: 6 },
+  { n: 'co1', y: [66, 6], p: -6, s: 6, r: 'Corridoio', t: 'Una mensola lunga quasi cinque metri, con robot, razzi e piccoli mochi.' },
+  { n: 'at1', y: [342, 276], p: -10, s: 7, r: 'Sala d’attesa', t: 'Da qui comincia lo studio professionale: due poltrone, giochi da tavolo e sgabelli per i più piccoli.', a: 0 },
+  { n: 'se4', y: [356, 284], p: -10, s: 8, r: 'Sala sedute', t: 'La scrivania per i colloqui, con due sedie per i genitori.' },
+  { n: 'se2', y: [302, 234], p: -12, s: 10, r: 'Sala sedute', t: 'La zona gioco: tenda, sabbia, lavagna e i quattro mochi delle emozioni, felice, triste, arrabbiato e sorpreso.' }
+];
+let typed = false; addEventListener('keydown', () => { typed = true; }, true); addEventListener('pointerdown', () => { typed = false; }, true); // il contorno di selezione serve solo a chi usa la tastiera
+const T = { on: false, play: false, i: 0, t: 0, st: '', w: 0, next: null, lock: null };
+const panAt = (s, t) => { const u = clamp(t / s.s, 0, 1), k = u < .15 ? u * u / .3 : u > .85 ? .85 - (1 - u) * (1 - u) / .3 : u - .075; return s.y[0] + (s.y[1] - s.y[0]) * (calm ? .5 : k / .85); }; // parte e si ferma con dolcezza
+const tourAge = i => { let a = 0; for (let k = 0; k <= i; k++) if (TOUR[k].a !== undefined) a = TOUR[k].a; return a; };
+async function jump(n) {            // dissolvenza da un punto a un altro, senza attraversare la casa
+  const i = T.i, dip = !!S.tr; try { await Promise.all([loadLo(keyOf(n)), dip && new Promise(r => { S.queue = []; cv.style.opacity = 0; setTimeout(r, 240); })]); } catch (e) { cv.style.opacity = 1; tourPause(); return; }
+  cv.style.opacity = 1; if (!T.play || T.i !== i) return; const from = keyOf(S.node); S.tr = null; S.queue = []; S.end = null; S.v = 0; S.node = n; S.pos = NODES[n].slice(0, 2); if (!dip) S.fade = { from, t: 0 }; arrive(); onRest(); wake();
+}
+function tourGo(skip) {             // raggiunge la tappa corrente
+  const s = TOUR[T.i], from = S.tr ? S.tr.b : S.node; T.st = 'go'; T.w = 0; T.next = TOUR[T.i + 1] || null; turn = null; S.vy = S.vp = 0; S.zoom = 1;
+  $('tn').textContent = s.r; $('tt').textContent = s.t; $('live').textContent = s.r + '. ' + s.t; const age = tourAge(T.i); if (age !== goal) grow(age);
+  let far = 0, k = from; for (const n of route(from, s.n)) { far += NEXT[k].find(e => e.to === n).c.len; k = n; }
+  if (far > .1 && (calm || far > (skip ? 4 : 14))) jump(s.n);
+  else { walkTo(s.n, panAt(s, T.t)); S.endP = s.p; if (!S.tr) turnTo(panAt(s, T.t), s.p); }
+  loadLo(keyOf(s.n)).catch(() => { }); wake();
+}
+function tourStep(dt) {
+  const s = TOUR[T.i];
+  if (T.st === 'go') {
+    if (S.tr || S.queue.length || S.fade || turn) return true;
+    if (S.node !== s.n || S.age !== goal || S.wantAge !== null) { if ((T.w += dt) > 9) tourPause(); return true; } // rete assente: si aspetta il pubblico
+    if (Math.abs(adiff(panAt(s, T.t), S.yaw)) > .5 || Math.abs(s.p - S.pitch) > .5) { turnTo(panAt(s, T.t), s.p); return true; }
+    const q = slots.find(x => x.key === keyOf(S.node)); if ((!q || q.up.some(x => !x)) && T.w < 5) { T.w += dt; return true; } T.st = 'look'; // si aspetta l'immagine nitida
+  }
+  T.t += dt; if (!calm) S.yaw = panAt(s, T.t);
+  if (T.t >= s.s) { if (T.i < TOUR.length - 1) { T.i++; T.t = 0; tourGo(); } else tourStop(); }
+  return true;
+}
+let tb = ''; function tourBar() { const u = clamp(T.t / TOUR[T.i].s, 0, 1).toFixed(3), k = T.i + '/' + u; if (k === tb) return; tb = k; [...$('ts').children].forEach((e, i) => e.style.setProperty('--u', i < T.i ? 1 : i > T.i ? 0 : u)); }
+async function awake(on) { try { if (on && !T.lock && navigator.wakeLock) { const l = await navigator.wakeLock.request('screen'); if (!T.play) { l.release(); return; } T.lock = l; l.addEventListener('release', () => { if (T.lock === l) T.lock = null; }); } else if (!on && T.lock) { const l = T.lock; T.lock = null; await l.release(); } } catch (e) { } }
+function tourUI() {
+  document.body.classList.toggle('touring', T.on); const b = $('tp'); b.setAttribute('aria-label', T.play ? 'Pausa' : 'Riprendi il tour'); b.classList.toggle('play', !T.play); ageUI(); awake(T.play);
+}
+function tourStart(i = 0) { hideHint(); DRIFT.on = false; if ($('plan').classList.contains('on')) plan(false); T.on = T.play = true; T.i = i; T.t = 0; tb = ''; tourGo(); tourUI(); address(); if (typed) $('tp').focus({ preventScroll: true }); }
+function tourPause() { if (!T.play) return; T.play = false; if (S.tr) { S.queue = []; S.end = null; } else turn = null; tourUI(); wake(); }
+function tourPlay() { if (T.play) return; T.play = true; tourGo(true); tourUI(); }
+function tourMove(d) { if (d < 0 && (T.t > 2.5 || T.i === 0)) d = 0; if (T.i + d >= TOUR.length) { tourStop(); return; } T.i += d; T.t = 0; T.play = true; tourGo(true); tourUI(); }
+function tourStop() { if (!T.on) return; const f = typed && $('tour').contains(document.activeElement); if (S.tr) S.queue = []; T.on = T.play = false; T.next = null; tourUI(); address(); if (f) $('go').focus({ preventScroll: true }); wake(); }
+function tourKey(e) { const f = { ' ': () => T.play ? tourPause() : tourPlay(), Escape: tourStop, ArrowRight: () => tourMove(1), ArrowLeft: () => tourMove(-1) }[e.key]; if (!f) return false; e.preventDefault(); f(); return true; }
+$('ts').append(...TOUR.map(() => document.createElement('i')));
+$('go').onclick = () => tourStart(); $('tp').onclick = () => T.play ? tourPause() : tourPlay(); $('tb').onclick = () => tourMove(-1); $('tf').onclick = () => tourMove(1); $('tx').onclick = tourStop;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && T.play) { T.lock = null; awake(true); } });
+
 $('day').onclick = () => light('d'); $('eve').onclick = () => light('e');
 $('room').onclick = () => { const b = $('room'); b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); };
-let back = null; function plan(on) { $('plan').classList.toggle('on', on); if (on) { back = document.activeElement; $('close').focus(); } else if (back) back.focus({ preventScroll: true }); }
+let back = null; function plan(on) { if (on) tourPause(); $('plan').classList.toggle('on', on); if (on) { back = document.activeElement; $('close').focus(); } else if (back) back.focus({ preventScroll: true }); }
 $('map').onclick = () => plan(true); $('close').onclick = () => plan(false);
 $('big').style.setProperty('--ar', (PLAN.y1 - PLAN.y0) / (PLAN.x1 - PLAN.x0));
 for (const r in ROOMS) {
   const R = ROOMS[r], b = document.createElement('button'), s = document.createElement('span'); s.textContent = R.n; b.append(s); b.dataset.r = r; if (R.s) b.className = 's';
   b.style.left = (R.p[1] - PLAN.y0) / (PLAN.y1 - PLAN.y0) * 100 + '%'; b.style.top = (R.p[0] - PLAN.x0) / (PLAN.x1 - PLAN.x0) * 100 + '%'; b.disabled = !NODES[R.at]; if (b.disabled) b.title = 'In arrivo'; b.onclick = () => { plan(false); visit(r); }; $('big').append(b);
 }
-function visit(r) { const R = ROOMS[r]; walkTo(R.at, R.yaw); }
+function visit(r) { tourStop(); walkTo(ROOMS[r].at, yawOf(r)); }
 for (const e of [$('me1'), $('me2')]) e.innerHTML = '<svg viewBox="-28 -28 56 56"><path d="M0 0-14-24A28 28 0 0 1 14-24Z" fill="#e2502f" opacity=".45"/><circle r="6" fill="#e2502f" stroke="#fff" stroke-width="2.4"/></svg>';
-addEventListener('hashchange', () => { const r = location.hash.slice(1); if (ROOMS[r] && NODES[ROOMS[r].at] && r !== shown) visit(r); });
+addEventListener('hashchange', () => { if (location.hash === '#tour') { if (!T.on) tourStart(); return; } const h = parse(location.hash); if (h && h.r + (h.a ? '-' + h.a : '') !== shown) { if (h.a !== null) grow(h.a); if (NODES[S.node][2] !== h.r) visit(h.r); } });
 
 /* ---------- avvio ---------- */
 function font() { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap'; document.head.append(l); }
@@ -482,16 +600,16 @@ async function start() {
   gl = cv.getContext('webgl2', { alpha: false, antialias: true, depth: true, powerPreference: 'high-performance' });
   if (!gl) { $('err').style.display = 'grid'; return; }
   try { if (localStorage.getItem('casa-hint')) { hinted = true; $('hint').classList.add('off'); } if (localStorage.getItem('casa-luce') === 'e') { S.mode = 'e'; $('day').setAttribute('aria-pressed', false); $('eve').setAttribute('aria-pressed', true); } } catch (e) { }
-  const h = ROOMS[location.hash.slice(1)] && NODES[ROOMS[location.hash.slice(1)].at] ? location.hash.slice(1) : START; S.node = ROOMS[h].at; S.yaw = ROOMS[h].yaw; S.pos = NODES[S.node].slice(0, 2);
+  const auto = location.hash === '#tour', h = parse(location.hash) || { r: START }; S.age = goal = h.a || 0; S.node = ROOMS[h.r].at; S.yaw = yawOf(h.r); if (auto) { S.node = TOUR[0].n; S.yaw = TOUR[0].y[0]; S.pitch = TOUR[0].p; } S.pos = NODES[S.node].slice(0, 2);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; });
   cv.addEventListener('webglcontextrestored', () => { POOL = 2; resScale = Math.min(resScale, .8); S.tr = null; S.queue = []; S.pos = NODES[S.node].slice(0, 2); setupGL(); size(); arrive(); onRest(); });
-  setupGL(); new ResizeObserver(size).observe(cv); size(); arrive();
+  setupGL(); new ResizeObserver(size).observe(cv); size(); dress(); arrive();
   const first = loadLo(keyOf(S.node)); wantHD(keyOf(S.node));
-  try { await first; } catch (e) { } font(); wake(); onRest();
+  try { await first; } catch (e) { } font(); wake(); onRest(); if (auto && !T.on) tourStart();
   loadGeo().catch(() => setTimeout(() => loadGeo().catch(() => { }), 3000));
   for (const n of Object.keys(NODES)) { try { await loadLo(keyOf(n)); } catch (e) { } }
 }
 window.casa = { S, wake, near: n => { const e = NEXT[n][0]; return { to: e.to, yaw: bearing(n, e) }; }, N: NODES, hd: n => { loadLo(keyOf(n)); wantHD(keyOf(n), false); }, reset: () => { S.tr = null; S.queue = []; arrive(); onRest(); wake(); },
-  pose: (b, u) => { const a = S.tr ? S.tr.a : S.node, c = NEXT[a].find(e => e.to === b).c; S.tr = { a, b, c, s: c.len * u }; S.pos = along(c, c.len * u); S.rings = 0; frozen = true; draw(); marker(); }, visit, walkTo, light, slots: () => slots, ready: () => ({ geo: !!geo, depth: Object.values(depth).filter(d => d.k > 5).length, lo: Object.values(lo).filter(l => l.tex).length, hd: slots.map(s => [s.key, s.up.join('')]) }) };
+  pose: (b, u) => { const a = S.tr ? S.tr.a : S.node, c = NEXT[a].find(e => e.to === b).c; S.tr = { a, b, c, s: c.len * u }; S.pos = along(c, c.len * u); S.rings = 0; frozen = true; draw(); marker(); }, visit, walkTo, light, grow, T, TOUR, tour: tourStart, tourMove, slots: () => slots, ready: () => ({ geo: !!geo, depth: Object.values(depth).filter(d => d.k > 5).length, lo: Object.values(lo).filter(l => l.tex).length, hd: slots.map(s => [s.key, s.up.join('')]) }) };
 start();
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Casa japandi nerd</title>
-<meta name="claude:search" content="Tour 3D fotorealistico di un appartamento arredato in stile japandi con dettagli nerd. Si gira per le stanze trascinando per guardarsi intorno e toccando il pavimento per camminare, come in un virtual tour tipo Matterport. Ha una pianta dall'alto per saltare da una stanza all'altra e due luci, giorno e sera. A tutto schermo, con pochi comandi scuri sopra l'immagine.">
+<meta name="claude:search" content="Tour 3D fotorealistico di un appartamento arredato in stile japandi con dettagli nerd. Si gira per le stanze trascinando per guardarsi intorno e toccando il pavimento per camminare, come in un virtual tour tipo Matterport. Ha una pianta dall'alto per saltare da una stanza all'altra, due luci (giorno e sera), un tour automatico con didascalie e un cursore che mostra la cameretta a 0, 3 e 6 anni. A tutto schermo, con pochi comandi scuri sopra l'immagine.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:#b9b1a6;color:var(--paper);font:16px/1.45 "Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas{position:fixed;inset:0;transition:opacity .22s;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
 canvas.drag{cursor:grabbing}canvas.hit{cursor:pointer}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -29,11 +29,34 @@ svg{display:block}
 #map{left:calc(12px + var(--l));bottom:calc(12px + var(--b));width:86px;padding:5px;overflow:hidden}
 #map .pl{width:100%}
 .pl{position:relative;display:block}.pl img{width:100%;height:auto;display:block;border-radius:9px}
+.pl .grow{position:absolute;border-radius:0;left:50.4098%;top:1.8254%;width:25.6831%;height:15.7143%}
+#big .pl .grow{width:25.6831%;height:15.7143%}
+[hidden]{display:none!important}
 .me{position:absolute;width:0;height:0;pointer-events:none}
 .me svg{position:absolute;left:-28px;top:-28px;width:56px;height:56px}
 #plan .me svg{left:-42px;top:-42px;width:84px;height:84px}
 #walk{right:calc(16px + var(--r));bottom:calc(16px + var(--b));width:68px;height:68px;border-radius:50%;display:grid;place-items:center;touch-action:none}
 #walk:active{background:var(--accent)}
+#go{right:calc(16px + var(--r));bottom:calc(96px + var(--b));min-height:44px;padding:0 16px 0 12px;border-radius:22px;display:flex;align-items:center;gap:7px;font-size:16px;font-weight:500}
+#go:active{background:var(--accent)}
+#age{--i:0;left:calc(50% + 7px);bottom:calc(24px + var(--b));transform:translateX(-50%);width:min(210px,calc(100vw - 206px));height:52px;padding:4px;display:grid;grid-template-columns:repeat(3,1fr);touch-action:none;cursor:pointer;transition:opacity .3s,visibility .3s}
+#age.off{opacity:0;visibility:hidden}
+#age i{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);border-radius:10px;background:#fff;transform:translateX(calc(var(--i)*100%));transition:transform .28s cubic-bezier(.3,.9,.4,1)}
+#age.drag i{transition:none}
+#age span{position:relative;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;white-space:nowrap;color:var(--dim);transition:color .2s}
+#age span.on{color:var(--ink)}#age small{font-size:inherit}
+#tour{left:calc(12px + var(--l));right:calc(12px + var(--r));bottom:calc(12px + var(--b));max-width:480px;margin:auto;padding:12px 14px 8px;display:none}
+#ts{display:flex;gap:4px;margin-bottom:10px}
+#ts i{--u:0;flex:1;height:3px;border-radius:2px;background:linear-gradient(#fff,#fff) 0/calc(var(--u)*100%) 100% no-repeat #55534e}
+#tour h2{margin:0;font-size:18px;line-height:1.25}
+#tour p{margin:3px 0 4px;font-size:15px;line-height:1.4;min-height:2.8em;color:#eceae6;text-wrap:pretty}
+#tc{display:flex;justify-content:space-between;align-items:center}
+#tc button{width:48px;height:44px;border-radius:12px;display:grid;place-items:center}
+#tc button:active{background:#33322f}
+#tc button:disabled{opacity:.35;cursor:default}
+#tc #tp{background:#fff;color:var(--ink);width:64px}
+#tp .b,#tp.play .a{display:none}#tp.play .b{display:block}
+.touring #tour{display:block}.touring #go,.touring #walk,.touring #room,.touring #tags,.touring #map{display:none}
 #hint{left:50%;bottom:calc(176px + var(--b));transform:translateX(-50%);padding:10px 16px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;transition:opacity .5s;pointer-events:none}
 #hint.off{opacity:0}
 .tag{position:fixed;left:0;top:0;min-height:44px;display:flex;align-items:center;will-change:transform;opacity:0;transition:opacity .25s;pointer-events:none}
@@ -59,9 +82,10 @@ svg{display:block}
 #plan footer p{margin:4px 0 0}
 #err{position:fixed;inset:0;display:none;place-items:center;padding:32px;text-align:center;background:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(min-width:800px){#map{width:124px}#hint{bottom:calc(28px + var(--b))}}
+@media(min-width:800px){#map{width:124px}#hint{bottom:calc(90px + var(--b))}#age{width:270px}.touring #map{display:block}}
+@media(max-width:359px){#age small{display:none}}
 @media(max-width:380px){#big button span{font-size:12.5px;padding:2px 7px 3px}}
-@media(max-height:480px){#map{width:62px}#hint{bottom:calc(16px + var(--b))}#plan footer p{display:none}#big button span{font-size:13px;padding:1px 6px 2px}}
+@media(max-height:480px){#map{width:62px}#hint{max-width:calc(100vw - 240px)}#tour{max-width:560px;padding:9px 12px 5px}#tour p{min-height:0;font-size:14px}#ts{margin-bottom:6px}#hint{bottom:calc(90px + var(--b))}#plan footer p{display:none}#big button span{font-size:13px;padding:1px 6px 2px}}
 </style>
 </head>
 <body>
@@ -73,12 +97,19 @@ svg{display:block}
 <button id="day" aria-pressed="true" aria-label="Giorno" title="Giorno"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg></button>
 <button id="eve" aria-pressed="false" aria-label="Sera" title="Sera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>
 </div>
-<button class="ui" id="map" aria-label="Apri la pianta della casa"><span class="pl"><img src="plan.webp" alt="" width="640" height="1101"><span class="me" id="me1"></span></span></button>
+<button class="ui" id="map" aria-label="Apri la pianta della casa"><span class="pl"><img src="plan.webp" alt="" width="640" height="1101"><img class="grow" alt="" hidden><span class="me" id="me1"></span></span></button>
 <button class="ui" id="walk" aria-label="Tieni premuto per camminare in avanti" title="Tieni premuto per camminare"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+<button class="ui" id="go" aria-label="Avvia il tour automatico della casa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6Z"/></svg><span>Tour</span></button>
+<div class="ui off" id="age" role="slider" tabindex="-1" aria-label="Età della bambina" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="neonata"><i></i><span>0<small>&nbsp;anni</small></span><span>3<small>&nbsp;anni</small></span><span>6<small>&nbsp;anni</small></span></div>
+<section class="ui" id="tour" aria-label="Tour automatico"><div id="ts" aria-hidden="true"></div><h2 id="tn"></h2><p id="tt"></p>
+<div id="tc"><button id="tb" aria-label="Tappa precedente"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5.2v13.6a.8.8 0 0 1-1.24.67L8 13v5.5a1 1 0 0 1-2 0v-13a1 1 0 0 1 2 0V11l9.76-6.47A.8.8 0 0 1 19 5.2Z"/></svg></button>
+<button id="tp" aria-label="Pausa"><svg class="a" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg><svg class="b" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6Z"/></svg></button>
+<button id="tf" aria-label="Tappa successiva"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5.2v13.6a.8.8 0 0 0 1.24.67L16 13v5.5a1 1 0 0 0 2 0v-13a1 1 0 0 0-2 0V11L6.24 4.53A.8.8 0 0 0 5 5.2Z"/></svg></button>
+<button id="tx" aria-label="Chiudi il tour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></section>
 <div class="ui" id="hint">Trascina per guardarti intorno, tocca il pavimento per camminare</div>
 <div id="plan" role="dialog" aria-modal="true" aria-label="Pianta della casa">
 <header><h2>Scegli una stanza</h2><button id="close" aria-label="Chiudi la pianta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
-<div id="big"><span class="pl"><img src="plan.webp" alt="Pianta arredata vista dall'alto"><span class="me" id="me2"></span></span></div>
+<div id="big"><span class="pl"><img src="plan.webp" alt="Pianta arredata vista dall'alto"><img class="grow" alt="" hidden><span class="me" id="me2"></span></span></div>
 <footer><span><i style="background:#191917;box-shadow:0 0 0 1.5px #ffffffb0"></i>Abitazione</span><span><i style="background:#3e5140;box-shadow:0 0 0 1.5px #ffffffb0"></i>Studio professionale</span><p>Misure ricavate dalla planimetria catastale (scala 1:200, altezza 3,20 m): vanno verificate sul posto prima di ordinare arredi.</p></footer>
 </div>
 <div id="err"><p>Questo browser non riesce a mostrare la grafica 3D (serve WebGL 2). Prova con una versione aggiornata di Safari, Chrome o Firefox.</p></div>
