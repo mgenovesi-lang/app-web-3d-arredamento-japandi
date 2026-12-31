@@ -2,7 +2,7 @@
 from comb import *
 import subprocess,pickle
 FACES=dict(px=((1,0,0),(0,0,-1),(0,1,0)),nx=((-1,0,0),(0,0,1),(0,1,0)),py=((0,1,0),(1,0,0),(0,0,-1)),ny=((0,-1,0),(1,0,0),(0,0,1)),pz=((0,0,1),(1,0,0),(0,1,0)),nz=((0,0,-1),(-1,0,0),(0,1,0)))
-OV=32; EPS=.03
+OV=32; EPS=.03; from percorsi import KAW
 @njit(parallel=True,fastmath=True,cache=True)
 def jbf(E,aL,nL,zL,MX,MY,aH,nH,zH,out):
     h,w,c=E.shape; H,W,_=out.shape
@@ -48,16 +48,22 @@ def node(name,base=None):   # base: punto da cui riprendere esposizione e rotazi
     if not base: pickle.dump(M,open(mem,'wb'))
     print(name,'tiles',round(time.time()-t,1),flush=True); return out
 DN=True
+DL=np.array([.50,.52,.56],np.float32) if KAW else np.array([.94,1.0,1.08],np.float32)   # quanto contano le lampade di giorno: nello stile kawaii poco, il giorno e' chiaro e fresco e la sera calda
 def stats(D,L,V):
-    day=D*WBI+L*KL*np.array([.94,1.0,1.08],np.float32); e,g=expo(day+V*.02,.52,.82,2.2,18); ev=D*np.array([.010,.016,.034],np.float32)+L; e2,g2=expo(ev,.22,.75,.3,6)
-    return dict(e=(e,g,e2,g2),w1=awb(day*e,.42),w2=awb(ev*e2,.22),ex=min(1.,.55+.45*e/9)*KE)
+    day=D*WBI+L*KL*DL; e,g=expo(day+V*.02,.52,.82,2.2,18); ev=D*np.array([.010,.016,.034],np.float32)+L; e2,g2=expo(ev,.22,.75,.3,6)
+    return dict(e=(e,g,e2,g2),w1=awb(day*e,.52 if KAW else .42),w2=awb(ev*e2,.14 if KAW else .22),ex=min(1.,.55+.45*e/9)*KE)
+def morb(x,k,sat,g,w=3.4):
+    """sviluppo kawaii: curva morbida, ombre sollevate, bianchi pieni, tinta conservata"""
+    lum=np.array([.2126,.7152,.0722],np.float32); f=lambda v:v*(1+v/(w*w))/(1+v); x=np.maximum(x,0)*k; lu=(x@lum)[...,None]+1e-6
+    y=x/lu*f(lu)*.45+f(x)*.55; l2=(y@lum)[...,None]; y=np.clip(l2+(y-l2)*sat,0,1); return np.where(y<.0031,y*12.92,1.055*np.maximum(y,1e-9)**(1/2.4)-.055)**g
 def finish(D,L,V,G):
     e,_,e2,_=G['e']; nt=np.array([.010,.016,.034],np.float32)
-    day=(D*WBI+L*KL*np.array([.94,1.0,1.08],np.float32))*e*G['w1']; ev=(D*nt+L)*e2*G['w2']
-    r=[agx((day+V*G['ex'])*WBD,1.2,1.12),agx((ev+V*nt*min(e2,1.6))*WBE,1.2,1.08)]
+    day=(D*WBI+L*KL*DL)*e*G['w1']; ev=(D*nt+L)*e2*G['w2']
+    if KAW: r=[morb((day*1.85+V*np.array([1.5,1.68,1.8],np.float32))*np.array([1.03,1.,1.0],np.float32),2.0,1.10,1.10),morb((ev*1.05+V*np.array([.25,.21,.38],np.float32))*np.array([1.03,1.,.95],np.float32),2.0,1.14,1.16)]; nit=.18
+    else: r=[agx((day+V*G['ex'])*WBD,1.2,1.12),agx((ev+V*nt*min(e2,1.6))*WBE,1.2,1.08)]; nit=.45
     o=[]
     for x in r:
-        x=x.astype(np.float32); bl=cv2.GaussianBlur(x,(0,0),1.1); o.append(u8(np.clip(x+(x-bl)*.45,0,1)))
+        x=x.astype(np.float32); bl=cv2.GaussianBlur(x,(0,0),1.1); o.append(u8(np.clip(x+(x-bl)*nit,0,1)))
     return o
 def save(name,out,q=85):
     from PIL import Image

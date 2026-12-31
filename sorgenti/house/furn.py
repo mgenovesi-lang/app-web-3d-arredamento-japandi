@@ -62,8 +62,8 @@ def d20lamp(x,y,z,r=.28,power=55,cord=True,wr=.009,rz=0):
 def _fin(bm,n,m,smooth=False):
     from lib import _finish; return _finish(bm,n,m,smooth)
 def d20(x,y,z,r,m,rz=0):
-    V,F=ico(r); 
-    with at(x,y,z+r*.79,rz,20.9):
+    V,F=ico(r); Q=Matrix.Rotation(math.radians(20.9),4,'X')
+    with at(x,y,z-min((Q@v).z for v in V)-r*.012,rz,20.9):
         bm=bmesh.new(); vs=[bm.verts.new(v) for v in V]; [bm.faces.new([vs[i] for i in f]) for f in F]; bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bmesh.ops.bevel(bm,geom=bm.edges[:],offset=r*.05,segments=2,affect='EDGES'); _fin(bm,'d20',m)
 def spot(x,y,p=22,z=3.2,ang=95):
     cyl(x,y,z-.10,z,.037,g('blackm')); cyl(x,y,z-.101,z-.0995,.028,ledm(),bev=0); light('SPOT',x,y,z-.115,p,'#ffdfc0',.03,spread=ang)
@@ -120,6 +120,7 @@ _bk=None
 def books(x0,x1,z,y=-.02,seed=0,lean=True,hmax=.3):
     """row of scanned books, spines towards -y; y=front of the spines"""
     rr=random.Random(seed); global _bk
+    if KAW: return libri(x0,x1,z,y,rr,hmax)
     import lib
     if 'decorative_book_set_01' not in lib._lib: asset_load('decorative_book_set_01')
     obs=lib._lib['decorative_book_set_01']; pool=[(o,w) for o,w in obs if o.name.startswith('book_')]
@@ -129,8 +130,28 @@ def books(x0,x1,z,y=-.02,seed=0,lean=True,hmax=.3):
         if x+dx>x1: break
         c=[w@Vector(k) for k in o.bound_box]; lx=min(k.x for k in c); ly=min(k.y for k in c); lz=min(k.z for k in c)
         n=bpy.data.objects.new('bk',o.data); n.matrix_world=STACK[-1]@Matrix.Translation((x-lx,y-ly+rr.random()*.008,z-lz))@w; bpy.context.scene.collection.objects.link(n); x+=dx+.0008
+LIB=['#f2a9a4','#fbe0a6','#c3d9b8','#b7c6ee','#f7c9ba','#fff1e2','#d9c6ea','#ee9a94','#a9cfd6','#f6d3d9']
+def libro(o,x0,y0,z0,x1,y1,z1,c,b,ax,f=0):
+    """libro di pasta modellabile: copertina tonda, pagine chiare, fascia e bollino sul dorso (verso -y); ax: 0 in piedi, 2 sdraiato"""
+    t=min(.0028,(x1-x0 if ax==0 else z1-z0)*.2); C,B,P=[srgbmat(q) for q in (c,b,'#fffaf2')]
+    if ax==0: box(x0+t,y0+.012,z0+.003,x1-t,y1-.004,z1-.004,P,bev=0); boxes([(x0,y0,z0,x1,y0+.014,z1),(x0,y0+.004,z0,x0+t,y1,z1),(x1-t,y0+.004,z0,x1,y1,z1)],C,bev=.0035,seg=3); h=z1-z0; box(x0-.0003,y0-.0006,z0+h*f,x1+.0003,y0+.006,z0+h*f+.012,B,bev=0)
+    else: box(x0+.012,y0+.012,z0+t,x1-.004,y1-.004,z1-t,P,bev=0); boxes([(x0,y0,z0,x1,y0+.014,z1),(x0,y0+.004,z0,x1,y1,z0+t),(x0,y0+.004,z1-t,x1,y1,z1)],C,bev=.0035,seg=3); w=x1-x0; box(x0+w*f,y0-.0006,z0-.0003,x0+w*f+.012,y0+.006,z1+.0003,B,bev=0)
+def srgbmat(c): return mat('lk'+c,c,.55)
+def libri(x0,x1,z,y,rr,hmax=.3):
+    x=x0; k=rr.randrange(10)
+    while True:
+        t=rr.choice((.017,.022,.027,.034)); h=min(hmax,rr.choice((.165,.185,.205,.225,.245))); d=h*.72
+        if x+t>x1: break
+        k=(k+rr.choice((1,2,3,4)))%10; libro(None,x,y+rr.random()*.008,z+.0004,x+t,y+d,z+h,LIB[k],LIB[(k+5)%10],0,rr.choice((.16,.70,.78))); x+=t+.0012
 def bookstack(x,y,z,n=3,seed=0,r=0):
     rr=random.Random(seed); import lib
+    if KAW:
+        k=rr.randrange(10)
+        for i in range(n):
+            t=rr.choice((.020,.026,.032)); w=rr.uniform(.18,.22)-i*.010; k=(k+3)%10
+            with at(x,y,z,r+rr.uniform(-9,9)): libro(None,-w/2,-w*.36,0,w/2,w*.36,t,LIB[k],LIB[(k+5)%10],2,.2)
+            z+=t+.0005
+        return z
     if 'decorative_book_set_01' not in lib._lib: asset_load('decorative_book_set_01')
     pool=[(o,w) for o,w in lib._lib['decorative_book_set_01'] if o.name.startswith('book_hard')]
     for i in range(n):
@@ -246,7 +267,7 @@ def pc(x,y,z,r=0):
         box(.06,.12,.05,.19,.40,.09,mat('gpu','#3a3a3c',.4,.6)); box(.185,.10,.12,.2,.38,.40,mat('mobo','#1f2a26',.6)); box(.10,.22,.24,.185,.32,.34,mat('cool','#c9c5bd',.3,.9))
         box(.055,.119,.066,.06,.40,.074,led2,bev=0,lg='lamp'); warm(.8,.1,.2,.2,.03,'#ff9d5c')
 def headphones(x,y,z,r=0):
-    with at(x,y,z,r):
+    with at(x,y,z-.0425,r):
         P=[(.085*math.cos(a),0,.10+.095*math.sin(a)) for a in [math.radians(t*180/14) for t in range(15)]]; tube(P,.008,g('blackm'),smooth_curve=True)
         for s in (-1,1):
             with at(s*.085,0,.085,ry=90): cyl(0,0,-.02,.02,.042,g('walnut') if s<0 else g('walnut')); cyl(0,0,.018 if s<0 else -.036,.036 if s<0 else -.018,.038,g('blackm'))

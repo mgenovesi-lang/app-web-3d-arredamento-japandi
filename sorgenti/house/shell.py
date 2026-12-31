@@ -161,10 +161,11 @@ def portals():
     P(1.30,-.36,1.7,1.4,1.65,0,'studio'); P(5.285,-.36,1.7,1.45,1.65,0,'camera'); P(9.44,-.36,1.25,1.45,2.55,0,'salotto')
     P(-.36,4.675,1.7,1.12,1.65,-90,'neonata'); P(8.62,7.055,1.85,1.12,1.25,-90,'bagno')
     with sframe(): P(1.79,-.32,1.7,1.25,1.65,0,'sedute'); P(-.92,-.32,1.74,1.16,1.56,0,'cucina')
-def world(sun=7.0,sky=1.0,rot=140,elev=33,az=237):
+def world(sun=None,sky=1.0,rot=-90,elev=33,az=237):
+    import stile; K=stile.KAW; sun=sun or (4.2 if K else 7.0)   # la vista dal terzo piano e' di paesaggio.py: vera o di pasta modellabile; nel kawaii il sole e' velato
     s=bpy.context.scene; w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; nt=w.node_tree; nt.nodes.clear(); N=nt.nodes.new; L=nt.links.new
-    e=N('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(B+'assets/hdri/piazza.hdr'); mp=N('ShaderNodeMapping'); tc=N('ShaderNodeTexCoord'); mp.inputs['Rotation'].default_value=(0,0,math.radians(rot)); mp.inputs['Location'].default_value=(0,0,.18)
+    e=N('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(B+'assets/hdri/'+('paesaggio.exr' if K else 'veduta.exr')); mp=N('ShaderNodeMapping'); tc=N('ShaderNodeTexCoord'); mp.inputs['Rotation'].default_value=(0,0,math.radians(rot)); mp.inputs['Location'].default_value=(0,0,0)
     L(tc.outputs['Generated'],mp.inputs[0]); L(mp.outputs[0],e.inputs[0]); b=N('ShaderNodeBackground'); b.inputs[1].default_value=sky; L(e.outputs[0],b.inputs[0]); o=N('ShaderNodeOutputWorld'); L(b.outputs[0],o.inputs[0]); w.lightgroup='day'
     w.cycles.sampling_method='AUTOMATIC'
-    l=bpy.data.lights.new('sun','SUN'); l.energy=sun; l.angle=math.radians(1.2); l.color=srgb('#ffe3c2')[:3]; ob=bpy.data.objects.new('sun',l)
+    l=bpy.data.lights.new('sun','SUN'); l.energy=sun; l.angle=math.radians(7 if K else 1.2); l.color=srgb('#ffe9d2' if K else '#ffe3c2')[:3]; ob=bpy.data.objects.new('sun',l)
     a=math.radians(az); el=math.radians(elev); d=Vector((math.cos(a)*math.cos(el),math.sin(a)*math.cos(el),math.sin(el))); ob.rotation_euler=d.to_track_quat('Z','Y').to_euler(); s.collection.objects.link(ob); ob.lightgroup='day'

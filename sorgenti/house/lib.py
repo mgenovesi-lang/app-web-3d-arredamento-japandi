@@ -3,6 +3,7 @@ from mathutils import Vector,Matrix,noise
 import sys; sys.path.insert(1,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); from percorsi import S as B,O as APP
 TEX=B+'assets/tex/'; ART=B+'art/'
 random.seed(7)
+import stile; from stile import KAW
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     MATS.clear(); _lib.clear()
@@ -29,6 +30,7 @@ def srgb(h):
     return tuple(h)+(1,) if len(h)==3 else h
 def mat(name,color='#cccccc',rough=.5,metal=0,spec=.5,emit=None,estr=0,trans=0,alpha=1,sheen=0,bump=0,bscale=200,coat=0,ior=1.45,sss=0):
     if name in MATS: return MATS[name]
+    if KAW: color,rough,metal,spec,coat=stile.par(name,color,rough,metal,spec,coat); bump*=.4
     m,nt,p,o=_nodes(name); I=p.inputs
     I['Base Color'].default_value=srgb(color); I['Roughness'].default_value=rough; I['Metallic'].default_value=metal
     I['Specular IOR Level'].default_value=spec; I['Alpha'].default_value=alpha; I['Transmission Weight'].default_value=trans; I['IOR'].default_value=ior
@@ -43,6 +45,7 @@ def img(path,cs='sRGB'):
 def tmat(name,tex,size=1.0,tint=None,sat=1,val=1,rs=1,ro=0,nor=1,rot=0,spec=.5,sheen=0,metal=0,gray=False,trans_l=0,coat=0,con=0):
     """textured material, UV in metres"""
     if name in MATS: return MATS[name]
+    if KAW: return pasta(name,tex,size,tint,sat,val,nor,rot,sheen,gray,trans_l)
     m,nt,p,o=_nodes(name); N=nt.nodes.new; L=nt.links.new; I=p.inputs
     uv=N('ShaderNodeUVMap'); mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/size,)*3; mp.inputs['Rotation'].default_value=(0,0,math.radians(rot)); L(uv.outputs[0],mp.inputs[0])
     d=N('ShaderNodeTexImage'); d.image=img(TEX+tex+'_diff.jpg'); L(mp.outputs[0],d.inputs[0]); c=d.outputs[0]
@@ -61,8 +64,21 @@ def tmat(name,tex,size=1.0,tint=None,sat=1,val=1,rs=1,ro=0,nor=1,rot=0,spec=.5,s
     if trans_l:
         t=N('ShaderNodeBsdfTranslucent'); L(c,t.inputs[0]); mx=N('ShaderNodeMixShader'); mx.inputs[0].default_value=trans_l; L(p.outputs[0],mx.inputs[1]); L(t.outputs[0],mx.inputs[2]); L(mx.outputs[0],o.inputs[0])
     MATS[name]=m; return m
+def pasta(name,tex,size=1.,tint=None,sat=1,val=1,nor=1,rot=0,sheen=0,gray=False,trans_l=0):
+    """versione morbida di tmat: tinta unita pastello, resta solo un'ombra della trama"""
+    m,nt,p,o=_nodes(name); N=nt.nodes.new; L=nt.links.new; I=p.inputs; dis=stile.DISEGNI.get(name)
+    uv=N('ShaderNodeUVMap'); mp=N('ShaderNodeMapping'); s_=dis[1] if dis else size; mp.inputs['Scale'].default_value=(1/s_,)*3; mp.inputs['Rotation'].default_value=(0,0,math.radians(rot)); L(uv.outputs[0],mp.inputs[0])
+    if dis:
+        d=N('ShaderNodeTexImage'); d.image=img(stile.disegno(TEX,dis[0])); L(mp.outputs[0],d.inputs[0]); L(d.outputs[0],I['Base Color']); nf=dis[2]; f=stile.disegno(TEX,dis[0],'_nor') if nf else None
+    else: I['Base Color'].default_value=srgb(stile.base(TEX,name,tex,tint,sat,val,gray)); nf=stile.RILIEVO.get(tex,0)*min(nor,1.2); f=TEX+tex+'_nor.jpg'
+    if nf and os.path.exists(f): n=N('ShaderNodeTexImage'); n.image=img(f,'Non-Color'); L(mp.outputs[0],n.inputs[0]); nm=N('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value=nf; L(n.outputs[0],nm.inputs['Color']); L(nm.outputs[0],I['Normal'])
+    I['Roughness'].default_value=.62 if not sheen else .85; I['Specular IOR Level'].default_value=.28; I['Sheen Weight'].default_value=sheen*.5
+    if trans_l:
+        t=N('ShaderNodeBsdfTranslucent'); t.inputs[0].default_value=I['Base Color'].default_value; mx=N('ShaderNodeMixShader'); mx.inputs[0].default_value=trans_l; L(p.outputs[0],mx.inputs[1]); L(t.outputs[0],mx.inputs[2]); L(mx.outputs[0],o.inputs[0])
+    MATS[name]=m; return m
 def imat(name,path,rough=.6,emit=0,spec=.3,ext='EXTEND'):
     if name in MATS: return MATS[name]
+    if KAW: path=stile.immagine(path,'schermo' if emit else 'art')
     m,nt,p,o=_nodes(name); t=nt.nodes.new('ShaderNodeTexImage'); t.image=img(path); t.extension=ext; t.interpolation='Cubic' if not emit else 'Linear'
     p.inputs['Roughness'].default_value=rough; p.inputs['Specular IOR Level'].default_value=spec
     if emit:
@@ -118,6 +134,8 @@ def _addbox(bm,b,bev=0,seg=2,mi=0):
     x0,y0,z0,x1,y1,z1=map(J,b)
     t=bmesh.new(); r=bmesh.ops.create_cube(t,size=1)
     for v in t.verts: v.co=Vector(((x0+x1)/2+v.co.x*(x1-x0),(y0+y1)/2+v.co.y*(y1-y0),(z0+z1)/2+v.co.z*(z1-z0)))
+    if KAW and bev>0:
+        d_=sorted((abs(x1-x0),abs(y1-y0),abs(z1-z0))); bev=max(bev,min(.30*d_[0],.12*d_[1],.022)); seg=max(seg,3 if bev>.003 else 2)
     if GEO: bev=0
     bev=min(bev,.45*min(abs(x1-x0),abs(y1-y0),abs(z1-z0)))
     if bev>0: bmesh.ops.bevel(t,geom=t.edges[:],offset=bev,segments=seg,profile=.5,affect='EDGES')
@@ -129,7 +147,11 @@ def merge(bm,t,mi=0):
     t.free()
 def box(x0,y0,z0,x1,y1,z1,m,bev=.002,axis=None,name='box',seg=2,smooth=False,lg=None):
     x0,x1=sorted((x0,x1)); y0,y1=sorted((y0,y1)); z0,z1=sorted((z0,z1))
-    return _finish(_addbox(None,(x0,y0,z0,x1,y1,z1),bev,seg),name,m,smooth,axis=axis,lg=lg)
+    return tondo(_finish(_addbox(None,(x0,y0,z0,x1,y1,z1),bev,seg),name,m,smooth,axis=axis,lg=lg),bev)
+def tondo(ob,bev=1):
+    """spigoli smussati che sfumano: normali pesate sulle facce grandi"""
+    if KAW and bev>0 and not GEO: ob.data.shade_smooth(); w=ob.modifiers.new('wn','WEIGHTED_NORMAL'); w.keep_sharp=False; w.weight=100
+    return ob
 def boxes(L,m,bev=.002,axis=None,name='boxes',seg=1,lg=None):
     """L: list of (x0,y0,z0,x1,y1,z1[,matidx])"""
     bm=bmesh.new(); l=bm.loops.layers.uv.verify()
@@ -144,10 +166,15 @@ def boxes(L,m,bev=.002,axis=None,name='boxes',seg=1,lg=None):
             else: u,v=(ax if dims[ax[0]]>=dims[ax[1]] else ax[::-1])
             for lp in nf.loops: c=lp.vert.co; lp[l].uv=(c[u]+ox,c[v]+oy)
         t.free()
-    return _finish(bm,name,m,uv=False,lg=lg)
+    return tondo(_finish(bm,name,m,uv=False,lg=lg),bev)
 def cyl(x,y,z0,z1,r,m,r2=None,seg=40,bev=.002,smooth=True,name='cyl',lg=None):
     r2=r if r2 is None else r2
-    b=min(bev,abs(z1-z0)*.3,r*.5 if r>0 else 0)
+    h=abs(z1-z0)
+    if KAW and .012<=r<=.03 and h>.10: r*=1.15; r2*=1.15
+    b=min(bev,h*.3,r*.5 if r>0 else 0)
+    if KAW and bev>0 and not GEO:
+        b=max(b,min(.35*h,.32*min(r,r2),.012))   # quarto di cerchio
+        return lathe([(0,z0)]+[(max(r-b*(1-math.sin(a)),0),z0+b*(1-math.cos(a))) for a in (0,.52,1.05,math.pi/2)]+[(max(r2-b*(1-math.cos(a)),0),z1-b*(1-math.sin(a))) for a in (0,.52,1.05,math.pi/2)]+[(0,z1)],m,x,y,seg,name=name,lg=lg,ang=60)
     return lathe([(0,z0),(max(r-b,0),z0),(r,z0+b),(r2,z1-b),(max(r2-b,0),z1),(0,z1)],m,x,y,seg,name=name,lg=lg)
 def lathe(prof,m,x=0,y=0,seg=48,name='lathe',ang=35,lg=None,uvs=1):
     if GEO: seg=min(seg,16)
@@ -188,6 +215,7 @@ def _cat(P,res,closed):
     out.append(P[-1]); return out
 def tube(pts,r,m,seg=10,closed=False,name='tube',lg=None,res=6,smooth_curve=False):
     P=[Vector(p) for p in pts]
+    if KAW and .008<=r<=.03: r*=1.2
     if smooth_curve and len(P)>2: P=_cat(P,res,closed)
     P=[p for i,p in enumerate(P) if i==0 or (p-P[i-1]).length>1e-6]
     bm=bmesh.new(); l=bm.loops.layers.uv.verify(); rings=[]; n=len(P); T=[]
@@ -300,6 +328,7 @@ def asset(name,x=0,y=0,z=0,r=0,s=1,pick=None,skip=None,recenter=True,mats=None,r
                 if mm.type=='SUBSURF': mm.levels=mm.render_levels=min(mm.render_levels,1)
         WM={o.name:o.matrix_world.copy() for o in obs}
         for o in allo: bpy.context.scene.collection.objects.unlink(o)
+        if KAW: stile.modello(name,obs)
         _lib[name]=[(o,WM[o.name]) for o in obs]
     obs=[o for o,_ in _lib[name]]
     if pick is not None: obs=[o for i,o in enumerate(sorted(obs,key=lambda o:o.name)) if (i in pick if isinstance(pick[0],int) else any(q in o.name for q in pick))]
@@ -312,6 +341,8 @@ def asset(name,x=0,y=0,z=0,r=0,s=1,pick=None,skip=None,recenter=True,mats=None,r
     lo=Vector([min(c[i] for c in C) for i in range(3)]); hi=Vector([max(c[i] for c in C) for i in range(3)])
     off=Vector((-(lo.x+hi.x)/2,-(lo.y+hi.y)/2,-lo.z if ground else 0)) if recenter else Vector()
     M=STACK[-1]@Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(r),4,'Z')@Matrix.Rotation(math.radians(ry),4,'Y')@Matrix.Rotation(math.radians(rx),4,'X')@Matrix.Scale(s,4)@Matrix.Translation(off)
+    if ground and recenter and (rx or ry):   # inclinato: appoggia il punto piu' basso
+        RS=Matrix.Rotation(math.radians(ry),4,'Y')@Matrix.Rotation(math.radians(rx),4,'X')@Matrix.Scale(s,4)@Matrix.Translation(off); zl=min((RS@wm(o)@v.co).z for o in obs for v in o.data.vertices); M=STACK[-1]@Matrix.Translation((x,y,z-zl))@Matrix.Rotation(math.radians(r),4,'Z')@RS
     out=[]
     for o in obs:
         c=bpy.data.objects.new(name+'_i',o.data); 
