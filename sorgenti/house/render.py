@@ -20,8 +20,8 @@ def cam(x,y,z=1.55,yaw=0,pano=True,fov=80,pitch=0):
     else: d.type='PERSP'; d.angle=math.radians(fov)
     o.location=(x,y,z); o.rotation_euler=(math.radians(90+pitch),0,math.radians(yaw-90)); return o
 
-VIS=dict(studio=['studio','corridoio'],neonata=['neonata','corridoio'],corridoio=['corridoio','studio','neonata','camera','salotto','bagno','attesa'],camera=['camera','corridoio'],salotto=['salotto','cucina','corridoio'],cucina=['cucina','salotto'],bagno=['bagno','corridoio'],wc=['wc','attesa'],attesa=['attesa','wc','sedute','corridoio'],sedute=['sedute','attesa'])
+VIS=dict(studio=['studio','corridoio'],neonata=['neonata','corridoio'],neo3=['neo3','corridoio'],neo6=['neo6','corridoio'],corridoio=['corridoio','studio','neonata','camera','salotto','bagno','attesa'],camera=['camera','corridoio'],salotto=['salotto','cucina','corridoio'],cucina=['cucina','salotto'],bagno=['bagno','corridoio'],wc=['wc','attesa'],attesa=['attesa','wc','sedute','corridoio'],sedute=['sedute','attesa'])
 def cull(rooms):
     for o in bpy.context.scene.objects:
         k=o.get('room')
-        if k: o.hide_render=k not in rooms
+        if k: o.hide_render=k not in rooms and not (k=='neonata' and o.type=='LIGHT' and o.data.type=='AREA' and o.data.cycles.is_portal and ('neo3' in rooms or 'neo6' in rooms))

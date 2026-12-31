@@ -1,6 +1,6 @@
 """merge lighting pano (A) with 6 detail faces (B) -> graded webp cube faces day/evening"""
 from comb import *
-import subprocess
+import subprocess,pickle
 FACES=dict(px=((1,0,0),(0,0,-1),(0,1,0)),nx=((-1,0,0),(0,0,1),(0,1,0)),py=((0,1,0),(1,0,0),(0,0,-1)),ny=((0,-1,0),(1,0,0),(0,0,1)),pz=((0,0,1),(1,0,0),(0,1,0)),nz=((0,0,-1),(-1,0,0),(0,1,0)))
 OV=32; EPS=.03
 @njit(parallel=True,fastmath=True,cache=True)
@@ -27,23 +27,25 @@ def lowmap(d,W,H):
     return ((-(th-np.pi/2)/(2*np.pi)+.5)%1*W-.5).astype(np.float32),((.5-ph/np.pi)*H-.5).astype(np.float32)
 def kabsch(P,Q):  # R minimizing |P R - Q|
     U,_,Vt=np.linalg.svd(P.T@Q); return (U@Vt).astype(np.float32)
-def node(name):
+def node(name,base=None):   # base: punto da cui riprendere esposizione e rotazioni (varianti della stessa vista)
     t=time.time(); A=load(S+f'exr/{name}_A.exr'); aA=np.clip(F(A['Denoising Albedo']),0,1); nA=np.clip(F(A['N']),-1,1); env=F(A['Environment']); em=F(A['Emission'])
     aAd=denoise(aA,quality='high'); d=denoise(np.maximum(F(A['Combined_day'])-env,0),albedo=aA,normal=nA,hdr=True); l=denoise(np.maximum(F(A['Combined_lamp'])-em,0),albedo=aA,normal=nA,hdr=True)
     zA=np.minimum(A['Denoising Depth.Z'],60).astype(np.float32); E=np.concatenate([d/(aAd+EPS),l/(aAd+EPS)],-1).astype(np.float32); h,w=zA.shape
-    G=stats(d,l+em,env); out={}
+    mem=S+f'exr/mem_{base or name}.pkl'; M=pickle.load(open(mem,'rb')) if base else dict(R={}); G=M['G'] if base else stats(d,l+em,env); M['G']=G; out={}
     for k in FACES:
+        if not os.path.exists(S+f'exr/{name}_{k}.exr'): continue
         b=load(S+f'exr/{name}_{k}.exr'); g=lambda a:np.ascontiguousarray(a[:,::-1])
         aB=g(np.clip(F(b['Denoising Albedo']),0,1)); nB=g(np.clip(F(b['N']),-1,1)); zB=g(np.minimum(b['Denoising Depth.Z'],60).astype(np.float32)); eB=g(F(b['Emission'])); vB=g(F(b['Environment'])); vB=denoise(np.maximum(vB,0),albedo=aB,hdr=True) if vB.max()>0 else vB; N=aB.shape[0]
-        mx,my=lowmap(dirs(k,N),w,h); ss=slice(8,None,23); nl=cv2.remap(nA,mx[ss,ss],my[ss,ss],cv2.INTER_NEAREST,borderMode=cv2.BORDER_WRAP).reshape(-1,3); nh=nB[ss,ss].reshape(-1,3)
+        mx,my=lowmap(dirs(k,N),w,h); ss=slice(8,None,23 if base is None else 7); nl=cv2.remap(nA,mx[ss,ss],my[ss,ss],cv2.INTER_NEAREST,borderMode=cv2.BORDER_WRAP).reshape(-1,3); nh=nB[ss,ss].reshape(-1,3)
         ok=(np.linalg.norm(nl,axis=1)>.95)&(np.linalg.norm(nh,axis=1)>.95); R=kabsch(nh[ok],nl[ok]); 
         for _ in range(4): e=np.linalg.norm(nh@R-nl,axis=1); o2=ok&(e<max(.2,np.median(e[ok])*2)); R=kabsch(nh[o2],nl[o2])
-        nB=(nB.reshape(-1,3)@R).reshape(nB.shape).astype(np.float32)
+        R=M['R'].get(k,R) if base else R; M['R'][k]=R; nB=(nB.reshape(-1,3)@R).reshape(nB.shape).astype(np.float32)
         aBd=denoise(aB,albedo=aB,normal=np.clip(nB,-1,1),quality='high') if DN else aB
         o=np.zeros((N,N,6),np.float32); jbf(E,aAd,nA,zA,mx,my,aBd,nB,zB,o)
         D=np.maximum(o[...,:3]*(aBd+EPS),0); L=np.maximum(o[...,3:]*(aBd+EPS),0)+eB
         c=slice(OV,N-OV); out[k]=[im[c,c] for im in finish(D,L,vB,G)]
         if k=='px': print(name,'fit',round(float(np.median(np.linalg.norm(nh@R-nl,axis=1)[ok])),3),'e',[round(float(v),2) for v in G['e']])
+    if not base: pickle.dump(M,open(mem,'wb'))
     print(name,'tiles',round(time.time()-t,1),flush=True); return out
 DN=True
 def stats(D,L,V):
@@ -59,12 +61,17 @@ def finish(D,L,V,G):
     return o
 def save(name,out,q=85):
     from PIL import Image
-    n=name.split('_')[1]; os.makedirs(S+'tiles',exist_ok=True); tot=0
+    v,n=name.split('_'); v=v[1:]; os.makedirs(S+'tiles',exist_ok=True); tot=0   # v: '' = casa di oggi, '3' e '6' = cameretta fra qualche anno
+    import percorsi; sys.path.insert(0,percorsi.H); import varianti
     for k,(a,b) in out.items():
         for m,im in (('d',a),('e',b)):
             if im.shape[0]!=2048: im=cv2.resize(im,(2048,2048),interpolation=cv2.INTER_CUBIC)
-            p=S+f'tiles/{m}-{n}-{k}.webp'; Image.fromarray(im).save(p,quality=q,method=5); tot+=os.path.getsize(p)
-            lo=cv2.resize(im,(256,256),interpolation=cv2.INTER_AREA); cv2.imwrite(S+f'tiles/lo-{m}-{n}-{k}.png',lo[...,::-1])
+            if n in varianti.VEDE:
+                c=S+f'tiles/crudo-{m}-{n}-{k}.png'; Q=varianti.maschera(n,k,2048)
+                if not v and Q.any(): cv2.imwrite(c,im[...,::-1],[16,1])
+                if v: q=cv2.GaussianBlur(Q.astype(np.float32),(0,0),1.2)[...,None]; im=np.clip(cv2.imread(c)[...,::-1]*(1-q)+im*q+.5,0,255).astype(np.uint8)
+            p=S+f'tiles/{m}{v}-{n}-{k}.webp'; Image.fromarray(im).save(p,quality=q,method=5); tot+=os.path.getsize(p)
+            lo=cv2.resize(im,(256,256),interpolation=cv2.INTER_AREA); cv2.imwrite(S+f'tiles/lo-{m}{v}-{n}-{k}.png',lo[...,::-1])
     print(name,'MB',round(tot/1e6,2),flush=True)
 def view(out,yaw,pitch,fov,w,h,i=0):
     f=w/2/np.tan(np.radians(fov/2)); u,v=np.meshgrid(np.arange(w)-w/2+.5,h/2-.5-np.arange(h)); p=np.radians(pitch); yw=np.radians(yaw)
@@ -75,15 +82,17 @@ def view(out,yaw,pitch,fov,w,h,i=0):
     return R
 if __name__=='__main__':
     if sys.argv[1]=='watch':
-        import percorsi; sys.path.insert(0,percorsi.H); import nodes; todo=list(nodes.N)
+        import percorsi; sys.path.insert(0,percorsi.H); import nodes,varianti; todo=['f_'+n for n in nodes.N]+[f'f{e}_{n}' for e in varianti.ETA for n in ('bi1',*varianti.VEDE)]
         while todo:
-            for n in list(todo):
-                b=S+f'exr/f_{n}'
-                if os.path.exists(b+'.tiled'): todo.remove(n)
+            for q in list(todo):
+                b=S+'exr/'+q; n=q.split('_')[1]
+                if os.path.exists(b+'.tiled'): todo.remove(q)
                 elif os.path.exists(b+'.done'):
-                    try: o=node('f_'+n); save('f_'+n,o); cv2.imwrite(S+f'out/v_{n}.jpg',np.concatenate([np.concatenate([view(o,y,-8,90,700,525,i) for y in (0,90,180,270)],1) for i in (0,1)],0)[...,::-1],[1,88])
-                    except Exception as e: print('ERR',n,repr(e),flush=True); time.sleep(5); continue
-                    open(b+'.tiled','w').write('1'); [os.remove(b+x) for x in ['_A.exr','.done']+[f'_{k}.exr' for k in FACES]]; todo.remove(n)
+                    try:
+                        o=node(q,None if q[1]=='_' else 'f_'+n); save(q,o)
+                        if len(o)==6: cv2.imwrite(S+f'out/v{q[1:-len(n)-1]}_{n}.jpg',np.concatenate([np.concatenate([view(o,y,-8,90,700,525,i) for y in (0,90,180,270)],1) for i in (0,1)],0)[...,::-1],[1,88])
+                    except Exception as e: print('ERR',q,repr(e),flush=True); time.sleep(5); continue
+                    open(b+'.tiled','w').write('1'); [os.remove(b+x) for x in ['_A.exr','.done']+[f'_{k}.exr' for k in FACES] if os.path.exists(b+x)]; todo.remove(q)
             time.sleep(2)
         print('ALL DONE')
     else:

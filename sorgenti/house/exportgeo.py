@@ -16,7 +16,7 @@ def wall2(p0,p1,th,m,z1=3.2,ops=(),z0=0,name='wall'):
 shell.wall=wall2
 scene.make(); dg=bpy.context.evaluated_depsgraph_get()
 SKIP=('pane','portal','i_','led')
-V=[];I=[];n0=0;log=[]
+V=[];I=[];K=[];log=[]
 for o in bpy.context.scene.objects:
     if o.type!='MESH' or o.hide_render: continue
     mats=[m.name for m in o.data.materials if m]
@@ -38,22 +38,32 @@ for o in bpy.context.scene.objects:
     if o.name.startswith(('curtain','sheer')): tgt=1400
     if not isbox and len(t)>tgt: 
         v,t=fs.simplify(v.astype(np.float32),t.astype(np.int32),target_count=tgt,agg=9 if o.name.startswith('curtain') else 6)
-    log.append((len(t),o.name,nt)); V.append(v.astype(np.float32)); I.append(t.astype(np.uint32)+n0); n0+=len(v)
-V=np.concatenate(V); I=np.concatenate(I); print('tris',len(I),'verts',len(V)); from collections import Counter; c=Counter()
+    log.append((len(t),o.name,nt)); V.append(v.astype(np.float32)); I.append(t.astype(np.uint32)); K.append({'neonata':1,'neo3':3,'neo6':6}.get(o.get('room'),0))
+def unisci(ks):   # i pezzi scelti, nell'ordine richiesto
+    v,i,n=[],[],0
+    for k in ks:
+        for a,b,c in zip(V,I,K):
+            if c==k: v.append(a); i.append(b+n); n+=len(a)
+    return np.concatenate(v),np.concatenate(i)
+G0=unisci([0,1]); NB=sum(len(b) for b,c in zip(I,K) if c==0); G3,G6=unisci([3]),unisci([6]); W_=(V,I,K)
+print('tris',len(G0[1]),'casa',NB,'3 anni',len(G3[1]),'6 anni',len(G6[1])); from collections import Counter; c=Counter()
 for a,b,_ in log: c[b.split('.')[0]]+=a
 print(c.most_common(30))
-np.savez(B+'geo.npz',V=V,I=I); json.dump(WL,open(B+'walls.json','w'))
+np.savez(B+'geo.npz',V=G0[0],I=G0[1],NB=NB); np.savez(B+'geo-3.npz',V=G3[0],I=G3[1]); np.savez(B+'geo-6.npz',V=G6[0],I=G6[1]); json.dump(WL,open(B+'walls.json','w'))
 # pack
 import base64
-O_=np.array([-1.2,-3.6,-.4]); Q=.0004; V=np.clip(V,O_,O_+[22,15,3.75]); q=np.round((V-O_)/Q).astype(np.int64); print('max',q.max(0))
-re=-np.ones(len(V),np.int64); order=[]; out=bytearray(); hw=0
-def vi(n):
-    while n>127: out.append(n&127|128); n>>=7
-    out.append(n)
-for i in I.reshape(-1).tolist():
-    if re[i]<0: re[i]=hw; order.append(i); hw+=1; vi(0)
-    else: vi(hw-int(re[i]))
-ib=bytes(out); out=bytearray(); pv=np.zeros(3,np.int64); q=q[order]; d=np.diff(np.vstack([[0,0,0],q]),axis=0); z=((d<<1)^(d>>63)); 
-for col in range(3):
-    for n in z[:,col].tolist(): vi(n)
-vb=bytes(out); json.dump(dict(o=O_.tolist(),q=Q,nv=len(q),nt=len(I),i=base64.b64encode(ib).decode(),v=base64.b64encode(vb).decode()),open(B+'geo.json','w')); print('bytes',len(ib),len(vb),os.path.getsize(B+'geo.json'),'gz',len(gzip.compress(open(B+'geo.json','rb').read())))
+O_=np.array([-1.2,-3.6,-.4]); Q=.0004
+def impacca(V,I,f,**kw):
+    V=np.clip(V,O_,O_+[22,15,3.75]); q=np.round((V-O_)/Q).astype(np.int64); print('max',q.max(0))
+    re=-np.ones(len(V),np.int64); order=[]; out=bytearray(); hw=0
+    def vi(n):
+        while n>127: out.append(n&127|128); n>>=7
+        out.append(n)
+    for i in I.reshape(-1).tolist():
+        if re[i]<0: re[i]=hw; order.append(i); hw+=1; vi(0)
+        else: vi(hw-int(re[i]))
+    ib=bytes(out); out.clear(); pv=np.zeros(3,np.int64); q=q[order]; d=np.diff(np.vstack([[0,0,0],q]),axis=0); z=((d<<1)^(d>>63)); 
+    for col in range(3):
+        for n in z[:,col].tolist(): vi(n)
+    vb=bytes(out); json.dump(dict(o=O_.tolist(),q=Q,nv=len(q),nt=len(I),**kw,i=base64.b64encode(ib).decode(),v=base64.b64encode(vb).decode()),open(B+f,'w')); print('bytes',len(ib),len(vb),os.path.getsize(B+f),'gz',len(gzip.compress(open(B+f,'rb').read())))
+impacca(*G0,'geo.json',nb=NB); impacca(*G3,'geo-3.json'); impacca(*G6,'geo-6.json')

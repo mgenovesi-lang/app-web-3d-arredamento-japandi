@@ -1,6 +1,7 @@
 from furn import *
 from furn import _fin,_fin2
 from nuovi import *
+from kawaii import *
 def studio():
     o,ok,w,bk=g('oak'),g('oakd'),g('walnut'),g('blackm')
     # libreria a tutta parete nord
@@ -14,9 +15,9 @@ def studio():
         x0,x1,z0,z1=cell(0,3); games((x0+x1)/2-.14,-.16,z0,[7,8,9,10]); games((x0+x1)/2+.16,-.16,z0,[11,0,5])
         bk_(1,0,2); bk_(1,1,3,0,.55); x0,x1,z0,z1=cell(1,1); asset('portable_cassette_player',x0+.45,-.17,z0,-18,1.1)
         x0,x1,z0,z1=cell(1,2); asset('boombox',(x0+x1)/2,-.17,z0,4,.72); bk_(1,3,4)
-        x0,x1,z0,z1=cell(2,0); asset('vintage_spacecraft_instrument',(x0+x1)/2,-.16,z0,6,1); bk_(2,1,5); x0,x1,z0,z1=cell(2,2); ship((x0+x1)/2,-.16,z0+.045,62,1.75); tube([((x0+x1)/2,-.16,z0),((x0+x1)/2,-.16,z0+.06)],.004,bk); bk_(2,3,6,.35,1); x0,_,z0,_=cell(2,3); d20(x0+.1,-.18,z0,.06,g_c('#b4532f'),20)
+        x0,x1,z0,z1=cell(2,0); asset('vintage_spacecraft_instrument',(x0+x1)/2,-.16,z0,6,1); bk_(2,1,5); x0,x1,z0,z1=cell(2,2); mochi(x0+.10,-.22,z0,8,.11,'pulcino','#ecd08d'); ship((x0+x1)/2+.05,-.16,z0+.045,62,1.55); tube([((x0+x1)/2+.05,-.16,z0),((x0+x1)/2+.05,-.16,z0+.06)],.004,bk); bk_(2,3,6,.35,1); x0,_,z0,_=cell(2,3); d20(x0+.1,-.18,z0,.06,g_c('#b4532f'),20)
         bk_(3,0,7,0,.6); x0,x1,z0,z1=cell(3,0); asset('potted_plant_04',x1-.11,-.16,z0,30,.85); x0,x1,z0,z1=cell(3,1); asset('Camera_01',x0+.17,-.17,z0,-14,1.1); asset('binoculars',x1-.17,-.16,z0,20,.95); bk_(3,2,8); x0,x1,z0,z1=cell(3,3); robot(x0+.14,-.17,z0,-12,1.05); bookstack(x1-.16,-.17,z0,4,3)
-        x0,x1,z0,z1=cell(4,0); asset('ceramic_vase_02',x0+.16,-.16,z0,0,.95); asset('concrete_cat_statue',x1-.14,-.16,z0,-160,1); bk_(4,1,9); bk_(4,2,10,0,.5); x0,x1,z0,z1=cell(4,2); rocket(x1-.14,-.17,z0,.72); bk_(4,3,11)
+        x0,x1,z0,z1=cell(4,0); asset('ceramic_vase_02',x0+.16,-.16,z0,0,.95); asset('concrete_cat_statue',x1-.14,-.16,z0,-160,1); bk_(4,1,9); bk_(4,2,10,0,.5); x0,x1,z0,z1=cell(4,2); mochi(x1-.13,-.19,z0,-6,.17,'rana','#a9b98f'); bk_(4,3,11)
         x0,x1,z0,z1=cell(5,0); asset('wicker_basket_01',(x0+x1)/2,-.16,z0,0,.85); bk_(5,1,12,0,.5); x0,x1,z0,z1=cell(5,3); asset('wicker_basket_01',(x0+x1)/2,-.16,z0,0,.85); x0,x1,z0,z1=cell(5,2); games((x0+x1)/2,-.16,z0,[3,8,2])
         for j in (2,3,4): 
             for i in range(4): x0,x1,z0,z1=cell(j,i); led_strip(x0+.03,-.285,z1-.004,x1-.03,-.277,z1,1.1)
@@ -35,15 +36,21 @@ def studio():
         with at(1.80,-.27,.75,-24): monitor(.31,.55,'vert',1.7,zc=.36)
         keyboard(1.10,-.53,.7535); loft([(1.41,-.53,.029,.052,.7535,2.3),(1.41,-.53,.031,.055,.768,2.3),(1.41,-.525,.024,.044,.787,2.2),(1.41,-.52,.008,.016,.792,2)],mat('mouse','#e6dccb',.5))
         pc(.27,-.60,.75,0); headphones(.60,-.23,.75,20); 
+        with at(.60,-.23,.75,20): [orecchio(q*.045,.182,.042,.034,0,.012,liscio('#e6b1a2'),None,q*20) for q in (-1,1)]
+        boba(2.12,-.55,.7505,.85,-14);
+        
         for x in (.60,): pass
         asset('stationery_supplies',2.13,-.22,.7505,20,1,pick=['pencilcup']); [tube([(2.13+.01*math.cos(a),-.22+.01*math.sin(a),.76),(2.13+.035*math.cos(a),-.22+.035*math.sin(a),.76+.13+.02*k)],.0036,g_c(c)) for k,(a,c) in enumerate(((0,'#b4532f'),(1.5,'#262b36'),(2.9,'#d9b26a'),(4.4,'#8d987f')))]
         asset('industrial_microscope',.56,-.62,.7505,-35,.0001)
-        asset('potted_plant_04',2.29,-.55,.7505,60,.8); d20(1.60,-.60,.7505,.016,g_c('#b4532f')); d20(1.565,-.635,.7505,.013,g_c('#3c5a72'),30)
+        asset('potted_plant_04',2.30,-.52,.7505,60,.72); d20(1.60,-.60,.7505,.016,g_c('#b4532f')); d20(1.565,-.635,.7505,.013,g_c('#3c5a72'),30)
         cyl(.66,-.50,.7505,.835,.038,mat('mug','#5e6a5b',.35)); cyl(.66,-.50,.828,.8355,.034,mat('tea','#5a3018',.1),bev=0)
         asset('desk_lamp_arm_01',2.18,-.38,.7505,200,.0001)
     light('AREA',.62,1.2,.98,2.2,'#dfe4ff',.75,.3,ry=90,spread=150)
     # seduta da scrivania
     deskchair(1.02,1.30,-72,g('sagef'))
+    with at(1.02,1.30,0,-72): # orecchie da gatto sulla sedia da gaming
+        with at(0,.235,.80,0,rx=-10): [orecchio(q*.150,.240,.120,.090,.005,.055,g('sagef'),rosaf(),q*9) for q in (-1,1)]
+    capibara(2.02,.60,.0,196,1.05)
     # parete est, di fronte: scrivania da ricamo con Brother NV880E e iMac rosa
     with at(3.77,2.30,0,-90):   # x lungo la parete da nord a sud, fronte verso la stanza
         L=2.14; T=.752
@@ -56,14 +63,14 @@ def studio():
         with at(1.44,-.315,T,-13): imac(); magic(-.035,-.225,.155,-.215)
         with at(1.62,-.10,0): cassettiera(.40,.50,.60,5)
         # a destra: stoffe, forbici, luce
-        z=stoffe(1.96,-.17,T+.0005,('#efe6d6','#d7a598','#97a58c','#e4d2ae','#86a3ab'),.25,.20,4); forbici(1.93,-.50,T+.001,28); d20(2.05,-.40,T,.019,g_c('#cf8276'),12)
+        z=stoffe(1.96,-.17,T+.0005,('#efe6d6','#d7a598','#97a58c','#e4d2ae','#86a3ab'),.25,.20,4); forbici(1.93,-.50,T+.001,28); mochi(2.03,-.37,T,-24,.105,'gatto','#e9b9ad','dorme')
         asset('stationery_supplies',1.02,-.10,T+.0005,0,1,pick=['pencilcup']); [tube([(1.02+.012*math.cos(a),-.10+.012*math.sin(a),T+.01),(1.02+.034*math.cos(a),-.10+.034*math.sin(a),T+.135+.02*k)],.0036,g_c(c)) for k,(a,c) in enumerate(((.4,'#cf8276'),(1.7,'#262b36'),(3.1,'#97a58c'),(4.4,'#dcb060')))]
         # fili a parete sopra la macchina
         with at(.10,0,1.20): fili(.80,.66,8)
         led_strip(.13,-.047,1.193,.87,-.040,1.199,3.2)
         # mensola sopra l'iMac con stoffe e telai, ricami finiti appesi
         box(1.03,-.235,1.52,2.12,0,1.545,o,bev=.003); led_strip(1.06,-.225,1.513,2.09,-.218,1.519,3.2)
-        stoffe(1.20,-.12,1.545,('#d9b26a','#f1e8d9','#d7a598','#8c9880','#3c5a72'),.24,.18,0,3); asset('wicker_basket_01',1.50,-.12,1.545,0,.80); asset('potted_plant_04',1.74,-.12,1.545,20,.95); robot(1.96,-.11,1.545,8,.95)
+        stoffe(1.20,-.12,1.545,('#d9b26a','#f1e8d9','#d7a598','#8c9880','#3c5a72'),.24,.18,0,3); asset('wicker_basket_01',1.50,-.12,1.545,0,.80); asset('potted_plant_04',1.72,-.12,1.545,20,.90); mochi(1.94,-.12,1.545,-6,.17,'coniglio','#f3e6d8')
         telaietto(1.24,2.06,.155,'r_d20'); telaietto(1.60,2.10,.125,'r_fiore'); telaietto(1.92,2.04,.140,'r_monti')
     deskchair(2.72,1.16,78,g('linenw'))
     # angolo retrogaming fra la finestra e la scrivania da ricamo
@@ -82,9 +89,8 @@ def studio():
 def neonata():
     """stanza per una neonata: lettino a sbarre vuoto e lontano dalla finestra, poltrona da allattamento, fasciatoio, palestrina"""
     o=g('oak')
-    quad([(0,5.5985,0),(2.48,5.5985,0),(2.48,5.5985,3.2),(0,5.5985,3.2)],imat('mural',A('m_neonata'),.85),name='mural')
+    _cameretta()
     with at(1.17,5.575): lettino()
-    giostrina(1.79,5.22,2.12)
     poltrona(.565,4.90,50,g('teddy')); cush(.50,4.955,.565,50,68,rosaf(),.38,.30,.11)
     # tavolino con biberon e lucina
     rtable(.245,4.17,.34,.50,o,3,.022); biberon(.17,4.12,.50); d20lamp(.27,4.20,.585,.072,5,False,.0035,10); 
@@ -102,10 +108,12 @@ def neonata():
         pic(.27,-.001,1.98,0,.44,.44,'a_coniglio',o,pas=.0); pic(.74,-.001,1.98,0,.40,.52,'a_livello1',o,pas=.0)
     asset('wicker_basket_02',.215,3.50,0,20,.95)
     # parete ovest: pioli con i vestitini
-    with at(0,4.06,1.62,90):
-        pass
     with at(0,3.32,1.62,90): pioli(.74,3); abitino(.123,-.035,'body','#efe3d2'); abitino(.370,-.035,'abito','#dba99b'); abitino(.617,-.035,'sacco','#a3ae97')
     pic(1.93,3.25,1.60,180,.62,.42,'a_whale',o,pas=.02); pic(2.48,3.60,1.60,-90,.50,.28,'a_moon',o,pas=.0)
+    mochi(.80,3.83,.02,158,.15,'coniglio','#e6b9ad','dorme')
+def _cameretta():
+    """cio' che resta uguale mentre la bambina cresce: murale, pianeti di feltro, tenda, nuvola"""
+    o=g('oak'); quad([(0,5.5985,0),(2.48,5.5985,0),(2.48,5.5985,3.2),(0,5.5985,3.2)],imat('mural',A('m_neonata'),.85),name='mural'); giostrina(1.79,5.22,2.12)
     with at(0,5.22+.06,0,-90): curtains(-.02,1.23,.93,3.05,-.10)
     # nuvola
     with at(1.10,4.20,2.50):
@@ -113,6 +121,60 @@ def neonata():
             with at(x,y,z): q=lathe([(r*math.cos(a),r*.86*math.sin(a)) for a in [math.radians(t*180/20-90) for t in range(21)]],washi(),seg=32,ang=80); q.visible_shadow=False; q.lightgroup='lamp'
         cyl(0,0,.1,.70,.0025,g('blackm'),seg=8); warm(30,0,0,0,.18)
     switch(2.48,4.86,1.05,-90)
+def neo3():
+    """la stessa stanza a 3 anni: letto a casetta basso, giochi e libri alla sua altezza, tavolino con funghetti"""
+    o=g('oak'); _cameretta()
+    with at(.74,5.575): lettocasetta(1.68,.80)
+    bear(2.02,5.05,.345,166,.78); mochi(1.72,4.93,.325,-6,.17,'coniglio','#f3e6d8','dorme'); mochi(1.05,5.10,.325,20,.15,'axolotl','#eab0a6')
+    tappetofiore(1.20,4.06,.50,.50,tmat('rgk','curly_teddy_natural',.5,gray=True,val=1.45,tint='#f3e4d8',sheen=.5,nor=1.4),8,.02,centro=tmat('rgc','curly_teddy_natural',.5,gray=True,val=1.4,tint='#dcb878',sheen=.5,nor=1.4))
+    cubi(1.42,4.18,.021,24); impila(1.02,3.80,.021,.95); capibara(1.30,3.78,.018,140,.62)
+    # tavolino e sgabelli a fungo sotto la finestra
+    rtable(.36,4.36,.52,.42,o,3,.022); fungosgab(.70,4.56,'#cf8276',-60,.25); fungosgab(.36,3.88,'#97a58c',152,.25,'dorme')
+    ciotola_mochi(.42,4.30,.42,70); tazzag(.27,4.46,.42,'#d7a598',60); tazzag(.24,4.25,.42,'#a9b59d',80);
+    # parete sud: mobile basso con i cesti, libri di faccia, metro
+    with at(1.50,3.25,0,180):
+        C=shelf(1.06,.62,.30,3,2,o,plinth=.05)
+        for i,c in enumerate(('#97a58c','#dcb878','#d7a598')): x0,x1,z0,z1=C[0][i]; box(x0+.012,-.29,z0+.002,x1-.012,-.03,z1-.05,tmat('bin'+c,'rough_linen',.35,gray=True,val=1.7,tint=c),bev=.02,seg=3,smooth=False); box((x0+x1)/2-.045,-.2935,z1-.115,(x0+x1)/2+.045,-.288,z1-.095,g('blackm'))
+        x0,x1,z0,z1=C[1][0]; mochi((x0+x1)/2-.06,-.16,z0,0,.15,'rana','#a9b98f'); mochi((x0+x1)/2+.08,-.15,z0,0,.11,'pulcino','#ecd08d'); x0,x1,z0,z1=C[1][1]; train_mini((x0+x1)/2,-.16,z0); x0,x1,z0,z1=C[1][2]; robot(x0+.10,-.16,z0,8,.85); mochi(x1-.09,-.16,z0,0,.13,'gatto','#cbb7a4','dorme')
+        gattolamp(.15,-.15,.62,0,1.15,3); dollhouse(.56,-.165,.62); asset('potted_plant_04',.94,-.15,.62,0,.9)
+        with at(.04,0,1.12): libretti_fronte(('a_whale','a_coniglio','a_dino'),.98)
+        pic(.29,-.001,1.72,0,.40,.32,'k_gatti',o,pas=.0); pic(.76,-.001,1.75,0,.38,.50,'a_livello3',o,pas=.0)
+    pic(1.90,3.25,.95,180,.20,1.00,'k_metro3',o,pas=.0,ft=.008,d=.014); pic(2.48,3.60,1.60,-90,.50,.28,'a_moon',o,pas=.0)
+    asset('wicker_basket_02',.215,3.47,0,20,.90)
+    with at(0,3.30,1.16,90): pioli(.44,2); abitino(.11,-.035,'abito','#dcb878',1.22); abitino(.33,-.035,'body','#a3ae97',1.1)
+
+def neo6():
+    """la stessa stanza a 6 anni: letto vero, scrivania sotto la finestra, libreria con le orecchie da gatto"""
+    o=g('oak'); bk=g('blackm'); _cameretta()
+    with at(.53,5.58): lettogatto(1.90,.88)
+    bear(1.98,5.33,.545,160,.80); capibara(1.02,5.12,.49,28,.70); mochi(1.62,5.30,.50,-8,.18,'coniglio','#f3e6d8'); boba(1.36,5.40,.49,.95,6)
+    # scrivania
+    with at(0,3.46,0,90):
+        W,D,H=1.14,.52,.60; box(0,-D,H-.026,W,-.004,H,o,bev=.006,seg=3); [cyl(x,y,0,H-.026,.017,o,r2=.024) for x in (.06,W-.06) for y in (-D+.06,-.06)]; box(.05,-.05,H-.10,W-.05,-.03,H-.027,o,bev=.002,axis=0); box(W-.42,-D+.03,H-.105,W-.08,-.06,H-.027,o,bev=.002)
+        cyl_y(W-.25,-D+.026,H-.066,.011,.016,bk); box(.40,-.43,H+.0004,.74,-.19,H+.0012,mat('foglio','#fbf8f1',.85),bev=0); quad([(.405,-.425,H+.0016),(.735,-.425,H+.0016),(.735,-.195,H+.0016),(.405,-.195,H+.0016)],imat('i_disegno',A('i_disegno'),.85),name='art')
+        fungolamp(.13,-.17,H,1.15,p=3.5,r=20); asset('stationery_supplies',.95,-.13,H+.0005,0,1,pick=['pencilcup']); [tube([(.95+.012*math.cos(a),-.13+.012*math.sin(a),H+.01),(.95+.034*math.cos(a),-.13+.034*math.sin(a),H+.135+.012*k)],.0040,g_c(c)) for k,(a,c) in enumerate(((.4,'#cf8276'),(1.5,'#dcb060'),(2.6,'#97a58c'),(3.7,'#8fa6ae'),(4.9,'#b4532f')))]
+        for i,(x,y,a,c) in enumerate(((.78,-.36,60,'#cf8276'),(.80,-.28,82,'#8fa6ae'),(.36,-.38,-70,'#dcb060'))):
+            with at(x,y,H+.0052,a,ry=90): cyl(0,0,-.055,.055,.0044,g_c(c),seg=10,bev=0)
+        mochi(.36,-.11,H,0,.10,'gatto','#efe6da','sorriso'); d20(1.05,-.30,H,.022,g_c('#97a58c'),20); d20(1.02,-.36,H,.015,g_c('#cf8276'),50); bookstack(.62,-.10,H,2,5,85)
+    with at(.88,4.02,0,-78,s_=.80): chair(0,0,0,seat=rosaf())
+    tappetofiore(1.42,4.18,.44,.44,tmat('rgk6','curly_teddy_natural',.5,gray=True,val=1.45,tint='#dfe2d2',sheen=.5,nor=1.4),7,.02); nuvola(1.62,4.30,.018,-24,.72)
+    # parete sud: libreria-gatto, metro, zaino
+    with at(1.52,3.25,0,180):
+        C=libreriagatto(.88,1.16,.28,2,4)
+        x0,x1,z0,z1=C[0][0]; games(x0+.17,-.14,z0,[1,8,4],.27,.24); x0,x1,z0,z1=C[0][1]; box(x0+.015,-.265,z0+.002,x1-.015,-.03,z1-.05,tmat('bin#d7a598','rough_linen',.35,gray=True,val=1.7,tint='#d7a598'),bev=.02,seg=3,smooth=False)
+        x0,x1,z0,z1=C[1][0]; libretti(x0+.02,x1-.12,z0,-.19,5); mochi(x1-.065,-.15,z0,0,.105,'pulcino','#ecd08d'); x0,x1,z0,z1=C[1][1]; libretti(x0+.01,x1-.02,z0,-.19,8)
+        x0,x1,z0,z1=C[2][0]; mochi(x0+.09,-.15,z0,0,.14,'rana','#a9b98f'); robot(x1-.10,-.15,z0,-8,.80); x0,x1,z0,z1=C[2][1]; libretti(x0+.01,x0+.22,z0,-.19,11); asset('gamepad',x1-.09,-.15,z0,25,.85)
+        x0,x1,z0,z1=C[3][0]; libretti(x0+.01,x1-.02,z0,-.19,14); x0,x1,z0,z1=C[3][1]; ship((x0+x1)/2,-.15,z0+.035,64,1.05); tube([((x0+x1)/2,-.15,z0),((x0+x1)/2,-.15,z0+.05)],.003,bk)
+        gattolamp(.28,-.14,1.16,0,1.15,3); maneki(.56,-.14,1.16,-8,.95); rocket(.43,-.13,1.16,.52); pic(.22,-.001,1.78,0,.40,.52,'a_livello6',o,pas=.0); pic(.68,-.001,1.72,0,.42,.32,'k_gatti',o,pas=.0)
+    pic(1.92,3.25,.95,180,.20,1.00,'k_metro6',o,pas=.0,ft=.008,d=.014)
+    with at(2.48,3.90,1.34,-90): pioli(.58,3); zaino(.10,-.032,0); abitino(.485,-.035,'abito','#97a58c',1.25)
+    pic(2.48,3.60,1.86,-90,.50,.28,'a_moon',o,pas=.0)
+def train_mini(x,y,z):
+    """trenino di legno con tre vagoni"""
+    for i,(c,d) in enumerate((('#b4532f','#33483f'),('#dcb878','#efe6d6'),('#8fa6ae','#efe6d6'))):
+        with at(x-.085+i*.085,y,z,0): box(-.035,-.022,.014,.035,.022,.024,g('oak'),bev=.002); box(-.032,-.020,.024,.032 if i else .004,.020,.056 if i else .070,g_c(c),bev=.004); [cyl_y(a,b,.013,.0125,.008,g('blackm')) for a in (-.022,.022) for b in (-.022,.022)]
+        if i==0:
+            with at(x-.085+i*.085,y,z,0): cyl_x(.018,0,.042,.017,.030,g_c(c)); cyl(.022,0,.056,.082,.007,g('blackm'),r2=.010,seg=16)
 
 def corridoio():
     o=g('oak')
@@ -122,7 +184,7 @@ def corridoio():
         box(0,-.15,1.02,4.75,0,1.045,o,bev=.002); box(0,-.15,1.045,4.75,-.142,1.065,o,bev=.002)
         led_strip(.05,-.03,1.012,4.7,-.02,1.018,6)
         z=1.0455
-        asset('carved_wooden_elephant',.28,-.075,z,15,1.25); asset('vintage_spacecraft_instrument',0,0,-9,0,.001); ship(.75,-.078,z,78,.95); asset('Camera_01',1.22,-.08,z,-8,.8); d20(1.55,-.08,z,.045,g_c('#33483f'),12); d20(1.65,-.09,z,.028,g_c('#b4532f'),40)
+        asset('carved_wooden_elephant',.28,-.075,z,15,1.25); asset('vintage_spacecraft_instrument',0,0,-9,0,.001); ship(.75,-.078,z,78,.95); [mochi(px,-.078,z,(i*37)%16-8,.088,k_,c_,u_) for i,(px,k_,c_,u_) in enumerate(((1.00,'gatto','#e6b9ad','w'),(1.80,'coniglio','#f3e6d8','dorme'),(2.62,'rana','#a9b98f','w'),(3.02,'orso','#b9977a','w'),(3.40,'pulcino','#ecd08d','w')))]; maneki(4.22,-.078,z,-6,.85); asset('Camera_01',1.22,-.08,z,-8,.8); d20(1.55,-.08,z,.045,g_c('#33483f'),12); d20(1.65,-.09,z,.028,g_c('#b4532f'),40)
         asset('portable_cassette_player',1.98,-.078,z,-6,1.0); robot(2.42,-.08,z,-10,.78); asset('brass_vase_03',2.82,-.078,z,0,.9); rocket(3.2,-.08,z,.58); asset('retro_multimeter',3.6,-.08,z,0,.0001); asset('ceramic_vase_01',3.62,-.08,z,0,.62); asset('potted_plant_04',4.02,-.08,z,0,.7); chessk(4.42,-.08,z)
         for i,(im,w,h) in enumerate((('a_pad',.72,.50),('a_konami',.36,.70),('a_lorenz',.50,.66),('a_rule30',.86,.47),('a_ridge',.50,.66),('a_maze',.54,.54))):
             x=[.42,1.06,1.60,2.42,3.24,3.93][i]; pic(x,0,1.78,0,w,h,im,g('black') if i%2 else o,pas=.045)
@@ -147,7 +209,7 @@ def camera():
         with at(0,0,.0): drape('bed',g('linen'),.045,puff=.022)
         for s in (-1,1): 
             cush(.80,s*.39,.62,90,-38,g('linenw'),.72,.46,.17); cush(.62,s*.36,.62,90+s*4,-34,g('sagef'),.58,.42,.15)
-        cush(.44,.02,.60,90,-40,g('rust'),.50,.30,.12)
+        cush(.44,.02,.60,90,-40,g('rust'),.50,.30,.12); mochi(.10,-.46,.545,-68,.24,'axolotl','#eab0a6'); mochi(.06,.40,.545,-62,.21,'gatto','#d8d0c6','dorme')
     with at(5.62,1.97,.02,0): pass
     # plaid in fondo al letto
     with at(6.47,1.97,.008): 
@@ -156,7 +218,7 @@ def camera():
         with at(7.50,y+.23,0,-90):
             box(0,-.40,.30,.46,0,.325,o,bev=.004); box(0,-.40,.12,.46,0,.145,o,bev=.004); box(0,-.40,0,.022,0,.325,o,bev=.003); box(.438,-.40,0,.46,0,.325,o,bev=.003)
             if k==0: bookstack(.17,-.20,.325,3,4,10); asset('alarm_clock_01',.35,-.18,.325,-10,.85); d20lamp(.15,-.2,.60,.0001,.01,cord=False) if False else None
-            else: d20(.33,-.26,.325,.026,g_c('#3c5a72')); asset('tea_set_01',.14,-.24,.325,40,1,pick=['cup_small_01']); 
+            else: tazzag(.13,-.25,.325,'#d7a598',10); gattolamp(.33,-.20,.325,0,1.0,2.5)
             books(.03,.36,.146,-.33,31+k) if k else asset('wicker_basket_01',.23,-.2,.146,0,.8)
     d20lamp(7.27,.72+.0,1.02,.135,14,True,.0055,10) ; akari(7.27,3.22,1.05,.13,1.0,12)
     pic(7.55-.0,1.97,1.98,-90,1.70,.86,'a_moon',g('black'),pas=.03)
@@ -173,6 +235,7 @@ def camera():
         for x,s in ((.5,.95),(1.25,.95)): asset('wicker_basket_01',x+.1,-.32,H_,0,1.05)
         asset('ceramic_vase_02',2.45,-.3,H_,0,1.15); asset('ceramic_vase_04',2.72,-.34,H_,0,1.1)
     rug(4.85,.55,6.9,3.45,g('teddy'),th=.018)
+    with at(0,0,.018): pantofole(5.10,1.62,96)
     with at(5.98,0,0,180): radiator(1.36,.5)
     with at(5.98+.28,0,0,180): curtains(0,1.95,.02,3.12,-.14,side=.28)
     asset('Ukulele_01',7.52,3.90,1.45,-90,1.0,rx=0)
@@ -185,7 +248,7 @@ def salotto():
     rug(8.0,.55,10.1,3.15,tmat('rgs','caban',.4,gray=True,val=1.9,tint='#d9cdb8',sheen=.4,nor=1.5),border=g('ink'),fringe=False,th=.016)
     with at(7.67,.78,0,90):
         sofa(2.5,.98,g('teddy'),2); cush(.42,-.50,.62,12,62,g('sagef'),.50,.50,.17); cush(.66,-.56,.58,-8,60,g('rust'),.40,.40,.15); cush(2.10,-.50,.62,-14,62,tmat('chk','wool_boucle' if os.path.exists(TEX+'wool_boucle_diff.jpg') else 'poly_wool_herringbone',.3,gray=True,val=1.4,tint='#4c5563',sheen=.3),.50,.50,.17)
-        with at(2.0,-.50,.018,-90): pass
+        onigiri(1.62,-.44,.53,-5,14,.36); capibara(1.18,-.42,.47,12,.80)
         # sopra il divano
         pic(.62,0,1.72,0,.74,.98,'a_wave',o); pic(1.62,0,1.72,0,.98,.74,'a_mtn',o)
     with at(7.98,3.80):
@@ -204,11 +267,12 @@ def salotto():
         boxes([(.437,-.078,.967,2.023,-.03,.98),(.437,-.078,1.86,2.023,-.03,1.873),(.437,-.078,.967,.45,-.03,1.873),(2.01,-.078,.967,2.023,-.03,1.873),(.5,-.05,1.0,1.95,-.03,1.84)],bk,bev=.001)
         light('AREA',1.23,-.10,1.42,3.5,'#ffc9a6',1.5,.8,rx=90,spread=150)
         z=.665
-        asset('gaming_console',.42,-.28,z,-6,.95); asset('gamepad',.86,-.32,z,10,.9); asset('concrete_cat_statue',2.18,-.28,z,-150,.95); asset('potted_plant_04',.13,-.25,z,0,1.05); bookstack(1.82,-.28,z,3,14,90); d20(1.82,-.28,z+.115,.04,g_c('#b4532f'),15)
+        asset('gaming_console',.42,-.28,z,-6,.95); asset('gamepad',.86,-.32,z,10,.9); maneki(2.16,-.28,z,10,1.25); asset('potted_plant_04',.13,-.25,z,0,1.05); bookstack(1.82,-.28,z,3,14,90); d20(1.82,-.28,z+.115,.04,g_c('#b4532f'),15)
         led_strip(.05,-.05,3.165,2.42,-.04,3.175,8)
         box(1.0,-.36,z,1.5,-.27,z+.06,bk,bev=.012,seg=3)
     # piante e tende
     plant_p(8.05,.38,.95)
+    poltronaorso(8.92,3.80,28)
     with at(10.14+.26,0,0,180): curtains(0,1.92,.02,3.12,-.13,open_=.42,side=.22)
     asset('Ukulele_01',0,0,-9,0,.001)
     akari(9.2,2.0,2.38,.38,.60,64)
@@ -219,7 +283,7 @@ def salotto():
     with at(10.87,1.60,0,90): box(0,-.06,2.36,2.12,-.0,2.41,bk,bev=.002)
     # mensola alta parete nord
     with at(8.75,4.33): 
-        box(-.95,-.22,1.55,.70,0,1.575,o,bev=.003); books(-.93,-.42,1.575,-.18,51); ship(-.18,-.115,1.61,68,1.15); tube([(-.18,-.115,1.575),(-.18,-.115,1.62)],.003,bk); games(.18,-.13,1.575,[1,6],.24,.2); asset('ceramic_vase_04',.52,-.115,1.575,0,.75)
+        box(-.95,-.22,1.55,.70,0,1.575,o,bev=.003); books(-.93,-.42,1.575,-.18,51); ship(-.18,-.115,1.61,68,1.15); tube([(-.18,-.115,1.575),(-.18,-.115,1.62)],.003,bk); mochi(.08,-.11,1.575,6,.15,'gatto','#cbb7a4'); mochi(.25,-.11,1.575,-6,.13,'rana','#a9b98f'); fungolamp(.49,-.115,1.575,1.05,r=8)
         box(-.95,-.22,1.98,.70,0,2.005,o,bev=.003); asset('television_02',-.62,-.12,2.005,0,.0001); books(-.2,.68,2.005,-.18,52); asset('ceramic_vase_03',-.80,-.11,2.005,0,.8); asset('ceramic_vase_02',-.52,-.115,2.005,0,.75)
 def plant_p(x,y,s=1,p=None):
     m=p or mat('potc','#c9bfae',.75,bump=.5,bscale=120)
@@ -246,21 +310,21 @@ def cucina():
         tap(.33,-.075,.90,.32,.20,bk)
         # piano induzione
         box(.70,-.53,.9005,1.18,-.07,.906,mat('ind','#0d0d0e',.08,coat=1),bev=.002); [lathe([(r-.002,.9062),(r,.9064)],g_c('#6b6b6b'),x,y) for x,y,r in ((.83,-.18,.075),(1.05,-.18,.09),(.83,-.41,.09),(1.05,-.41,.07))]
-        asset('ceramic_pot',1.02,-.20,.906,10,.42); asset('vintage_electric_kettle',0,0,-9,0,.001)
+        asset('ceramic_pot',1.02,-.20,.906,10,.42); onigiri(1.27,-.36,.90,-14,0,.095); asset('vintage_electric_kettle',0,0,-9,0,.001)
         asset('wooden_cutting_board',1.36,-.045,.90,0,.85,rx=80); asset('wooden_bowl_01',1.56,-.30,.90,0,.85); [asset('lemon',1.53+dx,-.30+dy,.925+dz,a,.85,rx=80) for dx,dy,dz,a in ((0,0,0,0),(.07,.03,.005,60),(.03,-.06,.01,120))]
         cyl(.655,-.10,.90,1.03,.045,mat('cer1','#cdbfa6',.6)); asset('wooden_spoon',.655,-.10,.97,20,.95,rx=78)
         for i in range(3): cyl(1.68+i*.0,-.12+i*.0,.90,.90,.04,bk) if False else None
         # mensole
         for z in (1.52,1.86): box(0,-.24,z,W_,0,z+.028,o,bev=.003)
         led_strip(.04,-.20,1.513,W_-.04,-.192,1.519,7)
-        for i in range(6): cup(.12+i*.105,-.12,1.548,['#e7dccb','#8d987f','#c9a58a','#e7dccb','#5e6a5b','#c9a58a'][i])
+        for i in range(6): tazzag(.10+i*.118,-.12,1.548,['#efe6d6','#a9b59d','#d7a598','#dcb878','#8fa6ae','#efe6d6'][i],(i*5)%7-3,('w','dorme','sorriso')[i%3])
         for i in range(5): 
             x=.86+i*.12; cyl(x,-.12,1.548,1.548+.135,.042,glass('jar','#eef0ea'),seg=28); cyl(x,-.12,1.551,1.548+.05+.05*((i*7)%3)/2,.038,g_c(['#8a5a34','#d9c08f','#3e2a1c','#a8694a','#e4d9bd'][i]),bev=0,seg=28); cyl(x,-.12,1.683,1.70,.044,o)
         asset('wooden_bowl_02',1.58,-.12,1.548,0,1.0); 
         for k in range(5): lathe([(0,.004+k*.012),(.05,.004+k*.012),(.10,.02+k*.012),(.105,.022+k*.012),(.05,.008+k*.012),(0,.008+k*.012)],g_c('#d8cbb5'),.18,-.12) if False else None
         with at(.20,-.12,1.888): [lathe([(0,k*.011),(.05,k*.011),(.095,.012+k*.011),(.097,.015+k*.011),(.05,.005+k*.011),(0,.005+k*.011)],g_c('#d8cbb5')) for k in range(6)]
         with at(.45,-.12,1.888): [lathe([(0,k*.022),(.03,k*.022),(.062,.05+k*.022),(.064,.05+k*.022),(.03,.006+k*.022),(0,.006+k*.022)],g_c('#8d987f')) for k in range(4)]
-        asset('wine_bottles_01',.95,-.12,1.888,0,.92,pick=['01','02','_a','_b']) ; asset('potted_plant_04',1.30,-.12,1.888,0,.95); asset('rubber_duck_toy',1.52,-.12,1.888,0,.0001); d20(1.55,-.12,1.888,.05,g_c('#c08a4e'),12); asset('ceramic_vase_03',1.72,-.12,1.888,0,.65)
+        asset('wine_bottles_01',.95,-.12,1.888,0,.92,pick=['01','02','_a','_b']) ; asset('potted_plant_04',1.30,-.12,1.888,0,.95); asset('rubber_duck_toy',1.52,-.12,1.888,0,.0001); boba(1.54,-.12,1.888,.80,5); asset('ceramic_vase_03',1.72,-.12,1.888,0,.65)
     # colonne parete est
     with at(13.78,4.14,0,-90):
         W_=1.62; box(0,-.60,.08,W_,0,2.62,o,bev=0); box(.0,-.56,0,W_,0,.08,bk)
@@ -280,7 +344,7 @@ def cucina():
         chair(T[0]-.68,T[1]+.38,-60); chair(T[0]-.64,T[1]-.50,-125); chair(T[0]+.05,T[1]-.86,-182)
         z=.74
         asset('ceramic_vase_02',T[0]+.03,T[1]+.05,z,0,.70); branch(T[0]+.03,T[1]+.05,z+.19)
-        asset('tea_set_01',T[0]-.27,T[1]+.14,z,-70,.9,pick=['teapot_01','teapot_01_lid']); cup(T[0]-.32,T[1]-.12,z,'#8d987f'); cup(T[0]+.28,T[1]-.18,z,'#c9a58a')
+        asset('tea_set_01',T[0]-.27,T[1]+.14,z,-70,.9,pick=['teapot_01','teapot_01_lid']); tazzag(T[0]-.33,T[1]-.12,z,'#a9b59d',-50); tazzag(T[0]+.30,T[1]-.14,z,'#d7a598',30); ciotola_mochi(T[0]-.12,T[1]-.34,z,-14)
         for i in range(5): d20(T[0]+.05+.05*math.cos(i*1.3),T[1]-.33+.05*math.sin(i*1.3),z,.011+.002*(i%3),g_c(['#b4532f','#3c5a72','#d9b26a','#33483f','#7d3b2a'][i]),i*40)
         d20lamp(T[0],T[1],1.92,.30,60,True,.010,15)
         with at(-.36+.10,.0,0,180): curtains(0,1.32,1.02,3.1,-.10,open_=.12)
@@ -288,8 +352,8 @@ def cucina():
     # parete ovest: stazione caffè
     with at(10.87,.15,0,90):
         with at(0,0,0,0): box(.05,-.34,.12,1.45,0,.86,fr,bev=.003); box(.03,-.36,.86,1.47,0,.89,o,bev=.004); box(.08,-.30,0,1.42,0,.12,bk); boxes([(.05+i*.4667+.003,-.352,.13,.05+(i+1)*.4667-.003,-.34,.85) for i in range(3)],fr,axis=2)
-        coffee(.42,-.17,.89); asset('tea_set_01',.80,-.18,.89,0,.0001); [cup(.75+i*.085,-.12,.89,c) for i,c in enumerate(('#e7dccb','#c9a58a','#8d987f'))]; asset('potted_plant_02',1.22,-.17,.89,0,.52)
-        box(.05,-.20,1.45,1.45,0,1.475,o,bev=.003); books(.08,.62,1.475,-.17,61); games(.92,-.115,1.475,[4,9,2],.25,.2); asset('Ukulele_01',0,0,-9,0,.001); asset('ceramic_vase_01',1.28,-.10,1.475,0,.75)
+        coffee(.42,-.17,.89); asset('tea_set_01',.80,-.18,.89,0,.0001); [tazzag(.74+i*.125,-.13,.89,c,(i-1)*6,u_) for i,(c,u_) in enumerate((('#efe6d6','w'),('#d7a598','dorme'),('#a9b59d','sorriso')))]; asset('potted_plant_02',1.22,-.17,.89,0,.52)
+        box(.05,-.20,1.45,1.45,0,1.475,o,bev=.003); books(.08,.62,1.475,-.17,61); games(.92,-.115,1.475,[4,9,2],.25,.2); asset('Ukulele_01',0,0,-9,0,.001); asset('ceramic_vase_01',1.28,-.10,1.475,0,.75); pic(.75,0,2.16,0,.70,.52,'k_sushi',o,pas=.0)
         led_strip(.08,-.17,1.442,1.42,-.162,1.448,3.5)
     for x,y in ((11.7,3.05),(12.7,3.05),(11.5,1.2)): spot(x,y,26)
 def branch(x,y,z,s=1,seed=2):
@@ -333,11 +397,14 @@ def bagno():
         box(0,-.48,.42,1.18,0,.80,o,bev=.004); boxes([(.004+i*.587,-.494,.425,.583+i*.587,-.48,.795) for i in range(2)],o,axis=0); box(-.01,-.50,.80,1.19,0,.825,g('cement'),bev=.003)
         p=mat('basin','#d9cfbf',.5,bump=.2,bscale=60); lathe([(0,.828),(.13,.828),(.185,.87),(.205,.955),(.197,.957),(.175,.875),(.12,.845),(0,.842)],p,.60,-.255); tap(.60,-.045,.825,.30,.17,br)
         with at(.60,-.0,1.62,rx=90): cyl(0,0,.018,.03,.40,mat('mirror','#f2f2f0',.02,1),seg=96); lathe([(.36,.004),(.392,.004),(.392,.016),(.36,.016),(.36,.004)],ledm(),seg=96).lightgroup='lamp'; lathe([(.400,.012),(.412,.012),(.412,.034),(.400,.034),(.400,.012)],o,seg=96)
+        with at(.60,0,1.62): # lo specchio diventa un gatto
+            for q in (-1,1): with_ear(q,o)
         for dx,dz in ((-.42,0),(.42,0)): light('AREA',.60+dx,-.05,1.62+dz,4,'#ffdcb8',.1,.7,rx=90)
-        asset('rubber_duck_toy',.16,-.26,.825,25,.52); cyl(.98,-.20,.825,.965,.032,g_c('#8d987f')); cyl(.98,-.20,.965,1.0,.008,bk); asset('potted_plant_04',1.08,-.30,.825,0,.7)
+        asset('rubber_duck_toy',.16,-.26,.825,25,.52); mochi(.30,-.13,.825,8,.10,'rana','#a9b98f'); cyl(.98,-.20,.825,.965,.032,g_c('#8d987f')); cyl(.98,-.20,.965,1.0,.008,bk); asset('potted_plant_04',1.08,-.30,.825,0,.7)
         soft(.30,-.40,.10,.78,-.08,.16,g('waffle'),r=.025) if False else None
         box(.0,-.46,.20,1.18,0,.222,o,bev=.003); [soft(.10+i*.34,-.42,.222+k*.062,.40+i*.34,-.06,.282+k*.062,g(['waffle','sagef','linen'][(i+k)%3]),r=.026,puff=.004) for i in range(3) for k in range(2 if i!=1 else 3) if .222+k*.062<.4]
         boxes([(0,-.46,.0,.022,0,.42),(1.158,-.46,.0,1.18,0,.42)],o,bev=.003)
+    tappetofiore(10.02,6.52,.27,.40,tmat('nuvb','curly_teddy_natural',.45,gray=True,val=1.75,tint='#f3ebdf',sheen=.6,nor=1.4),7,.022)
     # sanitari parete ovest
     with at(8.988,6.05,0,90): toilet()
     with at(8.988,6.66,0,90): toilet(True)
@@ -352,6 +419,8 @@ def bagno():
     with at(9.57,5.72,0,180): towel(.06,.40,1.57,-.05,.62,g('waffle')); towel(.10,.38,1.07,-.05,.5,g('sagef')) if False else None
     with at(8.98,7.60+.02,0,-90): pass
     for x,y in ((9.9,6.2),(9.9,7.0),(9.6,7.75)): spot(x,y,60)
+def with_ear(q,o):
+    prism(fillet([(q*.13,.375,.004),(q*.345,.21,.004),(q*.335,.50,.045)],6),-.034,-.012,o,r=.004,name='orecchio')
 def towel(x0,x1,z,y,l,m):
     bm=bmesh.new(); 
     for s,ln in ((-1,l),(1,l*.86)): box(x0,y+s*.012-.004,z-ln,x1,y+s*.012+.004,z+.004,m,bev=.0035)
@@ -376,13 +445,14 @@ def attesa():
     asset('modern_arm_chair_01',12.27,4.86,0,196,.95); asset('modern_arm_chair_01',13.30,4.88,0,164,.95)
     rtable(12.79,4.62,.42,.50,w,3,.024); bookstack(12.76,4.60,.50,2,9,20); cup(12.88,4.70,.50,'#e7dccb')
     with at(13.70,4.27,0,180): pic(.93,-.03,1.72,0,1.25,.88,'a_mtn',o)
+    fungosgab(12.50,5.34,'#cf8276',160,.29); fungosgab(13.02,5.38,'#97a58c',196,.29,'sorriso')
     # scaffale giochi da tavolo contro blocco bagno
     with at(12.70,6.40,0,0):
         asset('wooden_display_shelves_01',0,-.19,0,0,1.0)
         cw=.335; xs=(-.345,0,.345); zz=(.455,.83,1.20)
         games(xs[0],-.17,zz[0],[1,5,9]); books(xs[1]-.15,xs[1]+.14,zz[0],-.30,71); asset('potted_plant_04',xs[2],-.18,zz[0],0,1.0)
-        asset('concrete_cat_statue',xs[0],-.18,zz[1],-170,.9); games(xs[1],-.17,zz[1],[6,2,11]); books(xs[2]-.15,xs[2]+.13,zz[1],-.30,72)
-        books(xs[0]-.15,xs[0]+.12,zz[2],-.30,73); asset('ceramic_vase_02',xs[1],-.18,zz[2],0,.85); games(xs[2],-.17,zz[2],[4,8,10])
+        mochi(xs[0]-.06,-.18,zz[1],6,.17,'orso','#b9977a'); mochi(xs[0]+.10,-.20,zz[1],-8,.11,'pulcino','#ecd08d'); games(xs[1],-.17,zz[1],[6,2,11]); books(xs[2]-.15,xs[2]+.13,zz[1],-.30,72)
+        books(xs[0]-.15,xs[0]+.12,zz[2],-.30,73); gattolamp(xs[1],-.18,zz[2],0,1.3,3); games(xs[2],-.17,zz[2],[4,8,10])
         rocket(-.36,-.18,1.56,.0001); asset('ceramic_vase_04',.32,-.18,1.56,0,.95); asset('carved_wooden_elephant',-.3,-.18,1.56,20,1.6); d20(.02,-.18,1.56,.06,g_c('#33483f'),18)
     # angolo ingresso
     with at(13.35,7.65,0,0): 
@@ -411,7 +481,7 @@ def sedute():
         teepee(.66,.68,.50,1.50)
         train(1.24,1.80,.022)
         bear(.50,1.42,.022,-38,1.0)
-        with at(1.62,.56): lathe([(0,0),(.20,0),(.235,.03),(.245,.15),(.235,.27),(.20,.30),(0,.305)],tmat('pouf','rough_linen',.4,gray=True,val=1.5,tint='#c08163',sheen=.3),seg=64,ang=80)
+        nuvola(1.60,.58,0,168,.92)
         # vassoio della sabbia su base bassa
         with at(2.22,.98,0,-90):
             boxes([(-.40,-.27,.40,.40,.27,.424),(-.38,-.25,.10,.38,.25,.118)],o,bev=.003); [cyl(x,y,0,.40,.017,o,r2=.022) for x in (-.36,.36) for y in (-.23,.23)]
@@ -430,8 +500,9 @@ def sedute():
         rr=random.Random(8)
         for i,c in enumerate(('#b4532f','#d9b26a','#5e7f8c','#8d987f','#3c5a72')):
             with at(1.86+rr.uniform(-.05,.08),3.04+rr.uniform(-.05,.05),.4765,rr.uniform(0,180),ry=90): cyl(0,0,-.045,.045,.0045,g_c(c),seg=8,bev=0)
-        for x,y,c in ((1.52,2.80,'#8d987f'),(1.95,2.33,'#c89b7b')): 
-            with at(x,y): lathe([(0,.255),(.13,.255),(.148,.262),(.152,.275),(.145,.288),(0,.290)],g_c(c),seg=64); [tube([(.125*math.cos(a),.125*math.sin(a),0),(.095*math.cos(a),.095*math.sin(a),.257)],.012,o,seg=14) for a in (.4,1.97,3.54,5.11)]
+        fungosgab(1.52,2.84,'#97a58c',116,.29); fungosgab(1.97,2.35,'#cf8276',172,.29,'sorriso')
+        # i mochi delle emozioni: felice, triste, arrabbiato, sorpreso
+        for px,py,c,u_,k_ in ((.56,2.50,'#ecd08d','sorriso','orso'),(.76,2.64,'#9db4bd','triste','gatto'),(.97,2.71,'#d98a78','rabbia','orso'),(1.18,2.70,'#b7c2a4','o','gatto')): mochi(px,py,.022,180-(px-.9)*30,.165,k_,c,u_)
         # libri frontali, parete ovest
         for z,ims in ((.34,('a_whale','a_star','a_dino')),(.74,('a_moon','a_cat','a_bonsai'))):
             with at(.1,1.72,z,90):
@@ -448,7 +519,7 @@ def sedute():
             x0,x1,z0,z1=C[1][0]; games((x0+x1)/2,-.17,z0,[1,8,4,11]); x0,x1,z0,z1=C[1][1]; robot(x0+.12,-.17,z0,10,1.05); asset('concrete_cat_statue',x1-.13,-.17,z0,-10,.8)
             x0,x1,z0,z1=C[1][2]
             for ww,c in ((.15,'#3c5a72'),(.12,'#8d987f'),(.09,'#d9b26a'),(.06,'#b4532f')): tube([((x0+x1)/2+ww*math.cos(a),-.17,z0+.018+ww*math.sin(a)) for a in [math.pi*t/20 for t in range(21)]],.0165,g_c(c),seg=16)
-            dollhouse(.98,-.165,.80); rocket(.60,-.17,.80,.80); asset('potted_plant_04',.20,-.17,.80,0,1.0)
+            dollhouse(.98,-.165,.80); gattolamp(.42,-.17,.80,4,1.25,3); mochi(.60,-.17,.80,-8,.15,'coniglio','#f3e6d8'); asset('potted_plant_04',.20,-.17,.80,0,1.0)
         # ---- ZONA COLLOQUI (y > 3.8)
         rug(1.02,4.02,2.44,5.98,tmat('rgse','hessian_230',.4,gray=True,val=1.75,tint='#dccdb2',nor=1.5),border=g('sagef'),fringe=False,th=.012)
         with at(2.46,5.42,0,180):      # scrivania: chi lavora ha la parete alle spalle e vede tutta la stanza
@@ -576,4 +647,4 @@ def lampada(x,y):
         for i in range(3): a=2.09*i+.4; tube([(.17*math.cos(a),.17*math.sin(a),0),(.03*math.cos(a),.03*math.sin(a),1.18)],.009,g('oak'))
         lathe([(0,1.17),(.05,1.17),(.05,1.19),(0,1.19)],bk)
     akari(x,y,1.38,.20,1.05,24,cord=False)
-ALL=dict(studio=studio,neonata=neonata,corridoio=corridoio,camera=camera,salotto=salotto,cucina=cucina,bagno=bagno,wc=wc,attesa=attesa,sedute=sedute)
+ALL=dict(studio=studio,neonata=neonata,neo3=neo3,neo6=neo6,corridoio=corridoio,camera=camera,salotto=salotto,cucina=cucina,bagno=bagno,wc=wc,attesa=attesa,sedute=sedute)
