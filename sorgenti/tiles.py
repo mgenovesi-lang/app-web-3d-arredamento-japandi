@@ -59,7 +59,7 @@ def morb(x,k,sat,g,w=3.4):
 def finish(D,L,V,G):
     e,_,e2,_=G['e']; nt=np.array([.010,.016,.034],np.float32)
     day=(D*WBI+L*KL*DL)*e*G['w1']; ev=(D*nt+L)*e2*G['w2']
-    if KAW: r=[morb((day*1.85+V*np.array([1.5,1.68,1.8],np.float32))*np.array([1.03,1.,1.0],np.float32),2.0,1.10,1.10),morb((ev*1.35+V*np.array([.25,.21,.38],np.float32))*np.array([1.03,1.,1.],np.float32),2.0,1.14,1.16)]; nit=.18
+    if KAW: r=[morb((day*1.85+V*np.array([1.5,1.68,1.8],np.float32))*np.array([1.03,1.,1.0],np.float32),2.05,1.12,1.10,7.),morb((ev*1.35+V*np.array([.25,.21,.38],np.float32))*np.array([1.03,1.,1.],np.float32),2.0,1.14,1.16)]; nit=.18
     else: r=[agx((day+V*G['ex'])*WBD,1.2,1.12),agx((ev+V*nt*min(e2,1.6))*WBE,1.2,1.08)]; nit=.45
     o=[]
     for x in r:
