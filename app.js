@@ -2,7 +2,7 @@
 /* ---------- la casa: punti di vista, passaggi, stanze (metri; x lungo l'ala, y in larghezza, z in alto) ---------- */
 const EYE = 1.5, D2R = Math.PI / 180;
 const NODES = {
-  st1: [2.35, 1.95, 'studio'], bi1: [1.75, 4.2, 'bimbo'], di1: [3.2, 4.35, 'corridoio'], co1: [4.9, 4.95, 'corridoio'],
+  st1: [2.35, 1.95, 'studio'], bi1: [2.02, 3.82, 'neonata'], di1: [3.2, 4.35, 'corridoio'], co1: [4.9, 4.95, 'corridoio'],
   co2: [7.2, 4.95, 'corridoio'], co3: [9.55, 4.95, 'corridoio'], ca1: [5.05, 3.55, 'camera'], ca2: [4.95, 1.0, 'camera'],
   sa1: [9.95, 3.55, 'salotto'], sa2: [9.85, .95, 'salotto'], cu1: [11.75, 2.75, 'cucina'], cu2: [11.7, 1.2, 'cucina'],
   ba1: [9.95, 6.45, 'bagno'], at1: [12.0, 5.75, 'attesa'], at2: [13.85, 6.0, 'attesa'], wc1: [11.75, 6.95, 'wc'],
@@ -11,7 +11,7 @@ const NODES = {
 };
 /* i punti intermedi fanno passare il percorso al centro delle porte */
 const EDGES = [
-  ['st1', 'di1', [3.05, 2.9], [3.14, 3.45]], ['bi1', 'di1'], ['di1', 'co1', [3.75, 4.85]], ['co1', 'co2'], ['co2', 'co3'],
+  ['st1', 'di1', [3.05, 2.9], [3.14, 3.45]], ['bi1', 'di1', [2.24, 4.26], [2.54, 4.33]], ['di1', 'co1', [3.75, 4.85]], ['co1', 'co2'], ['co2', 'co3'],
   ['co1', 'ca1', [6.1, 4.85], [6.2, 4.38], [6.0, 3.8]], ['co2', 'ca1', [6.35, 4.8], [6.22, 4.38], [6.0, 3.8]], ['ca1', 'ca2'],
   ['co3', 'sa1', [10.02, 4.75], [10.06, 4.2]], ['sa1', 'sa2'], ['sa1', 'cu1', [10.8, 3.15]], ['cu1', 'cu2'],
   ['co3', 'ba1', [10.08, 5.3], [10.12, 5.9]], ['co3', 'at1', [10.5, 5.0], [11.25, 5.05]], ['at1', 'at2', [13.1, 5.6]],
@@ -29,8 +29,8 @@ const ROOMS = {
   salotto: { n: 'Salotto', m: '13,4 m²', at: 'sa1', yaw: 252, p: [9.2, 2.1], d: 'Divano in bouclé su base di rovere, boiserie a listelli dietro la TV e lampade di carta. Scacchiera sul tavolino, console a portata di mano, balcone davanti.' },
   cucina: { n: 'Cucina', m: '14,5 m²', at: 'cu2', yaw: 62, p: [12.35, 1.3], d: 'Fronti neri, piano effetto cemento e colonne in rovere. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; ramen e bonsai in pixel art alle pareti.' },
   camera: { n: 'Camera', m: '15,9 m²', at: 'ca2', yaw: 42, p: [5.75, 2.1], d: 'Letto basso con pedana in rovere, testata a listelli e fasi lunari. Armadio a tutta parete con ante effetto shoji; sul comodino il globo è un D20.' },
-  studio: { n: 'Studio', m: '11,9 m²', at: 'st1', yaw: 196, p: [2.0, 1.4], d: 'Scrivania in rovere con monitor ultrawide e verticale davanti ai listelli, libreria a tutta altezza con luci LED, angolo retrogaming con televisore a tubo.' },
-  bimbo: { n: 'Stanza del bimbo', m: '5,9 m²', at: 'bi1', yaw: 158, p: [1.0, 4.6], d: 'Lettino a casetta con lucine, montagne dipinte sulla parete, contenitori bassi per i giochi, un razzo e una balena in pixel art.' },
+  studio: { n: 'Studio', m: '11,9 m²', at: 'st1', yaw: 338, p: [2.0, 1.4], d: 'Due scrivanie una di fronte all’altra. Da un lato il computer da gaming davanti ai listelli; dall’altro la macchina da ricamo Brother Innov-is NV880E e un iMac rosa, con i fili ordinati per colore alla parete. L’angolo retrogaming è fra le due, accanto alla finestra.' },
+  neonata: { n: 'Stanza della neonata', m: '5,9 m²', at: 'bi1', yaw: 128, p: [1.0, 4.6], d: 'Lettino a sbarre lontano dalla finestra, con dentro solo il materasso. Poltrona a dondolo per allattare, fasciatoio con cassetti e palestrina in legno; sulla parete colline, luna e Orsa minore, in alto un sistema solare di feltro.' },
   corridoio: { n: 'Corridoio', m: '10,9 m²', at: 'co1', yaw: 8, p: [6.6, 5.0], d: 'Mensola lunga quasi cinque metri con luce sotto: robot, razzi e macchine fotografiche. Sopra, il codice Konami, un labirinto e l’attrattore di Lorenz.' },
   bagno: { n: 'Bagno', m: '4,5 m²', at: 'ba1', yaw: 62, p: [9.9, 6.95], d: 'Mobile in rovere con lavabo d’appoggio, specchio tondo retroilluminato e doccia in mosaico bianco con un cuore a pixel.' },
   attesa: { n: 'Sala d’attesa', m: '9 m²', at: 'at1', yaw: 335, p: [13.65, 5.2], s: 1, d: 'Due poltrone davanti alla boiserie, scaffale di giochi da tavolo e libri da sfogliare, angolo tisane. È cieca, quindi la luce è pensata anche per il giorno.' },
