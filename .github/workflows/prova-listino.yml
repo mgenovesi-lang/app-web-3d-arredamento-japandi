@@ -1,0 +1,18 @@
+name: Prova lettura negozi
+on:
+  push:
+    branches: [claude/prova-listino]
+    paths: ['prova.py', '.github/workflows/prova-listino.yml']
+permissions:
+  contents: write
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prova.py > esito.txt 2>&1 || true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add esito.txt && git commit -m "Esito della prova" && git push
