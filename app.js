@@ -683,10 +683,11 @@ function ingrandisci(k, x, y) { const z = clamp(C.z * k, 1, 4), q = z / C.z, a =
 }
 
 /* ---------- i mobili veri: si tocca un mobile e compare quello che si puo' comprare (solo realistica) ---------- */
-const NEGOZI = { m: ['Mondo Convenienza', 'Trasporto e montaggio a parte'], d: ['Deghi', ''], i: ['IKEA', 'Consegna a parte, oppure ritiro in negozio'] };
+const NEGOZI = { m: ['Mondo Convenienza', 'Trasporto e montaggio a parte'], d: ['Deghi', ''], i: ['IKEA', 'Consegna a parte, oppure ritiro in negozio'], j: ['JYSK', 'Consegna a parte, oppure ritiro in negozio'] }; for (const [k, n] of Object.entries({ k: 'SKLUM', b: 'Beliani', t: 'benuta', l: 'Lampade.it', g: 'SONGMICS', o: 'Miliboo' })) NEGOZI[k] = [n, 'Da vedere sul sito'];
 const K = { on: false, f: 0, sel: null, lista: false, pin: [], dati: null, alt: {}, j: 0 }; try { K.alt = JSON.parse(localStorage.getItem('casa-mobili')) || {}; } catch (e) { }
 const euro = (v, tondo) => { const [a, b] = (tondo || Number.isInteger(v) ? Math.round(v) + '' : v.toFixed(2)).split('.'); return a.replace(/\B(?=(\d{3})+$)/g, '.') + (b ? ',' + b : '') + '\u00a0€'; };
-const mid = m => m.r + '-' + m.i, scelto = m => m.p[K.alt[mid(m)] && m.p[1] ? 1 : 0], costo = m => { const [s, q] = scelto(m); return K.dati.prodotti[s].p * q; }; // il prodotto scelto: il primo, oppure l'alternativa
+const mid = m => m.r + '-' + m.i, quale = m => { const a = K.alt[mid(m)]; return typeof a === 'string' ? Math.max(0, m.p.findIndex(x => x[0] === a)) : a && m.p[a] ? +a : 0; }; // la scelta di chi guarda, se c'e' ancora; altrimenti la prima
+const scelto = m => m.p[quale(m)], costo = m => { const [s, q] = scelto(m); return K.dati.prodotti[s].p * q; }, gma = d => d.split('-').reverse().map(Number).join('/');
 const ce = m => m.e === undefined || m.e === S.age, qui = () => K.dati ? K.dati.mobili.filter(m => m.r === NODES[S.node][2] && ce(m)) : [];
 const E = (t, c, x, ...f) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; e.append(...f); return e; };
 const fotina = (p, grande) => { const b = E('span', 'fo'), i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.loading = grande ? 'eager' : 'lazy'; i.decoding = 'async'; i.onerror = () => { i.remove(); b.classList.add('no'); b.textContent = grande ? 'La foto è sul sito del negozio' : ''; }; i.src = p.f + (p.s === 'i' ? '?f=' + (grande ? 'm' : 'xxs') : ''); b.append(i); return b; };
@@ -738,16 +739,19 @@ function chiudi() {
   if (!K.sel && !K.lista) return; const f = typed && $('sch').contains(document.activeElement); K.sel = null; K.lista = K.daLista = false; $('sch').hidden = true; document.body.classList.remove('scheda'); if (f) (K.da && K.da.isConnected ? K.da : $('mob')).focus({ preventScroll: true }); wake();
 }
 function scheda(m, j = 0) {
-  const c = K.alt[mid(m)] && m.p[1] ? 1 : 0, [id, n] = m.p[c], p = K.dati.prodotti[id], [neg, tra] = NEGOZI[p.s], nuovo = K.sel !== m || K.j !== j; K.sel = m; K.j = j; const daL = K.daLista; K.lista = false;
+  const c = quale(m), [id, n, nota] = m.p[c], p = K.dati.prodotti[id], [neg, tra] = NEGOZI[p.s], nuovo = K.sel !== m || K.j !== j; K.sel = m; K.j = j; const daL = K.daLista; K.lista = false;
   const su = E('header', '', '', ...(daL ? [ico('Torna alla lista', ICB, elenco)] : []), E('p', '', 'Al posto di: ' + m.n.toLowerCase(), E('small', '', /\d$/.test(m.d) ? m.d + ' cm' : m.d)), ico('Chiudi', ICX, chiudi));
   const fo = fotina(p, true), fb = E('button', 'fb', '', fo); fb.setAttribute('aria-label', 'Ingrandisci la foto'); fb.onclick = () => { const g = $('sch').classList.toggle('foto'); fb.setAttribute('aria-label', g ? 'Rimpicciolisci la foto' : 'Ingrandisci la foto'); };
   const pr = E('p', 'pr', '', E('b', '', euro(p.p))); if (p.o) pr.append(E('s', '', euro(p.o)), E('em', '', '−' + Math.round((1 - p.p / p.o) * 100) + '%'));
+  const mi = /\d$|\)$|telo$/.test(p.m) ? p.m.replace(/( \(altezza\)| \(larghezza\)| a telo)?$/, ' cm$1') : p.m || '', corta = mi.length < 27; // le misure brevi stanno accanto alla foto, quelle lunghe nell'elenco
   const te = E('div', 'te', '', E('span', 'ne', neg), E('h2', '', p.n), pr); if (n > 1) te.append(E('p', 'qt', `Ne servono ${n}: ${euro(Math.round(p.p * n * 100) / 100)}`));
-  const al = []; if (m.p[1]) al.push(E('div', 'al', '', ...m.p.map(([s, q], k) => { const o = K.dati.prodotti[s], b = E('button', '', '', fotina(o), E('span', '', k ? 'Alternativa' : 'Prima scelta', E('small', '', euro(Math.round(o.p * q * 100) / 100)))); b.setAttribute('aria-pressed', k === c); b.onclick = () => { K.alt[mid(m)] = k; try { localStorage.setItem('casa-mobili', JSON.stringify(K.alt)); } catch (e) { } const y = $('sch').scrollTop; scheda(m, j); $('sch').scrollTop = y; if (typed) $('sch').querySelectorAll('.al button')[k].focus({ preventScroll: true }); pallini(); }; return b; })));
-  const dl = E('dl'); for (const [t, d] of [['Misure', /\d$/.test(p.m) || /\)$/.test(p.m) || /telo$/.test(p.m) ? p.m.replace(/( \(altezza\)| \(larghezza\)| a telo)?$/, ' cm$1') : p.m], ['Materiali', p.a], ['Spedizione', p.sp ? euro(p.sp) : tra], ['Codice', p.c]]) if (d) dl.append(E('div', '', '', E('dt', '', t), E('dd', '', d)));
-  const no = [p.x, m.w].filter(Boolean).join(' '), pz = []; if (no) pz.push(E('p', 'no', no));
-  const a = E('a', 'va', 'Vedi su ' + neg); a.href = p.u; a.target = '_blank'; a.rel = 'noopener noreferrer'; const [Y, M, D] = K.dati.visto.split('-');
-  $('sch').classList.remove('foto'); $('sch').setAttribute('aria-label', m.n + ': mobile vero'); apri(su, E('div', 'pz', '', fb, te), ...al, dl, ...pz, E('p', 'vi', `Prezzo visto il ${+D}/${+M}/${Y}: può cambiare.`), E('footer', '', '', a)); K.daLista = daL;
+  if (mi && corta) te.append(E('p', 'qt', mi));
+  if (p.z) te.append(E('p', 'qt', 'Esaurito adesso: scegline un altro.'));
+  const al = []; if (m.p[1]) al.push(E('div', 'al', '', ...m.p.map(([s, q], k) => { const o = K.dati.prodotti[s], b = E('button', o.z ? 'z' : '', '', fotina(o), E('small', '', euro(o.p * q, true))); b.setAttribute('aria-label', `Scelta ${k + 1} di ${m.p.length}: ${o.n}, ${euro(Math.round(o.p * q * 100) / 100)}, ${NEGOZI[o.s][0]}` + (o.z ? ', esaurito' : '')); b.setAttribute('aria-pressed', k === c); b.onclick = () => { K.alt[mid(m)] = s; try { localStorage.setItem('casa-mobili', JSON.stringify(K.alt)); } catch (e) { } const t = $('sch').scrollTop; K.daLista = daL; scheda(m, j); pallini(); $('sch').scrollTop = t; if (typed) $('sch').querySelectorAll('.al button')[k].focus({ preventScroll: true }); }; return b; })));
+  const dl = E('dl'); for (const [t, d] of [['Misure', corta ? '' : mi], ['Materiali', p.a], ['Spedizione', p.sp ? euro(p.sp) : tra], ['Codice', p.c]]) if (d) dl.append(E('div', '', '', E('dt', '', t), E('dd', '', d)));
+  const nuova = (K.dati.novita || []).find(x => x.r === m.r && x.i === m.i && x.ora === p.n), no = [p.x, nota, m.w, nuova && (nuova.t === 'tornato' ? `Di nuovo disponibile dal ${gma(nuova.d)}.` : `Entrato il ${gma(nuova.d)} al posto di ${nuova.via}, ${{ finito: 'che non si vende più', caro: 'diventato troppo caro', cieco: 'che non si riesce più a controllare' }[nuova.t] || 'esaurito'}.`)].filter(Boolean).join(' '), pz = []; if (no) pz.push(E('p', 'no', no));
+  const a = E('a', 'va', 'Vedi su ' + neg); a.href = p.u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  $('sch').classList.remove('foto'); $('sch').setAttribute('aria-label', m.n + ': mobile vero'); apri(su, E('div', 'pz', '', fb, te), ...al, dl, ...pz, E('p', 'vi', `Controllato il ${gma(p.v || K.dati.visto)}. La lista si aggiorna da sola ogni giorno.`), E('footer', '', '', a)); K.daLista = daL;
   $('live').textContent = `${m.n}: ${p.n}, ${euro(p.p)}, ${neg}`; if (nuovo) guarda(m, j); wake();
 }
 function elenco() {                  // tutti i mobili della stanza, con il totale

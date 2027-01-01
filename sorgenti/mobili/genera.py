@@ -1,14 +1,15 @@
-"""Scrive ../../mobili.json: mobili, prodotti veri e, per ogni punto di vista, dove mettere i pallini.
+"""Scrive ../../mobili.json: mobili, scatole e, per ogni punto di vista, dove mettere i pallini; i prodotti veri arrivano da listino.json.
+Serve solo quando cambia la casa (casa.py): prezzi e sostituzioni li tiene aggiornati aggiorna.py.
 I pallini si trovano lanciando raggi dal punto di vista sulla stessa geometria che usa l'app (CASA_LAVORO/foto: geo*.npz).
 Uso: CASA_LAVORO=... python genera.py   (serve bpy, per mathutils)"""
 import json, math, multiprocessing, os, re, sys
 import numpy as np
 import bpy; from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-import casa
+import aggiorna, casa
 Q = os.path.dirname(os.path.abspath(__file__)); APP = os.path.join(Q, '..', '..')
 sys.path.insert(0, os.path.join(Q, '..')); from percorsi import S as LAV
-P = json.load(open(os.path.join(Q, 'prodotti.json'))); VISTO = '2027-01-01'
+L = json.load(open(aggiorna.LIS, encoding='utf8'))
 js = open(os.path.join(APP, 'app.js')).read(); nodi = {m[0]: (float(m[1]), float(m[2]), m[3]) for m in re.findall(r"(\w\w\d): \[([\d.]+), ([\d.]+), '(\w+)'\]", js)}
 G = {a: np.load(f'{LAV}geo{"-%d" % a if a else ""}.npz') for a in (0, 3, 6)}; NB = int(G[0]['NB'])
 def albero(a):
@@ -66,8 +67,7 @@ with multiprocessing.get_context('fork').Pool(4) as pool: ris = pool.map(vista, 
 punti = {k: l for k, l, _ in ris}; conta = {}
 for _, _, v in ris:
     for k, s in v.items(): conta[k] = max(conta.get(k, 0), s)
-usati = {s for m in MOB for s in (m['p'][0], *(m['alt'] or ())[:1])}
-for s in usati: assert s in P, s
-print('prodotti usati', len(usati), 'non usati', sorted(set(P) - usati)); print('mai visti', [(MOB[k]['r'], MOB[k]['i'], MOB[k]['e']) for k in range(len(MOB)) if k not in conta]); print({n: len(v) for n, v in punti.items()})
-out = dict(visto=VISTO, prodotti={k: P[k] for k in P if k in usati}, mobili=[{k: v for k, v in dict(r=m['r'], i=m['i'], n=m['n'], d=m['d'], p=[list(m['p'])] + ([list(m['alt'])] if m['alt'] else []), b=[[round(t, 3) for t in b] for b in m['b']], e=m['e'], w=m['w']).items() if v not in (None, '')} for m in MOB], punti=punti)
-open(os.path.join(APP, 'mobili.json'), 'w').write(json.dumps(out, ensure_ascii=False, separators=(',', ':'))); print(os.path.getsize(os.path.join(APP, 'mobili.json')))
+for m in MOB: assert m['r'] + '-' + m['i'] in L['scelte'], m['i']
+print('mai visti', [(MOB[k]['r'], MOB[k]['i'], MOB[k]['e']) for k in range(len(MOB)) if k not in conta]); print({n: len(v) for n, v in punti.items()})
+out = dict(mobili=[{k: v for k, v in dict(r=m['r'], i=m['i'], n=m['n'], d=m['d'], p=[], b=[[round(t, 3) for t in b] for b in m['b']], e=m['e'], w=m['w']).items() if v not in (None, '')} for m in MOB], punti=punti)
+aggiorna.scrivi(aggiorna.APP, aggiorna.componi(L, out), separators=(',', ':')); print(os.path.getsize(aggiorna.APP))

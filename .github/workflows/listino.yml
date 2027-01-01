@@ -1,0 +1,42 @@
+# Ogni mattina rilegge i mobili nei negozi: prezzi, disponibilita', sostituzioni. Poi aggiorna il sito.
+name: Lista dei mobili
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sorgenti/mobili/aggiorna.py', 'sorgenti/mobili/negozi.py', 'sorgenti/mobili/cerca.py', '.github/workflows/listino.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: listino
+jobs:
+  listino:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rilegge i negozi e sostituisce chi manca
+        run: python sorgenti/mobili/aggiorna.py
+      - name: Controlla la lista prima di salvarla
+        run: python sorgenti/test/lista.py --dopo
+      - name: Salva
+        id: salva
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add mobili.json sorgenti/mobili/listino.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Lista dei mobili: controllo del $(TZ=Europe/Rome date +%d/%m/%Y)"
+          git pull -q --rebase && git push -q
+          echo "nuovo=si" >> "$GITHUB_OUTPUT"
+      - name: Aggiorna il sito
+        if: steps.salva.outputs.nuovo == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
