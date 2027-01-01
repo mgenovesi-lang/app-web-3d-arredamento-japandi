@@ -91,7 +91,7 @@ def neonata():
     o=g('oak')
     _cameretta()
     with at(1.17,5.575): lettino()
-    poltrona(.565,4.90,50,g('teddy')); cush(.50,4.955,.565,50,68,rosaf(),.38,.30,.11)
+    qx=.06 if KAW else 0; poltrona(.565+qx,4.90-qx*.4,50,g('teddy')); cush(.50+qx,4.955-qx*.4,.565,50,68,rosaf(),.38,.30,.11)
     # tavolino con biberon e lucina
     rtable(.245,4.17,.34,.50,o,3,.022); biberon(.17,4.12,.50); d20lamp(.27,4.20,.575,.072,5,False,.0035,10); 
     # tappeto, palestrina, libretto ad alto contrasto, orsacchiotto
@@ -115,7 +115,7 @@ def neonata():
 def _cameretta():
     """cio' che resta uguale mentre la bambina cresce: murale, pianeti di feltro, tenda, nuvola"""
     o=g('oak'); quad([(0,5.5985,0),(2.48,5.5985,0),(2.48,5.5985,3.2),(0,5.5985,3.2)],imat('mural',A('m_neonata'),.85),name='mural'); giostrina(1.79,5.22,2.12)
-    with at(0,5.22+.06,0,-90): curtains(-.02,1.23,.93,3.05,-.10)
+    with at(0,5.22+.06,0,-90): curtains(-.02,1.23,.93,3.05,.085 if KAW else -.10)
     # nuvola
     with at(1.10,4.20,2.50):
         for x,y,z,r in ((0,0,0,.17),(.17,.02,-.02,.13),(-.17,-.01,-.02,.135),(.07,.06,.09,.12),(-.08,.03,.08,.12)):
@@ -168,7 +168,7 @@ def neo6():
         x0,x1,z0,z1=C[3][0]; libretti(x0+.01,x1-.02,z0,-.19,14); x0,x1,z0,z1=C[3][1]; ship((x0+x1)/2,-.15,z0+.035,64,1.05); tube([((x0+x1)/2,-.15,z0),((x0+x1)/2,-.15,z0+.05)],.003,bk)
         gattolamp(.28,-.14,1.16,0,1.15,3); maneki(.56,-.14,1.16,-8,.95); rocket(.43,-.13,1.16,.52); pic(.22,-.001,1.78,0,.40,.52,'a_livello6',o,pas=.0); pic(.68,-.001,1.72,0,.42,.32,'k_gatti',o,pas=.0)
     pic(1.92,3.25,.95,180,.20,1.00,'k_metro6',o,pas=.0,ft=.012,d=.026)
-    with at(2.48,3.90,1.34,-90): pioli(.58,3); zaino(.10,-.032,0); abitino(.485,-.035,'abito','#97a58c',1.0)
+    with at(2.48,3.85 if KAW else 3.90,1.34,-90): pioli(.58,3); zaino(.10,-.032,0); abitino(.485,-.035,'abito','#97a58c',1.0)
     pic(2.48,3.60,1.86,-90,.50,.28,'a_moon',o,pas=.0)
 def train_mini(x,y,z):
     """trenino di legno con tre vagoni"""
@@ -207,14 +207,14 @@ def camera():
     with at(6.47,1.97):  # letto, testa +x
         box(-1.12,-.92,.14,1.03,.92,.26,o,bev=.006,seg=3); box(-.98,-.78,0,.95,.78,.14,g('black'),bev=.002)
         box(-1.02,-.81,.255,1.02,.81,.262,g('blackm')); soft(-1.0,-.80,.26,1.0,.80,.50,g('linenw'),r=.06,puff=.008)
-        with at(0,0,.0): drape('bed',g('linen'),.058,puff=.028)
+        with at(0,0,.0): drape('bed',srgbmat('#f4a6a0') if KAW else g('linen'),.058,puff=.028)
         for s in (-1,1): 
-            cush(.80,s*.39,.62,90,-38,g('linenw'),.72,.46,.17); cush(.62,s*.36,.62,90+s*4,-34,g('sagef'),.58,.42,.15)
-        cush(.44,.02,.60,90,-40,g('rust'),.50,.30,.12); mochi(.10,-.46,.586,-68,.24,'axolotl','#eab0a6'); mochi(.06,.40,.586,-62,.21,'gatto','#d8d0c6','dorme')
+            cush(.80,s*.39,.62,90,-38,g('linenw'),.72,.46,.17); cush(.62,s*.36,.62,90+s*4,-34,srgbmat('#f8d389') if KAW and s>0 else srgbmat('#f7b9b2') if KAW else g('sagef'),.58,.42,.15)
+        cush(.44,.02,.60,90,-40,srgbmat('#a9b8ec') if KAW else g('rust'),.50,.30,.12); mochi(.10,-.46,.586,-68,.24,'axolotl','#eab0a6'); mochi(.06,.40,.586,-62,.21,'gatto','#d8d0c6','dorme')
         # plaid piegato in fondo al letto
         for i,(z0,a,c) in enumerate(((.560,3,'#a3ae97'),(.587,2.2,'#a3ae97'),(.614,2.6,'#a3ae97'),(.644,-1.5,'#efe2cf'),(.668,-1.0,'#efe2cf'))):
             q=.012*(i%2)+(.05 if i>2 else 0)
-            with at(-.68,-.04,0,a): soft(-.235+q,-.62+q*2,z0,.235-q*.6,.62-q*1.6,z0+.031,tmat('plaid'+c,'rough_linen',.3,gray=True,val=1.75,tint=c,sheen=.4,spec=.1,nor=1.4),r=.0148,puff=.006,n=26,wr=.009)
+            with at(-.68,-.04,0,a): soft(-.235+q,-.62+q*2,z0,.235-q*.6,.62-q*1.6,z0+.031,(tmat('plaidt' if i<3 else 'vrosa','rough_linen',.3) if KAW else tmat('plaid'+c,'rough_linen',.3,gray=True,val=1.75,tint=c,sheen=.4,spec=.1,nor=1.4)),r=.0148,puff=.006,n=26,wr=.009)
     for y,k in ((.72,0),(3.22,1)):
         with at(7.50,y+.23,0,-90):
             box(-.004,-.404,.291,.464,0,.325,o,bev=.006,seg=3); box(0,-.40,.116,.46,0,.145,o,bev=.004); box(0,-.40,0,.028,0,.320,o,bev=.004); box(.432,-.40,0,.46,0,.320,o,bev=.004)
@@ -235,7 +235,7 @@ def camera():
         box(0,-D_-.03,0,W_,-D_+.03,.06,g('black')); 
         for x,s in ((.5,.95),(1.25,.95)): asset('wicker_basket_01',x+.1,-.32,H_,0,1.05)
         asset('ceramic_vase_02',2.45,-.3,H_,0,1.15); asset('ceramic_vase_04',2.72,-.34,H_,0,1.1)
-    rug(4.85,.55,6.9,3.45,g('teddy'),th=.030)
+    rug(4.85,.55,6.9,3.45,tmat('rgcam','caban',.5) if KAW else g('teddy'),th=.030)
     with at(0,0,.0425): pantofole(5.10,1.62,96)
     with at(5.98,0,0,180): radiator(1.36,.5)
     with at(5.98+.28,0,0,180): curtains(0,1.95,.02,3.12,-.14,side=.28)
@@ -291,6 +291,10 @@ def plant_p(x,y,s=1,p=None):
     pot(x,y,.19,.36,m)
     with at(x,y,.31,25,s_=s): 
         import lib
+        if KAW:
+            import cozy; k0=set(bpy.data.objects.keys()); cozy.ficus(1.85)
+            for o in [o for o in bpy.data.objects if o.name not in k0]: o.name='pianta'
+            return
         if 'pachira_aquatica_01' not in lib._lib: asset_load('pachira_aquatica_01')
         for ob,wm in lib._lib['pachira_aquatica_01']:
             if ob.name.endswith('_d'): n=bpy.data.objects.new('pach',ob.data); n.matrix_world=STACK[-1]@Matrix.Translation((-4.0,0,0))@wm; bpy.context.scene.collection.objects.link(n)
@@ -328,6 +332,7 @@ def cucina():
         asset('wine_bottles_01',.95,-.12,1.888,0,.92,pick=['01','02','_a','_b']) ; asset('potted_plant_04',1.345,-.12,1.888,0,.78); asset('rubber_duck_toy',1.52,-.12,1.888,0,.0001); boba(1.54,-.12,1.888,.80,5); asset('ceramic_vase_03',1.72,-.12,1.888,0,.65)
     # colonne parete est
     with at(13.78,4.14,0,-90):
+        o=srgbmat('#fff0dc') if KAW else o
         W_=1.62; box(0,-.60,.08,W_,0,2.62,o,bev=0); box(.0,-.56,0,W_,0,.08,bk)
         for i,(a,b) in enumerate(((0,.42),(.42,1.02),(1.02,1.62))):
             if i==1: boxes([(a+.002,-.622,.085,b-.002,-.602,.62),(a+.002,-.622,1.82,b-.002,-.602,2.615)],o,axis=2); oven(a,b)
@@ -342,7 +347,7 @@ def cucina():
             pic(.62,0,1.72,0,.80,.54,'a_ramen',o,pas=.025); pic(1.36,0,1.72,0,.42,.70,'a_bonsai',g('black'),pas=.02); pic(1.98,0,1.72,0,.56,.74,'a_knight',o,pas=.04)
         T=(-1.02,1.78)
         rtable(T[0],T[1],1.18,.74,o,4,.034)
-        chair(T[0]-.728,T[1]+.408,-60); chair(T[0]-.64,T[1]-.50,-125); chair(T[0]+.05,T[1]-.86,-182)
+        chair(T[0]-.728,T[1]+.408,60); chair(T[0]-.64,T[1]-.50,127); chair(T[0]+.05,T[1]-.86,-182)
         z=.74
         asset('ceramic_vase_02',T[0]+.03,T[1]+.05,z,0,.70); branch(T[0]+.03,T[1]+.05,z+.19,.66)
         asset('tea_set_01',T[0]-.27,T[1]+.14,z,-70,.9,pick=['teapot_01','teapot_01_lid']); tazzag(T[0]-.33,T[1]-.12,z,'#a9b59d',-50); tazzag(T[0]+.30,T[1]-.14,z,'#d7a598',30); ciotola_mochi(T[0]-.12,T[1]-.34,z,-14)
@@ -390,7 +395,7 @@ def bagno():
     # pixel art in mosaico: cuore
     HX=["0110110","1111111","1111111","0111110","0011100","0001000"]; S=.075
     with at(9.62,8.196,1.62): 
-        boxes([(x*S+.003,-.014,(5-y)*S+.003,(x+1)*S-.003,0,(6-y)*S-.003,1 if (x,y) in((1,1),(1,0)) else 0) for y,r_ in enumerate(HX) for x,v in enumerate(r_) if v=='1'],[mat('tr','#b4532f',.18,coat=.5),mat('tc','#efe2cf',.18,coat=.5)],bev=.004,seg=3)
+        boxes([(x*S+.003,-.014,(5-y)*S+.003,(x+1)*S-.003,0,(6-y)*S-.003,1 if (x,y) in((1,1),(1,0)) else 0) for y,r_ in enumerate(HX) for x,v in enumerate(r_) if v=='1'],[mat('tr','#b4532f',.18,coat=.5),mat('tc','#ffc4ae' if KAW else '#efe2cf',.18,coat=.5)],bev=.004,seg=3)
     box(9.06,8.08,1.040,9.46,8.196,1.07,o,bev=.004,seg=3); [cyl(9.14+i*.09,8.14,1.07,1.07+h,.027,g_c(c)) for i,(h,c) in enumerate(((.17,'#5e6a5b'),(.15,'#c9a58a'),(.19,'#2b2a28')))]
     asset('wooden_stool_02',9.30,7.62,.009,10,1.35)
     # lavabo parete est
@@ -400,7 +405,7 @@ def bagno():
         with at(.60,-.0,1.62,rx=90): cyl(0,0,.018,.03,.40,mat('mirror','#f2f2f0',.02,1),seg=96); lathe([(.36,.004),(.392,.004),(.392,.016),(.36,.016),(.36,.004)],ledm(),seg=96).lightgroup='lamp'; lathe([(.398,.004),(.420,.004),(.420,.042),(.416,.047),(.402,.047),(.398,.043),(.398,.004)],o,seg=96)
         with at(.60,0,1.62): # lo specchio diventa un gatto
             for q in (-1,1): with_ear(q,o)
-        for dx,dz in ((-.42,0),(.42,0)): light('AREA',.60+dx,-.05,1.62+dz,4,'#ffdcb8',.1,.7,rx=90)
+        for dx,dz in ((-.42,0),(.42,0)): light('AREA',.60+dx,-.05,1.62+dz,1.3 if KAW else 4,'#ffc98f' if KAW else '#ffdcb8',.1,.7,rx=90)
         asset('rubber_duck_toy',.16,-.26,.825,25,.52); mochi(.30,-.13,.825,8,.10,'rana','#a9b98f'); cyl(.98,-.20,.825,.965,.032,g_c('#8d987f')); cyl(.98,-.20,.965,1.0,.008,bk); asset('potted_plant_04',1.08,-.30,.825,0,.7)
         soft(.30,-.40,.10,.78,-.08,.16,g('waffle'),r=.025) if False else None
         box(.0,-.46,.20,1.18,0,.222,o,bev=.003); [soft(.10+i*.34,-.42,.222+k*.062,.40+i*.34,-.06,.282+k*.062,g(['waffle','sagef','linen'][(i+k)%3]),r=.026,puff=.004) for i in range(3) for k in range(2 if i!=1 else 3) if .222+k*.062<.4]
@@ -540,7 +545,7 @@ def sedute():
             x0,x1,z0,z1=C[1][0]; asset('carved_wooden_elephant',x1-.15,-.16,z0,-20,1.6); x0,x1,z0,z1=C[4][0]; asset('concrete_cat_statue',x1-.15,-.15,z0,170,.95); x0,x1,z0,z1=C[5][0]; asset('wicker_basket_01',(x0+x1)/2,-.15,z0,0,1.0)
         asset('wall_clock',2.4790,3.98,1.98,-90,.9)
         asset('potted_plant_02',.30,5.82,0,60,.0001) if False else None
-        with at(2.39+.10,0,0,180): curtains(-.0,1.42,.02,3.1,-.13,side=.0)
+        with at(2.39+.10,0,0,180): curtains(.17 if KAW else -.0,1.42,.02,3.1,-.13,side=.0)
         with at(2.39,0,0,180): radiator(1.2,.5)
         akari(1.24,2.02,2.42,.34,.66,58); akari(1.80,4.90,2.42,.27,.8,46)
         for x,y in ((1.8,5.5),(-.5,4.6),(-.6,5.6)): spot(x,y,26)

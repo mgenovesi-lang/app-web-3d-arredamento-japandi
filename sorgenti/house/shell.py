@@ -25,10 +25,12 @@ def M():
     G['teddy']=tmat('teddy','curly_teddy_natural',.5,gray=True,val=1.35,tint='#f1e8d9',sheen=.5,spec=.1,nor=1.4)
     G['waffle']=tmat('waffle','waffle_pique_cotton',.3,gray=True,val=1.7,tint='#e9dfcf',sheen=.3,spec=.1)
     G['knit']=tmat('knit','knitted_fleece',.3,gray=True,val=3.2,tint='#d8c8b0',sheen=.3,spec=.1)
-    G['leaf']=None
+    G['leaf']=None; G['pavb']=tmat('pavb','long_white_tiles',1.6) if KAW else None
+    if KAW: import cozy; cozy.muri(wallm)
     return G
 def window(x0,x1,zb,zt,th,sill=True,door=False,mull=True):
     """in wall-local frame: x along wall, y=0 inner face, outwards -y"""
+    if KAW: import cozy; return cozy.finestra(x0,x1,zb,zt,th,sill,door)
     fw=.055; d0,d1=-th*.55,-th*.55-.07
     F=[(x0,d1,zb,x0+fw,d0,zt),(x1-fw,d1,zb,x1,d0,zt),(x0,d1,zt-fw,x1,d0,zt),(x0,d1,zb,x1,d0,zb+fw)]
     xm=(x0+x1)/2; leaf=.05
@@ -41,17 +43,21 @@ def window(x0,x1,zb,zt,th,sill=True,door=False,mull=True):
 def doorway(x0,x1,th,h=DH,leaf='open',hinge=0,ang=90,m=None,side=1,casing=True):
     """wall-local frame: opening x0..x1 , wall y 0..th; side=1 leaf swings to +y"""
     m=m or oak; j=.03; e=.012
-    boxes([(x0,-e,0,x0+j,th+e,h),(x1-j,-e,0,x1,th+e,h),(x0,-e,h-j,x1,th+e,h)],m,bev=.002,name='jamb')
+    bi=None
+    if KAW: import cozy; bi=cozy.K('#efc48c')
+    boxes([(x0,-e,0,x0+j,th+e,h),(x1-j,-e,0,x1,th+e,h),(x0,-e,h-j,x1,th+e,h)],bi or m,bev=.002,name='jamb')
     if casing:
-        c=.05
-        for y0,y1 in ((-e-.006,0.0),(th,th+e+.006)): boxes([(x0-c,y0,0,x0+.005,y1,h+c),(x1-.005,y0,0,x1+c,y1,h+c),(x0-c,y0,h-.005,x1+c,y1,h+c)],m,bev=.002,name='casing')
+        c=.085 if KAW else .05; k_=.016 if KAW else 0
+        for y0,y1 in ((-e-.006-k_,0.0),(th,th+e+.006+k_)): boxes([(x0-c,y0,0,x0+.005,y1,h+c),(x1-.005,y0,0,x1+c,y1,h+c),(x0-c,y0,h-.005,x1+c,y1,h+c)],bi or m,bev=.012 if KAW else .002,seg=4 if KAW else 1,name='casing')
     if leaf is None: return
     w=x1-x0-2*j-.006
     hx=x0+j+.003 if hinge==0 else x1-j-.003; hy=th if side==1 else 0
     sg=(1 if hinge==0 else -1)*(1 if side==1 else -1)
     with at(hx,hy,0,(0 if hinge==0 else 180)+sg*ang):
         s2=-1 if (hinge==0)==(side==1) else 1
-        a,b=(0,.04*s2); box(0,min(a,b),.008,w,max(a,b),h-j-.004,m,bev=.003,axis=2,name='leaf')
+        a,b=(0,.04*s2)
+        if KAW: cozy.porta(w,min(a,b),max(a,b),h-j-.004,m,s2); return
+        box(0,min(a,b),.008,w,max(a,b),h-j-.004,m,bev=.003,axis=2,name='leaf')
         for yy,sg2 in ((min(a,b),-1),(max(a,b),1)):
             cyl_h(w-.06,yy,1.02,sg2)
 def cyl_h(x,y,z,s):
@@ -95,8 +101,8 @@ def build_shell():
     # floors, ceilings
     poly([(-.4,-.4),(18.4,-3.2),(18.4,8.5),(-.4,8.5)],0,floorm,name='floor')
     poly([(-.4,-.4),(18.4,-3.2),(18.4,8.5),(-.4,8.5)],H,ceilm,name='ceil',flip=True)
-    poly([(8.98,5.66),(10.8,5.66),(10.8,8.2),(8.98,8.2)],.004,cement,name='fl_bagno')
-    poly([(11.02,6.46),(13.25,6.46),(13.25,7.65),(11.02,7.65)],.004,cement,name='fl_wc')
+    poly([(8.98,5.66),(10.8,5.66),(10.8,8.2),(8.98,8.2)],.004,pavb if KAW else cement,name='fl_bagno')
+    poly([(11.02,6.46),(13.25,6.46),(13.25,7.65),(11.02,7.65)],.004,pavb if KAW else cement,name='fl_wc')
     box(8.5,4.4,H+.02,18.6,8.6,H+.1,white); box(-.6,-3,H+.02,18.6,8.6,H+.12,white)
     # windows (frame: x along wall, inner face y=0, outside -y)
     with at(0,0): window(.62,1.98,.9,2.5,.34); window(4.59,5.98,.9,2.5,.34); window(8.74,10.14,0,2.5,.34,sill=False,door=True)
@@ -123,8 +129,8 @@ def build_shell():
     exterior()
 def skirting():
     S=[]
-    def sk(x0,y0,x1,y1): S.append((min(x0,x1),min(y0,y1),0,max(x0,x1),max(y0,y1),.07))
-    t=.012
+    def sk(x0,y0,x1,y1): S.append((min(x0,x1),min(y0,y1),0,max(x0,x1),max(y0,y1),.11 if KAW else .07))
+    t=.022 if KAW else .012; zm=mat('zocc','#fff3e2',.6) if KAW else wallm
     sk(0,0,3.77,t); sk(0,0,t,3.15); sk(3.77-t,0,3.77,3.15); sk(0,3.15-t,2.66,3.15)
     sk(0,3.25,t,5.6); sk(0,3.25,2.48,3.25+t); sk(0,5.6-t,2.48,5.6); sk(2.48-t,3.25,2.48,3.89); sk(2.48-t,4.76,2.48,5.6)
     sk(2.6,5.6-t,9.69,5.6); sk(2.6,3.25,2.6+t,3.89); sk(2.6,4.76,2.6+t,5.6); sk(3.87,4.43,5.79,4.43+t); sk(6.71,4.43,9.6,4.43+t); sk(3.77-t,3.25,3.77,4.43)
@@ -132,10 +138,10 @@ def skirting():
     sk(7.65,0,8.72,t); sk(10.16,0,10.75,t); sk(7.65,0,7.65+t,4.33); sk(7.65,4.33-t,9.6,4.33); sk(10.75-t,3.55,10.75,4.33)
     sk(11.02,4.27,13.65,4.27+t); sk(11.02,5.46,11.02+t,6.4); sk(11.94,6.4-t,13.35,6.4); sk(13.35,6.4,13.35+t,7.65); sk(13.35,7.65-t,14.45,7.65); sk(14.45-t,7.04,14.45,7.65); sk(14.45-t,5.2,14.45,5.98)
     sk(10.87,1.62,10.87+t,2.6)
-    boxes(S,wallm,bev=.002,name='skirt')
+    boxes(S,zm,bev=.007 if KAW else .002,seg=3 if KAW else 1,name='skirt')
     with sframe():
         S.clear(); sk(2.5-t,0,2.5,6.09); sk(.1,0,.1+t,3.46); sk(-.86,3.46,.1,3.46+t); sk(.1,0,2.5,t); sk(1.2,6.09-t,2.5,6.09); sk(-1.0,6.09-t,.2,6.09)
-        boxes(S,wallm,bev=.002,name='skirtS')
+        boxes(S,zm,bev=.007 if KAW else .002,seg=3 if KAW else 1,name='skirtS')
 DG0=(13.80,4.24); DG1=(14.58,5.02)
 def exterior():
     # balcony
@@ -162,10 +168,10 @@ def portals():
     P(-.36,4.675,1.7,1.12,1.65,-90,'neonata'); P(8.62,7.055,1.85,1.12,1.25,-90,'bagno')
     with sframe(): P(1.79,-.32,1.7,1.25,1.65,0,'sedute'); P(-.92,-.32,1.74,1.16,1.56,0,'cucina')
 def world(sun=None,sky=1.0,rot=-90,elev=33,az=237):
-    import stile; K=stile.KAW; sun=sun or (4.2 if K else 7.0)   # la vista dal terzo piano e' di paesaggio.py: vera o di pasta modellabile; nel kawaii il sole e' velato
+    import stile; K=stile.KAW; sun=sun or (2.6 if K else 7.0)   # la vista dal terzo piano e' di paesaggio.py: vera o di pasta modellabile; nel kawaii il sole e' velato
     s=bpy.context.scene; w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; nt=w.node_tree; nt.nodes.clear(); N=nt.nodes.new; L=nt.links.new
     e=N('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(B+'assets/hdri/'+('paesaggio.exr' if K else 'veduta.exr')); mp=N('ShaderNodeMapping'); tc=N('ShaderNodeTexCoord'); mp.inputs['Rotation'].default_value=(0,0,math.radians(rot)); mp.inputs['Location'].default_value=(0,0,0)
     L(tc.outputs['Generated'],mp.inputs[0]); L(mp.outputs[0],e.inputs[0]); b=N('ShaderNodeBackground'); b.inputs[1].default_value=sky; L(e.outputs[0],b.inputs[0]); o=N('ShaderNodeOutputWorld'); L(b.outputs[0],o.inputs[0]); w.lightgroup='day'
     w.cycles.sampling_method='AUTOMATIC'
-    l=bpy.data.lights.new('sun','SUN'); l.energy=sun; l.angle=math.radians(7 if K else 1.2); l.color=srgb('#ffe9d2' if K else '#ffe3c2')[:3]; ob=bpy.data.objects.new('sun',l)
+    l=bpy.data.lights.new('sun','SUN'); l.energy=sun; l.angle=math.radians(11 if K else 1.2); l.color=srgb('#ffcf95' if K else '#ffe3c2')[:3]; ob=bpy.data.objects.new('sun',l)
     a=math.radians(az); el=math.radians(elev); d=Vector((math.cos(a)*math.cos(el),math.sin(a)*math.cos(el),math.sin(el))); ob.rotation_euler=d.to_track_quat('Z','Y').to_euler(); s.collection.objects.link(ob); ob.lightgroup='day'

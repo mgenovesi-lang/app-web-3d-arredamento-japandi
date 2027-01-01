@@ -7,7 +7,7 @@ import stile; from stile import KAW
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     MATS.clear(); _lib.clear()
-MATS={}; _lib={}
+MATS={}; _lib={}; COZY={}   # COZY: modelli che nella versione kawaii vengono disegnati da cozy.py
 # ---------- matrix stack
 STACK=[Matrix.Identity(4)]
 class at:
@@ -69,12 +69,12 @@ def pasta(name,tex,size=1.,tint=None,sat=1,val=1,nor=1,rot=0,sheen=0,gray=False,
     m,nt,p,o=_nodes(name); N=nt.nodes.new; L=nt.links.new; I=p.inputs; dis=stile.DISEGNI.get(name)
     uv=N('ShaderNodeUVMap'); mp=N('ShaderNodeMapping'); s_=dis[1] if dis else size; mp.inputs['Scale'].default_value=(1/s_,)*3; mp.inputs['Rotation'].default_value=(0,0,math.radians(rot)); L(uv.outputs[0],mp.inputs[0])
     if dis:
-        d=N('ShaderNodeTexImage'); d.image=img(stile.disegno(TEX,dis[0])); L(mp.outputs[0],d.inputs[0]); L(d.outputs[0],I['Base Color']); nf=dis[2]; f=stile.disegno(TEX,dis[0],'_nor') if nf else None
+        d=N('ShaderNodeTexImage'); d.image=img(stile.disegno(TEX,dis)); L(mp.outputs[0],d.inputs[0]); L(d.outputs[0],I['Base Color']); nf=dis[2]; f=stile.disegno(TEX,dis,'_nor') if nf else None
     else: I['Base Color'].default_value=srgb(stile.base(TEX,name,tex,tint,sat,val,gray)); nf=stile.RILIEVO.get(tex,0)*min(nor,1.2); f=TEX+tex+'_nor.jpg'
     if nf and os.path.exists(f): n=N('ShaderNodeTexImage'); n.image=img(f,'Non-Color'); L(mp.outputs[0],n.inputs[0]); nm=N('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value=nf; L(n.outputs[0],nm.inputs['Color']); L(nm.outputs[0],I['Normal'])
     I['Roughness'].default_value=.62 if not sheen else .85; I['Specular IOR Level'].default_value=.28; I['Sheen Weight'].default_value=sheen*.5
     if trans_l:
-        t=N('ShaderNodeBsdfTranslucent'); t.inputs[0].default_value=I['Base Color'].default_value; mx=N('ShaderNodeMixShader'); mx.inputs[0].default_value=trans_l; L(p.outputs[0],mx.inputs[1]); L(t.outputs[0],mx.inputs[2]); L(mx.outputs[0],o.inputs[0])
+        t=N('ShaderNodeBsdfTranslucent'); t.inputs[0].default_value=I['Base Color'].default_value; dis and L(d.outputs[0],t.inputs[0]); mx=N('ShaderNodeMixShader'); mx.inputs[0].default_value=trans_l; L(p.outputs[0],mx.inputs[1]); L(t.outputs[0],mx.inputs[2]); L(mx.outputs[0],o.inputs[0])
     MATS[name]=m; return m
 def imat(name,path,rough=.6,emit=0,spec=.3,ext='EXTEND'):
     if name in MATS: return MATS[name]
@@ -135,7 +135,7 @@ def _addbox(bm,b,bev=0,seg=2,mi=0):
     t=bmesh.new(); r=bmesh.ops.create_cube(t,size=1)
     for v in t.verts: v.co=Vector(((x0+x1)/2+v.co.x*(x1-x0),(y0+y1)/2+v.co.y*(y1-y0),(z0+z1)/2+v.co.z*(z1-z0)))
     if KAW and bev>0:
-        d_=sorted((abs(x1-x0),abs(y1-y0),abs(z1-z0))); bev=max(bev,min(.30*d_[0],.12*d_[1],.022)); seg=max(seg,3 if bev>.003 else 2)
+        d_=sorted((abs(x1-x0),abs(y1-y0),abs(z1-z0))); bev=max(bev,min(.40*d_[0],.16*d_[1],.030)); seg=max(seg,4 if bev>.006 else 3 if bev>.003 else 2)
     if GEO: bev=0
     bev=min(bev,.45*min(abs(x1-x0),abs(y1-y0),abs(z1-z0)))
     if bev>0: bmesh.ops.bevel(t,geom=t.edges[:],offset=bev,segments=seg,profile=.5,affect='EDGES')
@@ -145,14 +145,25 @@ def merge(bm,t,mi=0):
     for f in t.faces:
         nf=bm.faces.new([mp[v] for v in f.verts]); nf.material_index=mi
     t.free()
+ANTE={'oak','front','lk#fff0dc','walnut'}
+def _ante(L,m,name):
+    """kawaii: ante e frontali dei cassetti hanno un riquadro tondo in rilievo"""
+    if not KAW or GEO or name not in('box','boxes') or isinstance(m,(list,tuple)) or m.name not in ANTE: return
+    for b in L:
+        d=[abs(b[i+3]-b[i]) for i in range(3)]; k=0 if d[0]<d[1] else 1; o=1-k
+        if not(.0105<d[k]<.027 and d[o]>.15 and d[2]>.12): continue
+        lo=[min(b[i],b[i+3]) for i in range(3)]; hi=[max(b[i],b[i+3]) for i in range(3)]; q=min(.050,.20*min(d[o],d[2])); lo[k]-=.007; hi[k]+=.007; lo[o]+=q; hi[o]-=q; lo[2]+=q; hi[2]-=q
+        tondo(_finish(_addbox(None,(*lo,*hi),.011,5),'box',m),.011)
 def box(x0,y0,z0,x1,y1,z1,m,bev=.002,axis=None,name='box',seg=2,smooth=False,lg=None):
     x0,x1=sorted((x0,x1)); y0,y1=sorted((y0,y1)); z0,z1=sorted((z0,z1))
+    _ante([(x0,y0,z0,x1,y1,z1)],m,name)
     return tondo(_finish(_addbox(None,(x0,y0,z0,x1,y1,z1),bev,seg),name,m,smooth,axis=axis,lg=lg),bev)
 def tondo(ob,bev=1):
     """spigoli smussati che sfumano: normali pesate sulle facce grandi"""
     if KAW and bev>0 and not GEO: ob.data.shade_smooth(); w=ob.modifiers.new('wn','WEIGHTED_NORMAL'); w.keep_sharp=False; w.weight=100
     return ob
 def boxes(L,m,bev=.002,axis=None,name='boxes',seg=1,lg=None):
+    if KAW: _ante([b for b in L],m,name)
     """L: list of (x0,y0,z0,x1,y1,z1[,matidx])"""
     bm=bmesh.new(); l=bm.loops.layers.uv.verify()
     for b in L:
@@ -170,7 +181,7 @@ def boxes(L,m,bev=.002,axis=None,name='boxes',seg=1,lg=None):
 def cyl(x,y,z0,z1,r,m,r2=None,seg=40,bev=.002,smooth=True,name='cyl',lg=None):
     r2=r if r2 is None else r2
     h=abs(z1-z0)
-    if KAW and .012<=r<=.03 and h>.10: r*=1.15; r2*=1.15
+    if KAW and .012<=r<=.03 and h>.10: r*=1.42; r2*=1.42
     b=min(bev,h*.3,r*.5 if r>0 else 0)
     if KAW and bev>0 and not GEO:
         b=max(b,min(.35*h,.32*min(r,r2),.012))   # quarto di cerchio
@@ -215,7 +226,7 @@ def _cat(P,res,closed):
     out.append(P[-1]); return out
 def tube(pts,r,m,seg=10,closed=False,name='tube',lg=None,res=6,smooth_curve=False):
     P=[Vector(p) for p in pts]
-    if KAW and .008<=r<=.03: r*=1.2
+    if KAW and .008<=r<=.03 and not GEO: r*=1.35
     if smooth_curve and len(P)>2: P=_cat(P,res,closed)
     P=[p for i,p in enumerate(P) if i==0 or (p-P[i-1]).length>1e-6]
     bm=bmesh.new(); l=bm.loops.layers.uv.verify(); rings=[]; n=len(P); T=[]
@@ -316,6 +327,9 @@ def wall(p0,p1,th,m,z1=3.2,ops=(),z0=0,name='wall'):
     with at(p0[0],p0[1],0,a): return boxes(out,m,bev=0,axis=0,name=name)
 # ---------- assets
 def asset(name,x=0,y=0,z=0,r=0,s=1,pick=None,skip=None,recenter=True,mats=None,rx=0,ry=0,ground=True,lg=None):
+    if KAW and name in COZY:
+        with at(x,y,z,r,rx=rx,ry=ry,s_=s): COZY[name](pick,skip)
+        return []
     if name not in _lib:
         p=f'{B}assets/models/{name}/{name}.blend'
         with bpy.data.libraries.load(p) as (a,b): b.objects=[o for o in a.objects]

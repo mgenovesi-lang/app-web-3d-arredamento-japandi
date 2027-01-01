@@ -213,6 +213,7 @@ def cassettiera(w,d,h,n,m=None):
     for x in (.04,w-.04):
         for y in (-d+.05,-.05): cyl_x(x,y,.022,.022,.022,bk); cyl(x,y,.03,.05,.008,bk)
 def deskchair(x,y,r,t):
+    if KAW: import cozy; return cozy.sedia_girevole(x,y,r,t)
     bk=g('blackm'); o=g('oak')
     with at(x,y,0,r):
         for i in range(5):

@@ -12,7 +12,7 @@ def lab(rgb): return np.cbrt(np.maximum(lin(rgb)@_M1.T,0))@_M2.T
 def rgb(L): return np.clip(gam(np.clip(((L@_I2.T)**3)@_I1.T,0,1)),0,1)
 def rgbf(h): h=h.lstrip('#'); return np.array([int(h[i:i+2],16)/255 for i in (0,2,4)])
 def hexa(c): return '#%02x%02x%02x'%tuple(int(round(v*255)) for v in np.clip(c,0,1))
-def past(c,a=.60,b=.355,k=1.05,cmax=.115,tieni=True):
+def past(c,a=.50,b=.445,k=1.22,cmax=.132,tieni=True):
     """porta i colori nella fascia chiara, tiene la tinta e un po' di saturazione; i grigi diventano rosati"""
     q=lab(np.asarray(c,float)); L=q[...,0]; C=np.hypot(q[...,1],q[...,2]); H=np.arctan2(q[...,2],q[...,1]); n=np.clip(1-C/.022,0,1)
     L2=a+b*L; L2=np.maximum(L2,np.minimum(L,.968)) if tieni else L2
@@ -22,10 +22,10 @@ def pastello(h):
     if not isinstance(h,str): h=hexa(gam(np.array(h[:3],float)))
     return hexa(past(rgbf(h)))
 # ---------- tinte decise a mano: nome del materiale -> colore finale
-TINTE=dict(oak='#f4dfbf',oakd='#efcda6',walnut='#e8b3a0',black='#f0d6d0',blackm='#bfa3a8',wallm='#fbefe9',clay='#f5cabc',sage='#cfe3cd',ceilm='#fffaf5',cement='#dcd6ec',steel='#ece7ea',brass='#f3d08c',white='#fffaf6',porc='#fffaf6',
- linen='#fbf0e6',linenw='#fff9f2',sagef='#bfdcb9',rust='#f5a79c',ink='#adb9e6',teddy='#fff5ea',waffle='#fff3e9',knit='#e4dcf3',felt='#e8c6b2',deck='#f1cda4',rail='#fffaf5',cav='#fbeee6',front='#f6bdb8',top='#fff6ee',ind='#c0a7b3',ovg='#c0a7b3',sinkin='#cfc3cc',
- coatm='#f6cf74',shoji='#fff7ee',mat_='#c9d3f3',mouse='#fffaf6',kc='#fffaf6',kc2='#c9b9d6',kc3='#f5a79c',radi='#fffaf6',cord='#f7dfb8',gpu='#bba8c4',mobo='#a9c9b0',tray='#efe9f6',basin='#fffaf6',pc='#fff',soil='#b98f78',potc='#f6c3b2',**{'pass':'#fffaf4'},
- bearn='#6d4a48',twig='#b98d74',bud='#f7b9c2',occhi='#54383c',luce='#ffffff',nvd='#8f7f88',rk='#fffaf4',digi='#000000',tea='#d59a72',mug='#c3dcbc',imkw='#fffaf6',spago='#e8d6bd')
+TINTE=dict(oak='#efc48c',oakd='#e6b079',walnut='#d98d70',black='#9a6a58',blackm='#a97a6c',wallm='#fdeed8',clay='#f3b9a6',sage='#bcd6b4',ceilm='#fff1de',cement='#fff0dd',steel='#e9ddd6',brass='#f0bf6a',white='#fff3e2',porc='#fff6ea',
+ linen='#fbe9d3',linenw='#fff3e2',sagef='#a9cb9f',rust='#e98472',ink='#93a5e0',teddy='#fdebd6',waffle='#ffe9d6',knit='#d6c8ee',felt='#dfa77c',deck='#e9b983',rail='#fff3e2',cav='#fbeadb',front='#f2a396',top='#fff3e0',ind='#8b6a6c',ovg='#8b6a6c',sinkin='#cdbcb8',
+ coatm='#f3c05c',shoji='#fff1dc',mat_='#a9b8ec',mouse='#fff3e2',kc='#fff3e2',kc2='#c3aede',kc3='#ee8f80',radi='#fff3e2',cord='#f4d29c',gpu='#bba8c4',mobo='#a9c9b0',tray='#e4dcf2',basin='#fff6ea',pc='#fff',soil='#9c6a50',potc='#ee9a86',divano='#eab39f',**{'pass':'#fff4e2'},
+ bearn='#6d4a48',twig='#b07f5f',bud='#f7a9b4',occhi='#54383c',luce='#ffffff',nvd='#8f7f88',rk='#fff3e0',digi='#000000',tea='#d59a72',mug='#b9d6ae',imkw='#fff3e2',spago='#e0c29a')
 LISCI={'mirror'}            # non si toccano
 def tinta(n,c): return TINTE.get(n) or (c if n.startswith('lk') else pastello(c))
 def par(n,c,rough,metal,spec,coat):
@@ -52,7 +52,7 @@ def lune(a):   # le fasi lunari del quadro sono a pixel: qui tonde
 def immagine(p,kind='art'):
     """versione pastello di un'immagine su disco; torna il percorso del file nuovo"""
     import cv2
-    d=os.path.join(os.path.dirname(p),'kaw'); os.makedirs(d,exist_ok=True); q=os.path.join(d,kind+'3_'+hashlib.md5(p.encode()).hexdigest()[:6]+'_'+os.path.splitext(os.path.basename(p))[0]+'.png')
+    d=os.path.join(os.path.dirname(p),'kaw'); os.makedirs(d,exist_ok=True); q=os.path.join(d,kind+'4_'+hashlib.md5(p.encode()).hexdigest()[:6]+'_'+os.path.splitext(os.path.basename(p))[0]+'.png')
     if os.path.exists(q) and os.path.getmtime(q)>os.path.getmtime(p): return q
     a=cv2.imread(p,cv2.IMREAD_UNCHANGED); 
     if a is None: return p
@@ -64,14 +64,14 @@ def immagine(p,kind='art'):
     if kind=='tex':
         m=max(a.shape[:2]); s=min(1,1024/m); a=cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); a=cv2.medianBlur(a,9); a=cv2.medianBlur(a,9); a=cv2.bilateralFilter(a,15,28,15)
         if al is not None: al=cv2.resize(al,a.shape[1::-1],interpolation=cv2.INTER_AREA)
-        o=past(a[...,::-1]/255.,.62,.33,1.2,.105,False)
-    elif kind=='schermo': o=past(a[...,::-1]/255.,.40,.57,1.15,.13,False)
-    else: o=past(a[...,::-1]/255.,.50,.47,1.10,.125,False)
+        o=past(a[...,::-1]/255.,.54,.40,1.3,.12,False)
+    elif kind=='schermo': o=past(a[...,::-1]/255.,.36,.58,1.2,.14,False)
+    else: o=past(a[...,::-1]/255.,.42,.53,1.2,.135,False)
     o=(np.clip(o,0,1)*255+.5).astype(np.uint8)[...,::-1]; o=np.dstack([o,al]) if al is not None else o; cv2.imwrite(q,o); return q
 # materiali dei modelli resi in tinta unita
-TUTTO=dict(modern_arm_chair_01_legs='#f4dfbf',modern_arm_chair_01_pillow='#c7d2f2',modern_wooden_cabinet='#fbe8da',wooden_display_shelves_01='#f4dfbf',wicker_basket_01='#f0d2a8',wicker_basket_02='#f3dcc0',wooden_bowl_01='#eec9a0',wooden_bowl_02='#f2c9b4',
- wooden_cutting_board='#eec9a0',wooden_spoon='#eec9a0',wooden_stool_02='#f4dfbf',carved_wooden_plate='#f7d3cd',carved_wooden_elephant='#c9d4f0',chess_set_pieces_white='#fff6ee',chess_set_pieces_black='#e59f9c',ceramic_vase_01='#f7c9c4',ceramic_vase_02='#d3def5',
- ceramic_vase_03='#fbe3b4',ceramic_vase_04='#dccff0',brass_vase_03='#f3d08c',concrete_cat_statue='#eadff3',marble_bust_01='#fff4f0',ceramic_pot='#ee9a94',Camera_01_strap='#e59f9c',wine_bottles_01_glass_green='#a9d1b0',wine_bottles_01_glass_orange='#f4bd95',
+TUTTO=dict(modern_arm_chair_01_legs='#efc48c',modern_arm_chair_01_pillow='#c7d2f2',modern_wooden_cabinet='#fbe8da',wooden_display_shelves_01='#f4dfbf',wicker_basket_01='#f0d2a8',wicker_basket_02='#f3dcc0',wooden_bowl_01='#e2a56e',wooden_bowl_02='#ee9a86',
+ wooden_cutting_board='#e2a56e',wooden_spoon='#e2a56e',wooden_stool_02='#f4dfbf',carved_wooden_plate='#f2a99e',carved_wooden_elephant='#c9d4f0',chess_set_pieces_white='#fff6ee',chess_set_pieces_black='#e59f9c',ceramic_vase_01='#ee9a86',ceramic_vase_02='#a9b8ec',
+ ceramic_vase_03='#f3c566',ceramic_vase_04='#c3aede',brass_vase_03='#f3d08c',concrete_cat_statue='#eadff3',marble_bust_01='#fff4f0',ceramic_pot='#ee9a94',Camera_01_strap='#e59f9c',wine_bottles_01_glass_green='#a9d1b0',wine_bottles_01_glass_orange='#f4bd95',
  wine_bottles_01_glass_yellow='#f6dc98',wine_bottles_01_glass_clear='#f5c3cb',wine_bottles_01_seal_cork='#ee9a94',wine_bottles_01_wine_red='#a9d1b0',wine_bottles_01_wine_light_red='#f5c3cb',wine_bottles_01_wine_clear='#f6dc98',wine_bottles_01_ftero_vinea_01='#fff7ee',
  wine_bottles_01_ftero_vinea_02='#fff7ee',wine_bottles_01_intertwine='#fff7ee',wine_bottles_01_clearwater='#fff7ee',vintage_electric_kettle='#f6b9b4',vintage_electric_kettle_glass='#f6b9b4',tea_set_01='#d7e6f3',desk_lamp_arm_01='#ee9a94',boombox_speakers='#d9b9c6')
 # ---------- modelli scaricati: stessa forma, superficie liscia e colori pastello
@@ -106,21 +106,28 @@ def modello(name,obs):
                 f=bpy.path.abspath(n.image.filepath,library=n.image.library)
                 if os.path.exists(f): im=bpy.data.images.load(immagine(f,'tex'),check_existing=True); im.alpha_mode=n.image.alpha_mode; n.image=im
 # ---------- disegni ripetuti: parquet a doghe tonde, piastrelle, quadretti   nome materiale -> (disegno, lato in metri, forza del rilievo)
-DISEGNI=dict(floorm=('doghe',2.4,.55),tile=('piastrelle',.8,.7),deck=('doghe',2.4,.5),rgcam=('quadretti',.72,0),rgs=('quadrettig',.96,0))
+DISEGNI=dict(floorm=('doghe',2.4,.6,('#f0c98f','#eabf80','#f4d19c','#e8ba7a','#edc488','#d39a5c')),tile=('piastrelle',.8,.7,('#fff4e4','#fcdfd3','#efd3c2')),pavb=('piastrelle',1.6,.6,('#fff4e4','#a9bce6','#d9cfd8')),deck=('doghe',2.4,.5,('#e6b57c','#dcaa70','#ecc08a','#e0af76','#e3b27a','#c08a55')),
+ rgcam=('scacchi',.96,0,('#f7b3ae','#fff2e2')),rgs=('tartan',1.05,0,('#dd7f68','#fff0dc','#f0c070')),runner=('scacchi',.72,0,('#a9cb9f','#fff2e0')),plaidt=('tartan',.52,0,('#dd7763','#fff0dc','#8f5f4e')),vrosa=('vichy',.16,0,('#f08f86','#fff3e4')),vgiallo=('vichy',.16,0,('#f0b95c','#fff3e4')),vverde=('vichy',.16,0,('#94bd8b','#fff3e4')),vblu=('vichy',.16,0,('#93a5e0','#fff3e4')),vmattone=('vichy',.20,0,('#dd7763','#fff3e4')))
 def _nor(h,k):
     gx=np.roll(h,-1,1)-np.roll(h,1,1); gy=np.roll(h,-1,0)-np.roll(h,1,0); n=np.stack([-gx*k,gy*k,np.ones_like(h)],-1); n/=np.linalg.norm(n,axis=-1,keepdims=True); return ((n*.5+.5)*255+.5).astype(np.uint8)
-def disegno(cart,nome,suf='_diff'):
+def disegno(cart,dis,suf='_diff'):
     import cv2
-    d=os.path.join(cart,'kaw'); os.makedirs(d,exist_ok=True); f=lambda s:os.path.join(d,f'{nome}2{s}.png')
+    nome,lato,_,col=dis; d=os.path.join(cart,'kaw'); os.makedirs(d,exist_ok=True); k=hashlib.md5(repr(dis).encode()).hexdigest()[:8]; f=lambda s:os.path.join(d,f'{nome}3_{k}{s}.png')
     if os.path.exists(f(suf)): return f(suf)
-    N=2048; rg=np.random.default_rng(5); y,x=np.mgrid[0:N,0:N]/N
-    if nome=='doghe':
-        R=16; j=(y*R).astype(int); off=np.array([(k*.382)%1 for k in range(R)])[j]; Lw=2; u=(x+off)%1*Lw; i=u.astype(int); fx=np.minimum(u-i,1-(u-i))*2.4/Lw; fy=np.minimum(y*R-j,1-(y*R-j))*2.4/R
-        r=.012; qx=np.maximum(r-fx,0); qy=np.maximum(r-fy,0); e=np.hypot(qx,qy)/r; h=np.sqrt(np.clip(1-e*e,0,1)); C=['#f4dcb6','#f1d5ab','#f6e1bf','#efd1a5','#f3d9b2']; idx=rg.integers(0,5,(R,Lw))[j,i]; P=np.array([rgbf(c) for c in C])[idx]; m=np.clip((h-.25)/.5,0,1)[...,None]; P=P*m+rgbf('#dcb78c')*(1-m)
-        vena=cv2.GaussianBlur(rg.standard_normal((N,N)).astype(np.float32),(0,0),sigmaX=90,sigmaY=5,borderType=cv2.BORDER_REFLECT); P=P*(1+vena/vena.std()*.008)[...,None]; amp=30
+    N=2048; rg=np.random.default_rng(5); y,x=np.mgrid[0:N,0:N]/N; C=np.array([rgbf(c) for c in col]); h=np.ones((N,N)); amp=0
+    if nome=='doghe':   # assi larghe 17 cm con gli spigoli tondi
+        R=14; j=(y*R).astype(int); off=np.array([(k*.382)%1 for k in range(R)])[j]; Lw=2; u=(x+off)%1*Lw; i=u.astype(int); fx=np.minimum(u-i,1-(u-i))*lato/Lw; fy=np.minimum(y*R-j,1-(y*R-j))*lato/R
+        r=.014; qx=np.maximum(r-fx,0); qy=np.maximum(r-fy,0); e=np.hypot(qx,qy)/r; h=np.sqrt(np.clip(1-e*e,0,1)); P=C[rg.integers(0,5,(R,Lw))[j,i]]; m=np.clip((h-.25)/.5,0,1)[...,None]; P=P*m+C[5]*(1-m)
+        vena=cv2.GaussianBlur(rg.standard_normal((N,N)).astype(np.float32),(0,0),sigmaX=90,sigmaY=5,borderType=cv2.BORDER_REFLECT); P=P*(1+vena/vena.std()*.012)[...,None]; amp=34
     elif nome=='piastrelle':
         R=8; u,v=x*R,y*R; i,j=u.astype(int),v.astype(int); a=np.abs(u-i-.5); b=np.abs(v-j-.5); g=.025; rr=.13; q=np.hypot(np.maximum(a-(.5-g-rr),0),np.maximum(b-(.5-g-rr),0))-rr; h=np.sqrt(np.clip(1-np.clip((q+.09)/.09,0,1)**2,0,1)); m=np.clip(-q/.012,0,1)[...,None]
-        P=np.where(((i+j)%2)[...,None]==0,rgbf('#fffaf5'),rgbf('#fbe3df')); P=P*m+rgbf('#ecd9d4')*(1-m); amp=26
-    else:
-        R=8 if nome=='quadretti' else 6; i,j=(x*R).astype(int),(y*R).astype(int); a,b=('#f7c6c6','#fff6f1') if nome=='quadretti' else ('#f6e3d3','#fffaf4'); P=np.where(((i+j)%2)[...,None]==0,rgbf(a),rgbf(b)); P=cv2.GaussianBlur(np.pad(P,((8,8),(8,8),(0,0)),'wrap').astype(np.float32),(0,0),3)[8:-8,8:-8]; h=np.ones((N,N)); amp=0
+        P=np.where(((i+j)%2)[...,None]==0,C[0],C[1]); P=P*m+C[2]*(1-m); amp=26
+    elif nome=='vichy':   # quadretti della tovaglia: righe semitrasparenti che si incrociano
+        R=4; a=((x*R*2).astype(int)%2+(y*R*2).astype(int)%2)/2.; P=C[1]*(1-a[...,None])+C[0]*a[...,None]
+    elif nome=='tartan':
+        t=lambda u:np.select([u<.34,u<.37,u<.43,u<.46,u<.80,u<.83,u<.89,u<.92],[1.,.15,1.,.15,.0,2.,.0,2.],.0)
+        R=2; A,B=t(x*R%1),t(y*R%1); c=lambda v:np.where((v>=1.5)[...,None],C[2],C[1]*(1-np.minimum(v,1))[...,None]+C[0]*np.minimum(v,1)[...,None]); P=(c(A)+c(B))/2
+    else:   # scacchi
+        R=8; P=np.where((((x*R).astype(int)+(y*R).astype(int))%2)[...,None]==0,C[0],C[1])
+    if nome in('vichy','tartan','scacchi'): P=cv2.GaussianBlur(np.pad(P,((8,8),(8,8),(0,0)),'wrap').astype(np.float32),(0,0),2.5)[8:-8,8:-8]
     cv2.imwrite(f('_diff'),(np.clip(P,0,1)*255+.5).astype(np.uint8)[...,::-1]); cv2.imwrite(f('_nor'),_nor(cv2.GaussianBlur(h.astype(np.float32),(0,0),1.5),amp*.5)[...,::-1]); return f(suf)

@@ -1,7 +1,9 @@
 import sys,time,pickle; sys.path.insert(0,'.')
 import lib; from lib import *
 def make(only=None):
-    reset(); import shell,rooms; shell.build_shell(); shell.world(); shell.portals()
+    reset(); import shell,rooms,stile
+    if stile.KAW: import cozy   # disegna al posto dei modelli scaricati
+    shell.build_shell(); shell.world(); shell.portals()
     seen=set(bpy.data.objects.keys())
     for n,f in rooms.ALL.items():
         if only and n not in only: continue

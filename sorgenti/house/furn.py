@@ -5,9 +5,9 @@ def g(n): return getattr(shell,n)
 def A(n): return ART+n+'.png'
 def nosample(m):
     m.cycles.emission_sampling='NONE'; return m
-def washi(): return nosample(paper('washi','#fff6e6',1.6,'#ffe2bf'))
-def ledm(): return nosample(mat('led','#ffffff',.5,emit='#ffd9ae',estr=9))
-def warm(p,x,y,z,size=.12,color='#ffdcb6'): return light('POINT',x,y,z,p,color,size)
+def washi(): return nosample(paper('washi','#ffe9c4',1.5,'#ffcf8c') if KAW else paper('washi','#fff6e6',1.6,'#ffe2bf'))
+def ledm(): return nosample(mat('led','#ffe3b4',.5,emit='#ffc681',estr=3.2) if KAW else mat('led','#ffffff',.5,emit='#ffd9ae',estr=9))
+def warm(p,x,y,z,size=.12,color='#ffc98f' if KAW else '#ffdcb6'): return light('POINT',x,y,z,p,color,size)
 def drape(name,m,th=.03,sub=1,puff=0):
     d=np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'cloth_{name}.npz')); co,nx,ny=d['co'],int(d['nx']),int(d['ny']); bm=bmesh.new(); l=bm.loops.layers.uv.verify(); vs=[bm.verts.new(c) for c in co]
     for j in range(ny):
@@ -22,6 +22,7 @@ def drape(name,m,th=.03,sub=1,puff=0):
     s=o.modifiers.new('s','SOLIDIFY'); s.thickness=th; s.offset=1; u=o.modifiers.new('u','SUBSURF'); u.levels=u.render_levels=sub; return o
 def pic(x,y,z,r,w,h,im,fr=None,pas=.06,d=.046,ft=.024):
     """quadro a cassetta: dietro sul muro (y=0 locale), guarda verso -y, z=centro; cornice profonda d, passe-partout spesso con lo smusso, stampa incassata"""
+    if KAW: ft=max(ft,.032 if min(w,h)>.25 else .018); d=max(d,.052 if min(w,h)>.25 else .032); fr=srgbmat('#fff0dc') if fr is None else fr
     fr=fr or g('oak'); p=mat('pass','#f1ece1',.9); ps=mat('pass2','#fbf8f0',.9)
     with at(x,y,z,r):
         W,H=w/2,h/2; ym=-d+(.013 if d>.03 else .008); ya=ym+(.007 if pas>.004 else 0)
@@ -34,10 +35,15 @@ def pic(x,y,z,r,w,h,im,fr=None,pas=.06,d=.046,ft=.024):
         u,v=((W-ft-pas),(H-ft-pas)); eu,ev=(a-u)/(2*u),(b-v)/(2*v)
         quad([(-a,ya,-b),(a,ya,-b),(a,ya,b),(-a,ya,b)],imat('i_'+im,A(im),.75),name='art',uv=((-eu,-ev),(1+eu,-ev),(1+eu,1+ev),(-eu,1+ev)))
 def slats(L,z0,z1,m=None,pitch=.05,w=.03,d=.034,back=True):
+    if KAW: import cozy; return cozy.doghe(L,z0,z1,m)
     m=m or g('oak'); n=int(L/pitch); p=L/n
     if back: box(0,-.006,z0,L,0,z1,mat('felt','#1b1917',.95),bev=0)
     boxes([(i*p+(p-w)/2,-.006-d,z0,i*p+(p+w)/2,-.005,z1) for i in range(n)],m,bev=.003,seg=2,axis=2,name='slats')
+def appesa(k,cord,x,y):
+    c=STACK[-1]@Vector((x,y,0))
+    for o in [o for o in bpy.data.objects if o.name not in k]: o.name='appesa' if cord else 'piantana'; o['centro']=(c.x,c.y)
 def akari(x,y,z,r=.3,sq=.85,power=40,cord=True,ribs=True,wood=True):
+    k0=set(bpy.data.objects.keys())
     pr=[]; n=26
     for i in range(n*4+1):
         t=i/(n*4); a=-math.pi/2*.93+math.pi*.93*t; k=1-.012*abs(math.sin(math.pi*n*t)) if ribs else 1
@@ -45,13 +51,15 @@ def akari(x,y,z,r=.3,sq=.85,power=40,cord=True,ribs=True,wood=True):
     with at(x,y,z):
         o=lathe(pr,washi(),name='akari',ang=80,seg=56); o.visible_shadow=False; o.lightgroup='lamp'
         for s in (-1,1): lathe([(0,s*r*sq*.985),(r*.13,s*r*sq*.985),(r*.13,s*r*sq*1.02),(0,s*r*sq*1.02)],g('black'),name='cap')
-        if cord: cyl(0,0,r*sq,3.2-z,.0025,g('blackm'),bev=0,seg=8); cyl(0,0,3.2-z-.025,3.2-z,.05,g('blackm'))
+        if cord: cyl(0,0,r*sq,3.2-z,.006 if KAW else .0025,g('blackm'),bev=0,seg=8); cyl(0,0,3.2-z-.025,3.2-z,.05,g('blackm'))
         warm(power,0,0,0,r*.55)
+    appesa(k0,cord,x,y)
 def ico(r):
     p=(1+5**.5)/2; v=[(-1,p,0),(1,p,0),(-1,-p,0),(1,-p,0),(0,-1,p),(0,1,p),(0,-1,-p),(0,1,-p),(p,0,-1),(p,0,1),(-p,0,-1),(-p,0,1)]
     F=[(0,11,5),(0,5,1),(0,1,7),(0,7,10),(0,10,11),(1,5,9),(5,11,4),(11,10,2),(10,7,6),(7,1,8),(3,9,4),(3,4,2),(3,2,6),(3,6,8),(3,8,9),(4,9,5),(2,4,11),(6,2,10),(8,6,7),(9,8,1)]
     k=r/math.hypot(1,p); V=[Vector(a)*k for a in v]; return V,F
 def d20lamp(x,y,z,r=.28,power=55,cord=True,wr=.009,rz=0):
+    k0=set(bpy.data.objects.keys())
     V,F=ico(r)
     with at(x,y,z,rz,20.9):
         bm=bmesh.new(); vs=[bm.verts.new(v*.975) for v in V]; [bm.faces.new([vs[i] for i in f]) for f in F]; bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
@@ -61,8 +69,9 @@ def d20lamp(x,y,z,r=.28,power=55,cord=True,wr=.009,rz=0):
         for v in V: 
             with at(*v): lathe([(0,-wr*1.25),(wr*1.1,-wr*.6),(wr*1.1,wr*.6),(0,wr*1.25)],g('oakd'),seg=12)
     with at(x,y,z):
-        if cord: cyl(0,0,r*.95,3.2-z,.0025,g('blackm'),bev=0,seg=8); cyl(0,0,3.2-z-.025,3.2-z,.05,g('blackm'))
+        if cord: cyl(0,0,r*.95,3.2-z,.006 if KAW else .0025,g('blackm'),bev=0,seg=8); cyl(0,0,3.2-z-.025,3.2-z,.05,g('blackm'))
         warm(power,0,0,0,r*.5)
+    appesa(k0,cord,x,y)
 def _fin(bm,n,m,smooth=False):
     from lib import _finish; return _finish(bm,n,m,smooth)
 def d20(x,y,z,r,m,rz=0):
@@ -89,6 +98,7 @@ def rug(x0,y0,x1,y1,m,th=.024,rnd=False,fringe=False,border=None):
             boxes(L,g('linenw'),bev=0,name='fringe')
 def sofa(w,d=.95,m=None,seats=2,sh=.43,arm=.12):
     """back against y=0, faces -y, x 0..w"""
+    if KAW: import cozy; return cozy.divano(w,d,m,seats,sh,arm)
     m=m or g('teddy'); o=g('oak')
     box(0,-d,.13,w,0,.20,o,bev=.006,seg=3)
     for x in (.10,w-.10):
@@ -103,6 +113,7 @@ def cush(x,y,z,r,rx,m,w=.46,h=.46,t=.17):
     with at(x,y,z,r,rx=rx): pillow(w,h,t*1.12,m)
 def chair(x,y,r,seat=None,wood=None):
     """round-back dining chair, faces -y"""
+    if KAW: import cozy; return cozy.sedia(x,y,r,seat,wood)
     w=wood or g('oak'); s=seat or tmat('cord','hessian_230',.35,gray=True,val=1.6,tint='#d9c19a',nor=1.5)
     with at(x,y,0,r):
         for sx in (-1,1):
@@ -180,6 +191,7 @@ def games(x,y,z,ids,w=.29,d=.29,t=.068):
     return z
 def shelf(w,h,d,cols,rows,m=None,back=None,th=.028,z0=.0,plinth=.06,widths=None,heights=None):
     """returns list of cells [(x0,x1,z0,z1)] row-major from bottom; back y=0"""
+    if KAW: th=.036; back=srgbmat('#f6bfa9') if m is None or m.name=='oak' else back; m=srgbmat('#fff0dc') if m is None or m.name=='oak' else m
     m=m or g('oak'); L=[(0,-d,z0,th,0,z0+h),(w-th,-d,z0,w,0,z0+h),(0,-d,z0+h-th,w,0,z0+h)]
     if plinth: L.append((th,-d+.03,z0,w-th,0,z0+plinth))
     wd=widths or [1]*cols; hd=heights or [1]*rows; IW=w-th*(cols+1); IH=h-plinth-th*(rows+1)
@@ -189,7 +201,7 @@ def shelf(w,h,d,cols,rows,m=None,back=None,th=.028,z0=.0,plinth=.06,widths=None,
     for q in hd: zs.append(zs[-1]+IH*q/sum(hd)+th)
     for i in range(1,cols): L.append((xs[i]-th,-d+.004,z0+plinth,xs[i],0,z0+h-th))
     for j in range(0,rows): L.append((th,-d+.010,zs[j]-th,w-th,0,zs[j]))
-    boxes(L,m,bev=.0025,seg=2,name='shelf'); box(th,-.008,z0+plinth,w-th,0,z0+h,back or m,bev=0,axis=2)
+    boxes(L,m,bev=.011 if KAW else .0025,seg=4 if KAW else 2,name='shelf'); box(th,-.008,z0+plinth,w-th,0,z0+h,back or m,bev=0,axis=2)
     return [[(xs[i],xs[i+1]-th,zs[j],zs[j+1]-th) for i in range(cols)] for j in range(rows)]
 def loft(secs,m,seg=56,n=2.6,cap=True,name='loft'):
     """secs: (cx,cy,a,b,z[,n])"""
@@ -217,6 +229,7 @@ def cyl_y(x,y,z,r,l,m,name='cy'):
 def tap(x,y,z,h=.22,reach=.14,m=None):
     m=m or g('brass'); cyl(x,y,z,z+.012,.026,m); tube([(x,y,z),(x,y,z+h*.7),(x,y-reach*.25,z+h),(x,y-reach*.8,z+h),(x,y-reach,z+h*.78)],.0105,m,smooth_curve=True,seg=16); cyl(x+.075,y,z,z+.045,.017,m); tube([(x+.075,y,z+.045),(x+.075,y-.045,z+.06)],.0055,m)
 def radiator(w,h=.55):
+    if KAW: import cozy; return cozy.calorifero(w,h)
     m=mat('radi','#e9e6df',.35); n=int(w/.046)
     for i in range(n): 
         x=.023+i*.046; tube([(x,-.045,.12),(x,-.045,.12+h)],.0125,m,seg=8); tube([(x,-.085,.12),(x,-.085,.12+h)],.0125,m,seg=8)
@@ -302,6 +315,7 @@ def led_strip(x0,y0,z0,x1,y1,z1,p,rx=0,r=0,ry=0,color='#ffd9ae'):
     light('AREA',(x0+x1)/2,(y0+y1)/2,(z0+z1)/2-.006,p,color,L,.02,r=r+(90 if ax==1 else 0),rx=rx,ry=ry); return o
 def curtains(x0,x1,z0,z1,y,rod=True,open_=.0,m=None,side=None):
     """sheer pair, local XZ, in front of window; hung from ceiling track"""
+    if KAW: import cozy; return cozy.tende(x0,x1,z0,z1,y,open_>.4)
     s=sheer(); w=x1-x0
     if rod: box(x0-.05,y-.02,z1,x1+.05,y+.02,z1+.018,g('white'),bev=.002)
     a=w*(1-open_)/2

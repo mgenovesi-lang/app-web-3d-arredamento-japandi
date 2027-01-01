@@ -62,15 +62,20 @@ def morb(x,k,sat,g,w=3.4):
     """sviluppo kawaii: curva morbida, ombre sollevate, bianchi pieni, tinta conservata"""
     lum=np.array([.2126,.7152,.0722],np.float32); f=lambda v:v*(1+v/(w*w))/(1+v); x=np.maximum(x,0)*k; lu=(x@lum)[...,None]+1e-6
     y=x/lu*f(lu)*.45+f(x)*.55; l2=(y@lum)[...,None]; y=np.clip(l2+(y-l2)*sat,0,1); return np.where(y<.0031,y*12.92,1.055*np.maximum(y,1e-9)**(1/2.4)-.055)**g
+# sviluppo kawaii: luce del giorno, panorama fuori, tinta, punto di bianco, bianco color panna del giorno; luce e bianco della sera
+GK=[1.55,(1.13,1.45,1.68),(1.03,1.,.985),12.,(.985,.963,.927),.98,(.985,.955,.90)]
 def finish(D,L,V,G):
     e,_,e2,_=G['e']; nt=np.array([.010,.016,.034],np.float32)
     day=(D*WBI+L*KL*DL)*e*G['w1']; ev=(D*nt+L)*e2*G['w2']
-    if KAW: r=[morb((day*1.85+V*np.array([1.5,1.68,1.8],np.float32))*np.array([1.03,1.,1.0],np.float32),2.05,1.12,1.10,7.),morb((ev*1.35+V*np.array([.25,.21,.38],np.float32))*np.array([1.03,1.,1.],np.float32),2.0,1.14,1.16)]; nit=.18
+    if KAW: r=[morb((day*GK[0]+V*np.array(GK[1],np.float32))*np.array(GK[2],np.float32),2.0,1.10,1.13,GK[3])*np.array(GK[4],np.float32),morb((ev*GK[5]+V*np.array([.22,.17,.30],np.float32))*np.array([1.01,1.,1.13],np.float32),2.0,1.10,1.16,6.)*np.array(GK[6],np.float32)]; nit=.16
     else: r=[agx((day+V*G['ex'])*WBD,1.2,1.12),agx((ev+V*nt*min(e2,1.6))*WBE,1.2,1.08)]; nit=.45
     o=[]
     for x in r:
         x=x.astype(np.float32); bl=cv2.GaussianBlur(x,(0,0),1.1); o.append(u8(np.clip(x+(x-bl)*nit,0,1)))
     return o
+def casetta(D,L):
+    """viste isometriche: esposizione fissa, uguale per tutte le stanze"""
+    day=D+L*.05; ev=D*np.array([.11,.078,.062],np.float32)+L*np.array([1.,.94,.82],np.float32); return [u8(morb(x*np.array(c,np.float32),2.0,1.08,g,6.)) for x,g,c in ((day,1.10,(1.,1.,1.04)),(ev,1.13,(1.03,1.,.99)))]
 def save(name,out,q=85):
     from PIL import Image
     v,n=name.split('_'); v=v[1:]; os.makedirs(S+'tiles',exist_ok=True); tot=0   # v: '' = casa di oggi, '3' e '6' = cameretta fra qualche anno
