@@ -614,11 +614,11 @@ addEventListener('hashchange', () => { if (/-kawaii$|-casetta$/.test(location.ha
 
 /* ---------- la casetta: la stanza vista da fuori, come in un videogioco (solo kawaii) ---------- */
 const VIE = ['salotto', 'cucina', 'camera', 'neonata', 'studio', 'corridoio', 'bagno', 'attesa', 'sedute', 'wc']; // giro delle stanze
-const LATO = { salotto: 2, neo6: 3 }; // da che lato si comincia (0 se non c'e'); ogni casetta ne ha quattro
+const LATO = { salotto: 1, camera: 3, corridoio: 1, neonata: 1, attesa: 2, sedute: 2 }; // da che lato si comincia (0 se non c'e'); ogni casetta ne ha quattro
 const C = { on: false, r: null, l: 0, z: 1, x: 0, y: 0, su: 0, key: '', p: new Map(), d: 0, m: 0, t: 0 };
 const casa_ = r => r === 'neonata' && goal ? 'neo' + goal : r, foto = (r, l, m) => `c/${m}-${casa_(r)}${(l + 4) % 4}.webp`, cs = $('cst'), ci = [...cs.children], luce = () => sun || S.mode;
 const posa = () => { const q = C.q * (C.z - 1) / 2 + C.q * .12 * (C.z > 1.01); C.x = clamp(C.x, -q, q); C.y = clamp(C.y, -q, q); cs.style.transform = `translate3d(${C.x.toFixed(1)}px,${C.y.toFixed(1)}px,0) scale(${C.z.toFixed(3)})`; };
-function misura() { const w = innerWidth, h = innerHeight, basso = h < 480; C.q = Math.min(w, h - (basso ? 0 : w < 700 ? 150 : 100)); cs.style.setProperty('--lato', C.q + 'px'); cs.style.marginTop = (basso ? -C.q / 2 : -C.q / 2 - 10) + 'px'; posa(); }
+function misura() { const w = innerWidth, h = innerHeight, basso = h < 480; C.q = Math.min(w, h - (basso ? 0 : w < 700 ? 150 : 100)); cs.style.setProperty('--lato', C.q + 'px'); cs.style.marginTop = (-C.q / 2 + (basso ? 0 : w < 700 && h < 760 ? 12 : -10)) + 'px'; posa(); }
 async function mostra() {             // si aspetta l'immagine pronta, poi la dissolvenza
   const m = luce(), src = foto(C.r, C.l, m); $('cas').classList.toggle('sera', m === 'e'); $('cas').classList.toggle('bimba', C.r === 'neonata'); if (C.key === src) return; C.key = src; const i = 1 - C.su, im = ci[i]; im.classList.remove('su'); im.src = src; $('cas').setAttribute('aria-busy', true);
   try { await im.decode(); } catch (e) { if (C.key === src) { C.key = ''; $('cas').removeAttribute('aria-busy'); } return; }

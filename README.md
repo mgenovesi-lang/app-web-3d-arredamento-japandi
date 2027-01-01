@@ -2,7 +2,8 @@
 
 Tour 3D di una casa con studio professionale, arredata in stile japandi con dettagli nerd. Si gira trascinando per guardarsi intorno e toccando il pavimento per camminare; dalla pianta si salta da una stanza all'altra, con luce di giorno o di sera.
 
-- **Realistica o kawaii**: un pulsante cambia tutta la casa restando nello stesso punto. La versione kawaii ha colori pastello, bordi tondi e luce morbida. L'app ricorda la scelta; un link che finisce con `-kawaii` (per esempio `#salotto-kawaii`) si apre direttamente così.
+- **Realistica o kawaii**: un pulsante cambia tutta la casa restando nello stesso punto. La versione kawaii sembra un videogioco accogliente: luce calda, forme cicciotte, legno color miele, tende a quadretti e cuscini a margherita. L'app ricorda la scelta; un link che finisce con `-kawaii` (per esempio `#salotto-kawaii`) si apre direttamente così.
+- **Casetta** (solo in kawaii): ogni stanza vista da fuori, come una casetta in miniatura. Si gira scorrendo, si ingrandisce pizzicando, con le frecce si passa alla stanza dopo e con *Entra* ci si ritrova dentro. Il link che finisce con `-casetta` (per esempio `#camera-casetta`) la apre subito.
 - **Tour**: la casa si visita da sola, con didascalie, pausa, avanti e indietro. Il link che finisce con `#tour` lo fa partire subito.
 - **La cameretta cresce**: nella stanza della neonata un cursore la mostra a 0, 3 e 6 anni. Si può aprire direttamente con `#neonata`, `#neonata-3` o `#neonata-6`.
 
@@ -23,6 +24,7 @@ Poi si apre http://localhost:8000. Serve un browser con WebGL 2.
 - `plan.webp`: pianta vista dall'alto, con `plan-3.webp` e `plan-6.webp` per il riquadro della cameretta; `plan-k*.webp` sono le stesse in versione kawaii
 - `t/`: le immagini dei 20 punti di vista, di giorno (`d-`) e di sera (`e-`); `d3-`, `e3-`, `d6-` ed `e6-` sono le viste in cui la cameretta è cambiata
 - `k/`: le stesse immagini in versione kawaii
+- `c/`: le casette, una per stanza e per lato (da 0 a 3), di giorno (`d-`) e di sera (`e-`)
 
 ## Rigenerare le immagini
 
@@ -41,14 +43,15 @@ python varianti.py                            # la cameretta a 3 e 6 anni, dopo 
 cd ..
 python tiles.py watch                         # prepara le immagini, finisce quando ci sono tutti i punti
 python gains.py && python pack.py             # allinea le luci e copia tutto nell'app
+(cd house && python casetta.py) && python casette.py   # le casette, solo con STILE=kawaii
 ```
 
-- Lo stile si sceglie con la variabile `STILE`: `kawaii` (predefinito) oppure `foto` per quello realistico. Ogni stile vuole la sua cartella `CASA_LAVORO`; `assets` e `art` possono essere collegamenti alla stessa cartella. I colori e le forme della versione kawaii sono in `house/stile.py`. `pack.py` va lanciato per primo con `STILE=foto`, perché la geometria per camminare è una sola.
+- Lo stile si sceglie con la variabile `STILE`: `kawaii` (predefinito) oppure `foto` per quello realistico. Ogni stile vuole la sua cartella `CASA_LAVORO`; `assets` e `art` possono essere collegamenti alla stessa cartella. I colori e i tessuti della versione kawaii sono in `house/stile.py`, gli oggetti tondi in `house/cozy.py`, le tinte delle pareti e i contorni delle casette in `house/contorni.py`; la luce del giorno e della sera si regola con `GK`, in `tiles.py`. `pack.py` va lanciato per primo con `STILE=foto`, perché la geometria per camminare è una sola.
 - Gli arredi sono in `house/rooms.py`, una funzione per stanza (macchina da ricamo, iMac e mobili della neonata in `house/nuovi.py`, personaggi kawaii e mobili per i 3 e 6 anni in `house/kawaii.py`); muri, porte e finestre in `house/shell.py`; i punti di vista in `house/nodes.py` e in cima ad `app.js`. Le tappe del tour sono in `TOUR`, in `app.js`.
 - Il volume degli oggetti viene da due cose: gli spessori dei modelli (cornici in `pic`, stoffe imbottite in `imbottito`, tappeti in `rug`, mensole in `shelf`) e le ombre di contatto, che `render.ombre` calcola in alta definizione e `tiles.py` applica; la loro forza è in `OMB`, in `tiles.py`.
 - Per provare in fretta: `house/anteprima.py` fa una vista singola, `house/controllo.py` cerca oggetti sospesi o compenetrati.
 - Per la pianta: `house/planrender.py`, poi `planimg.py` e `planpost.py`.
 - Con la variabile `CASA_LAVORO` si sceglie un'altra cartella per i file pesanti.
-- Le prove sono in `sorgenti/test/` e usano Playwright, per esempio `node e2e.js st1 '#studio' sedute`, `node stile.js uno` e `node stile.js due` (realistica e kawaii), `node eta.js` (cursore) e `node tour.js tutto` (tour completo).
+- Le prove sono in `sorgenti/test/` e usano Playwright, per esempio `node e2e.js st1 '#studio' sedute`, `node stile.js uno` e `node stile.js due` (realistica e kawaii), `node casetta.js uno` e `node casetta.js due` (casette), `node eta.js` (cursore) e `node tour.js tutto` (tour completo).
 
 Le misure vengono da una planimetria in scala 1:200: vanno verificate sul posto prima di ordinare gli arredi.

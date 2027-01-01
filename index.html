@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #iso{top:calc(178px + var(--t));right:calc(12px + var(--r));width:102px;height:48px;display:none;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500}
 .kw #iso{display:flex}.kw .touring #iso{display:none}
 #iso[aria-pressed=true]{background:var(--accent);color:var(--act)}
-#cas{--z:1;position:fixed;inset:0;display:none;overflow:hidden;background:var(--cb);touch-action:none;cursor:grab;transition:background .3s;--cb:#ecd9c0}
+#cas{--z:1;position:fixed;inset:0;display:none;overflow:hidden;background:var(--cb);touch-action:none;cursor:grab;transition:background .3s;--cb:#e8d0b5}
 #cas.sera{--cb:#6f5039}
 .casing #cas{display:block}.casing #go,.casing #walk,.casing #map,.casing #tags,.casing #hint,.casing #bar{display:none}
 #cst{position:absolute;left:50%;top:50%;width:var(--lato);height:var(--lato);margin:calc(var(--lato)/-2) 0 0 calc(var(--lato)/-2);will-change:transform}
@@ -126,7 +126,7 @@ svg{display:block}
 <button id="eve" aria-pressed="false" aria-label="Sera" title="Sera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>
 </div>
 <div class="ui" id="style" role="group" aria-label="Stile delle immagini"><button id="real" aria-pressed="true">Realistica</button><button id="kaw" aria-pressed="false">Kawaii</button></div>
-<button class="ui" id="iso" hidden aria-pressed="false" aria-label="Casetta: guarda la stanza da fuori">Casetta</button>
+<button class="ui" id="iso" aria-pressed="false" aria-label="Casetta: guarda la stanza da fuori">Casetta</button>
 <button class="ui" id="map" aria-label="Apri la pianta della casa"><span class="pl"><img class="all" src="plan.webp" alt="" width="640" height="1101"><img class="grow" alt="" hidden><span class="me" id="me1"></span></span></button>
 <button class="ui" id="walk" aria-label="Tieni premuto per camminare in avanti" title="Tieni premuto per camminare"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 <button class="ui" id="go" aria-label="Avvia il tour automatico della casa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6Z"/></svg><span>Tour</span></button>

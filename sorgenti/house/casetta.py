@@ -5,6 +5,28 @@ import sys,os,math,time; sys.path[:0]=['.','..']
 import numpy as np
 import render,stile; from lib import *; from lib import _finish
 from contorni import *
+# (stanze, angolo basso, angolo alto, lato a cui appartiene o None = sempre in vista)
+GRUPPI=[('neo3',(.70,4.73,-.01),(2.46,5.62,1.62),None),                       # letto a casetta
+        ('neonata neo3 neo6',(1.5,4.9,1.75),(2.1,5.5,3.2),2),                 # giostrina
+        ('sedute',(13.5,-1.25,-.02),(14.87,.12,1.75),None)]                   # tenda dei giochi
+def sospesi(N,BB,E):
+    """oggetti rimasti a mezz'aria vicino a una parete tolta: non toccano terra, ne' una parete di fondo, ne' altro che ci arrivi"""
+    lo=np.array([BB[o.name][0] for o in N]); hi=np.array([BB[o.name][1] for o in N]); m=(lo+hi)/2; ok=(lo[:,2]<.15)|(hi[:,2]>HT); vic=np.zeros(len(N),bool)
+    for e in E:
+        a,u,f=[np.array(e[k]) for k in 'auf']; d=np.min([-(np.stack([X,Y],1)-a)@f for X in (lo[:,0],hi[:,0]) for Y in (lo[:,1],hi[:,1])],0); t=(m[:,:2]-a)@u; q=(t>-.1)&(t<e['L']+.1)
+        if e['dietro']: ok|=q&(d<np.where((hi-lo).max(1)>.2,.10,.03))
+        else: vic|=q&(d<.12)
+    while True:
+        I,R=np.where(ok)[0],np.where(~ok)[0]; t=((lo[R][:,None]-.012<=hi[I][None])&(hi[R][:,None]+.012>=lo[I][None])).all(-1).any(1) if len(R) else np.zeros(0,bool)
+        if not t.any(): break
+        ok[R[t]]=True
+    # un pezzo sospeso se ne va con tutto quello che lo tocca
+    via=~ok&vic
+    while True:
+        I,R=np.where(via)[0],np.where(~ok&~via)[0]; t=((lo[R][:,None]-.012<=hi[I][None])&(hi[R][:,None]+.012>=lo[I][None])).all(-1).any(1) if len(R) and len(I) else np.zeros(0,bool)
+        if not t.any(): break
+        via[R[t]]=True
+    return [N[i] for i in np.where(via)[0]]
 def main(av):
     prova=bool(os.environ.get('PROVA')); N=int(os.environ.get('LATO','560' if prova else '1600'))
     bpy.ops.wm.open_mainfile(filepath=B+os.environ.get('FILE','house.blend')); s=bpy.context.scene; import fixglass; fixglass.fix()
@@ -34,7 +56,7 @@ def main(av):
     lavori=[]
     for a in av or STANZE: n,_,k=a.partition(':'); lavori+=[(n,int(i)) for i in (k.split(',') if k else '0123')]
     for nome,lato in lavori:
-        t0=time.time(); z=Z[nome]; P=z['P']; n=len(P); g=math.radians(lati(nome)[lato]); c=Vector((math.cos(g),math.sin(g)))
+        t0=time.time(); z=Z[nome]; P=z.get('C',z['P']); n=len(P); g=math.radians(lati(nome)[lato]); c=Vector((math.cos(g),math.sin(g)))
         for o in list(col.objects): bpy.data.objects.remove(o)
         E=[]
         for i in range(n):
@@ -64,6 +86,9 @@ def main(av):
         metti(poly([(-60,-60),(80,-60),(80,80),(-60,80)],-PED-.002,terra,name='terra'))
         for q in z.get('M',()): solido(rett(*q),0,MUR,bordo,'muretto',.03)
         # cosa si vede
+        seg=lambda p,e:(p-e['a']-e['u']*min(max((p-e['a']).dot(e['u']),0),e['L'])).length   # distanza dal tratto di parete
+        T_=[o for o in s.objects if o.type=='MESH' and o.get('room')==nome and o.name.startswith('curtain')]   # la tenda segue la sua parete, tutta intera
+        tenda=bool(T_) and min(E,key=lambda e:seg(sum(((BB[o.name][0]+BB[o.name][1])/2 for o in T_),Vector((0,0,0))).xy/len(T_),e))['dietro']; vuoti=[]
         for o in s.objects: o.hide_render=False
         render.cull([nome]); tolti=0
         for o in s.objects:
@@ -81,24 +106,36 @@ def main(av):
                             if t0_-.12<x<t1_+.12 and -.62<y<SP+.1 and lo.z>zb-.15 and hi.z<zt+.15: v=True
             else:
                 if lo.z>HT-.12: v=False                     # lampadari, cavi, faretti
-                if o.name.startswith('appesa') and min(abs((Vector(o['centro'])-e['a']).dot(e['f'])) for e in E if e['dietro'])>.45: v=False
+                if o.name.startswith('appesa') and min(seg(Vector(o['centro']),e) for e in E if e['dietro'])>.45: v=False
                 if o.name.startswith('pianta'): o.hide_render=False; continue
                 if not dentro_(p,P,.25): v=False
                 if nome=='wc' and 12.1<lo.x and hi.x<12.25 and hi.z>2: v=False      # fodera del tramezzo: qui e' un muretto
-                attaccato=min([min((Vector((q,r))-e['a']).dot(-e['f']) for q in (lo.x,hi.x) for r in (lo.y,hi.y)) for e in E if e['dietro'] and -.1<(p-e['a']).dot(e['u'])<e['L']+.1] or [9])<.09   # appeso a una parete di fondo
+                if o in T_: o.hide_render=not tenda; v=tenda
+                g_=next((q for q in GRUPPI if nome in q[0].split() and all(u-.01<w<v_+.01 for u,w,v_ in zip(q[1],m,q[2])) and hi.z<q[2][2]+.05),None)
+                if g_ and not o.name.startswith(('curtain','termo','mural')): v=g_[3] is None or E[g_[3]]['dietro']; o.hide_render=not v; tolti+=not v; continue   # cose che stanno insieme: tutte o nessuna
+                db=min(seg(p,e) for e in E if e['dietro']); attaccato=min([min((Vector((q,r))-e['a']).dot(-e['f']) for q in (lo.x,hi.x) for r in (lo.y,hi.y)) for e in E if e['dietro'] and -.1<(p-e['a']).dot(e['u'])<e['L']+.1] or [9])<.09   # appeso a una parete di fondo
                 for e in E:
-                    if e['dietro']: continue
+                    if e['dietro'] or o in T_: continue
                     y=min((Vector((q,r))-e['a']).dot(-e['f']) for q in (lo.x,hi.x) for r in (lo.y,hi.y)); yc=-(p-e['a']).dot(e['f']); x=(p-e['a']).dot(e['u'])
                     if not -.3<x<e['L']+.3 or yc<-.3: continue
                     if yc<-.02 and hi.z>1.05: v=False
                     T=e['T'] if isinstance(e['T'],tuple) else (e['T'],-9,99)
                     if yc<T[0] and T[1]<x<T[2]: v=False
-                    if attaccato and y>.05: continue
-                    if lo.z>.92 and yc<.62 or y<.05 and hi.z>1.05 and yc<.30 or o.name.startswith(('curtain','termo')) and yc<.30: v=False
-                if v and lo.z>1.95 and all(abs((p-e['a']).dot(e['f']))>.45 for e in E if e['dietro']): v=False   # appesi al soffitto
+                    if attaccato and (y>.05 or db<.12 and yc>db): continue
+                    if lo.z>.92 and yc<.62 or y<.05 and hi.z>1.05 and yc<.30 or o.name.startswith('termo') and yc<.30: v=False
+                if not v and o.name.startswith('shelf') and lo.z<.2: vuoti.append((lo,hi))   # mobile tolto: via anche quello che contiene
+                if v and o not in T_ and lo.z>1.95 and all(abs((p-e['a']).dot(e['f']))>.45 for e in E if e['dietro']): v=False   # appesi al soffitto
             o.hide_render=not v; tolti+=not v
-            if v and hi.z>HT+.01:                           # doghe e tende: tagliate all'altezza delle pareti
+        vivi=lambda:[o for o in s.objects if o.type=='MESH' and not o.hide_render and o.name not in col.objects]
+        for o in vivi():
+            lo,hi=BB[o.name]; m=(lo+hi)/2
+            if o.get('room') and any(a.x-.03<m.x<b.x+.03 and a.y-.03<m.y<b.y+.03 and m.z<b.z+.35 and hi.z-lo.z<1.2 for a,b in vuoti): o.hide_render=True; tolti+=1
+        for o in sospesi(vivi(),BB,E): o.hide_render=True; tolti+=1
+        for o in vivi():
+            hi=BB[o.name][1]
+            if hi.z>HT+.01:                           # doghe e tende: tagliate all'altezza delle pareti
                 me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); q=bpy.data.objects.new('taglio',me); q.matrix_world=o.matrix_world.copy(); col.objects.link(q); bm=bmesh.new(); bm.from_mesh(me); iv=q.matrix_world.inverted(); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=iv@Vector((0,0,HT-.02)),plane_no=(iv.to_3x3()@Vector((0,0,1))).normalized(),clear_outer=True); bm.to_mesh(me); bm.free(); o.hide_render=True; q.lightgroup=o.lightgroup; q.visible_shadow=o.visible_shadow
+        if os.environ.get('ELENCO'): open(os.environ['ELENCO'],'a').write(f'{nome}{lato} '+' '.join(sorted(o.name for o in s.objects if o.type=='MESH' and not o.hide_render and o.name not in col.objects))+'\n'); continue   # solo la lista, per i confronti
         # camera: dall'alto a 34 gradi, senza prospettiva
         el=math.radians(33); d=Vector((c.x*math.cos(el),c.y*math.cos(el),-math.sin(el))); R_=Vector((c.y,-c.x,0)); U=R_.cross(d); K=[Vector((*p,h)) for p in est for h in (-PED,)]+[Vector((*est[i],HT)) for S_ in serie for i in S_+[(S_[-1]+1)%n]]
         xs,ys=[k.dot(R_) for k in K],[k.dot(U) for k in K]; L=max(max(xs)-min(xs),max(ys)-min(ys))*1.10; C=R_*(max(xs)+min(xs))/2+U*(max(ys)+min(ys))/2-d*30
