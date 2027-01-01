@@ -128,6 +128,11 @@ vec3 c=(wa*colA(a)+wb*colB(b))/max(wa+wb,1e-7);
 float k=smoothstep(.05,.7,max(va.x,vb.x));
 if(k<1.){vec3 q=mix(gA*textureLod(aL,a,4.5).rgb,gB*textureLod(bL,b,4.5).rgb,.15+.7*s);c=mix(q,c,k);}
 o=vec4(tone(c),1.);}`],
+  buio: [`in vec3 p;out vec3 w;uniform mat4 vp;invariant gl_Position;void main(){w=p;gl_Position=vp*vec4(p,1.);}`, // tutto in ombra, tranne cio' che sta nelle scatole del mobile scelto
+    `in vec3 w;out vec4 o;uniform vec4 c[3],h[3];uniform int n;uniform float f;void main(){float k=1.;for(int i=0;i<n;i++){vec2 q=w.xy-c[i].xy;float s=sin(c[i].w),t=cos(c[i].w);
+vec3 l=vec3(t*q.x+s*q.y,t*q.y-s*q.x,w.z-c[i].z),b=h[i].xyz;float e=h[i].w<.5?length(max(abs(l)-b,0.)):h[i].w<1.5?max((length(l.xy/b.xy)-1.)*min(b.x,b.y),abs(l.z)-b.z):max((length(l.xz/b.xz)-1.)*min(b.x,b.z),abs(l.y)-b.y);
+k=min(k,max(smoothstep(0.,.02,e),b.z<.06?0.:1.-smoothstep(.028,.045,w.z)));}o=vec4(0.,0.,0.,k*f);}`],
+  fondo: [`in vec2 q;void main(){gl_Position=vec4(q,1.,1.);}`, `out vec4 o;uniform float f;void main(){o=vec4(0.,0.,0.,f);}`],
   z: [`in vec3 p;uniform mat4 vp;invariant gl_Position;void main(){gl_Position=vp*vec4(p,1.);}`, `out vec4 o;void main(){o=vec4(1.);}`],
   ring: [`in vec2 q;out vec2 u;out vec3 w;uniform mat4 vp;uniform vec3 c;void main(){u=q;w=c+vec3(q*.34,0.);gl_Position=vp*vec4(w,1.);}`,
     `in vec2 u;in vec3 w;out vec4 o;uniform vec3 A;uniform float k,h;uniform samplerCubeShadow aD;uniform bool hasD;
@@ -325,6 +330,13 @@ function draw() {
     gl.uniform3f(p.u.A, A[0], A[1], EYE); gl.uniform3f(p.u.B, Z[0], Z[1], EYE); gl.uniform1f(p.u.s, s); gl.uniformMatrix4fv(p.u.vp, false, vp);
     house();
   }
+  if (K.f > .01 && K.sel && geo && !S.tr) {
+    const p = P.buio, b = K.sel.b, f = .56 * K.f; gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(P.z.p); gl.uniformMatrix4fv(P.z.u.vp, false, vp); gl.colorMask(false, false, false, false); house(); gl.colorMask(true, true, true, true);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(p.p); gl.uniformMatrix4fv(p.u.vp, false, vp); gl.uniform1i(p.u.n, b.length); gl.uniform1f(p.u.f, f);
+    const u = new Float32Array(12), v = new Float32Array(12); b.forEach((q, i) => { u.set([q[0], q[1], q[2], q[6] * D2R], i * 4); v.set([q[3], q[4], q[5], q[7] || 0], i * 4); }); gl.uniform4fv(p.u.c, u); gl.uniform4fv(p.u.h, v); house();
+    gl.useProgram(P.fondo.p); gl.uniform1f(P.fondo.u.f, f); gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+  }
   if (S.rings > .01) {
     const p = P.ring, d = depth[dk(S.node)]; gl.useProgram(p.p); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(quad);
     const ok = d && d.k > 5; gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_CUBE_MAP, ok ? d.tex : dummyDepth()); gl.uniform1i(p.u.hasD, ok ? 1 : 0);
@@ -345,13 +357,13 @@ function arrive() {
     const r = NODES[e.to][2]; if (done.has(r)) continue; done.add(r); const el = document.createElement('button'), sp = document.createElement('span'); el.className = 'tag'; sp.textContent = nameOf(r); el.append(sp);
     el.onclick = () => { S.end = null; walkTo(e.to); }; $('tags').append(el); const p = e.door || NODES[e.to]; tagEls.push({ el, p: [p[0], p[1], 1.18] });
   }
-  if (!C.on) roomInfo(here); ageUI();
+  if (!C.on) roomInfo(here); ageUI(); pallini();
   const m = S.wantMode, a = S.wantAge, k = S.wantStyle; S.wantMode = S.wantAge = S.wantStyle = null; if (m) light(m); if (a !== null) grow(a); if (k) style(k);
 }
 const yawOf = r => r === 'neonata' && S.age ? 150 : ROOMS[r].yaw; // da grande si guarda verso la finestra: scrivania e letto insieme
 const nameOf = r => r === 'neonata' ? GROWN[S.age].n : ROOMS[r].n, slug = r => r === 'neonata' && S.age ? r + '-' + S.age : r;
-function address() { try { history.replaceState(null, '', '#' + (T.on ? 'tour' : shown) + (C.on ? '-casetta' : S.style === 'k' ? '-kawaii' : '')); } catch (e) { } }
-function parse(h) { const m = /^#?([a-z]+)(?:-(3|6))?(?:-kawaii|-casetta)?$/.exec(h), r = m && ROOMS[m[1]]; return r && NODES[r.at] ? { r: m[1], a: m[1] === 'neonata' ? +(m[2] || 0) : null } : null; }
+function address() { try { history.replaceState(null, '', '#' + (T.on ? 'tour' : shown) + (C.on ? '-casetta' : S.style === 'k' ? '-kawaii' : K.on ? '-mobili' : '')); } catch (e) { } }
+function parse(h) { const m = /^#?([a-z]+)(?:-(3|6))?(?:-kawaii|-casetta|-mobili)?$/.exec(h), r = m && ROOMS[m[1]]; return r && NODES[r.at] ? { r: m[1], a: m[1] === 'neonata' ? +(m[2] || 0) : null } : null; }
 const dressed = (o, k = 'd') => S.style === 'k' && o.k || o[k]; // il testo giusto per lo stile
 let shown = null, told = '';
 function roomInfo(r) {
@@ -365,16 +377,21 @@ function tags(vp) {
     const q = busy ? null : project(vp, t.p), on = !!q && q[0] > 10 && q[0] < W - 10 && q[1] > 90 && q[1] < H - 60; t.el.classList.toggle('on', on); t.el.tabIndex = on ? 0 : -1;
     if (on) { t.w = t.w || t.el.offsetWidth; t.el.style.transform = `translate3d(${clamp(q[0] - t.w / 2, 8, W - t.w - 8).toFixed(1)}px,${(q[1] - 22).toFixed(1)}px,0)`; }
   }
+  for (const t of K.pin) {            // il pallino sta sul primo punto del mobile che si vede bene, e ci resta finche' e' inquadrato
+    let q = null; if (!busy && !K.sel) for (let i = t.k, n = 0; n < t.p.length; i = (i + 1) % t.p.length, n++) { const s = project(vp, t.p[i]); if (s && libero(s[0], s[1])) { q = s; t.k = i; break; } }
+    const on = !!q; if (on !== t.on) { t.on = on; t.el.classList.toggle('on', on); t.el.tabIndex = on ? 0 : -1; }
+    if (on) t.el.style.transform = `translate3d(${(q[0] - 18).toFixed(1)}px,${(q[1] - 18).toFixed(1)}px,0)`;
+  }
   lastVP = vp;
 }
 let lastVP = null;
 const bearing = (n, e) => { const p = NODES[n], q = e.door || NODES[e.to]; return Math.atan2(q[1] - p[1], q[0] - p[0]) / D2R; };
 function ahead(n, yaw, not, lim = 62) { let b = null, s = lim; for (const e of NEXT[n]) { if (e.to === not) continue; const d = Math.abs(adiff(bearing(n, e), yaw)); if (d < s) { s = d; b = e; } } return b; }
-function ringAt(x, y) { let b = null, s = 46; if (lastVP && !S.tr) for (const n of around) { const q = project(lastVP, [NODES[n][0], NODES[n][1], .03]); if (q) { const d = Math.hypot(q[0] - x, (q[1] - y) * 1.3); if (d < s) { s = d; b = n; } } } return b; }
+function ringAt(x, y, s = 46) { let b = null; if (lastVP && !S.tr) for (const n of around) { const q = project(lastVP, [NODES[n][0], NODES[n][1], .03]); if (q) { const d = Math.hypot(q[0] - x, (q[1] - y) * 1.3); if (d < s) { s = d; b = n; } } } return b; }
 
 /* ---------- camminare ---------- */
 function walkTo(n, end) {
-  hideHint(); DRIFT.on = false; const from = S.tr ? S.tr.b : S.node; S.queue = n === from ? [] : route(from, n); S.end = end || null; S.endP = -6; S.steer = true;
+  hideHint(); chiudi(); DRIFT.on = false; const from = S.tr ? S.tr.b : S.node; S.queue = n === from ? [] : route(from, n); S.end = end || null; S.endP = -6; S.steer = true;
   if (!S.tr) { if (S.queue.length) hop(); else if (end) turnTo(end, S.endP); } wake();
 }
 function hop() {
@@ -415,7 +432,8 @@ function step(dt) {
   if (keys.size && !S.tr || keys.size && turnKeys()) { const t = turnKeys(); if (t) { S.steer = false; turn = null; S.yaw += t * 78 * dt; busy = true; } }
   if (DRIFT.on) { DRIFT.t += dt; S.yaw += Math.cos(DRIFT.t * .33) * 1.5 * dt; busy = true; if (DRIFT.t > 24) DRIFT.on = false; }
   if (T.play && tourStep(dt)) busy = true;
-  const rt = S.tr || T.on ? 0 : 1; if (S.rings !== rt) { S.rings = clamp(S.rings + (rt ? dt * 4 : -dt * 7), 0, 1); busy = true; }
+  const kf = K.sel && !S.tr ? 1 : 0; if (K.f !== kf) { K.f = clamp(K.f + (kf ? dt * 4 : -dt * 7), 0, 1); busy = true; }
+  const rt = S.tr || T.on || K.sel ? 0 : 1; if (S.rings !== rt) { S.rings = clamp(S.rings + (rt ? dt * 4 : -dt * 7), 0, 1); busy = true; }
   for (const s of slots) for (let i = 0; i < 6; i++) if (s.up[i] && s.m[i] < 1) { s.m[i] = Math.min(1, s.m[i] + dt * 5); busy = true; }
   return busy;
 }
@@ -450,7 +468,7 @@ cv.addEventListener('pointerdown', e => {
 const spread = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; }; let lastMove = 0;
 cv.addEventListener('pointermove', e => {
   const p = ptr.get(e.pointerId);
-  if (!p) { const h = ringAt(e.clientX, e.clientY); if (h !== hover) { hover = h; cv.classList.toggle('hit', !!h); wake(); } return; }
+  if (!p) { const h = K.sel ? null : ringAt(e.clientX, e.clientY, K.on ? 26 : 46); if (h !== hover) { hover = h; cv.classList.toggle('hit', !!h); wake(); } return; }
   const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY;
   if (ptr.size > 1) { const d = spread(); S.zoom = clamp(S.zoom * pinch / d, .38, 1.2); pinch = d; moved = 99; wake(); return; }
   moved += Math.abs(dx) + Math.abs(dy); if (moved < 6) return; hideHint(); S.steer = false; S.end = null;
@@ -463,9 +481,12 @@ function up(e) {
   if (!quiet && e.type === 'pointerup' && moved < 6 && e.timeStamp - tDown < 500) tap(e.clientX, e.clientY); wake();
 }
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+function verso(x, y) { const B = basis(), [tx, ty] = tans(), a = (x / W * 2 - 1) * tx, b = (1 - y / H * 2) * ty; return [0, 1, 2].map(i => B.f[i] + B.r[i] * a + B.u[i] * b); } // direzione di un punto dello schermo
 function tap(x, y) {
-  S.vy = S.vp = 0; const r = ringAt(x, y); if (r) { walkTo(r); return; }
-  const B = basis(), [tx, ty] = tans(), a = (x / W * 2 - 1) * tx, b = (1 - y / H * 2) * ty, d = [0, 1, 2].map(i => B.f[i] + B.r[i] * a + B.u[i] * b), yaw = Math.atan2(d[1], d[0]) / D2R, from = S.tr ? S.tr.b : S.node;
+  S.vy = S.vp = 0; const r = K.sel ? null : ringAt(x, y, K.on ? 26 : 46); if (r) { walkTo(r); return; }
+  const d = verso(x, y);
+  if (K.on && !S.tr) { const q = tocca(d); if (q) { scheda(q[0], q[1]); return; } if (K.sel || K.lista) { chiudi(); return; } }
+  const yaw = Math.atan2(d[1], d[0]) / D2R, from = S.tr ? S.tr.b : S.node;
   const far = d[2] < -.02 ? Math.min(6, -EYE / d[2] * Math.hypot(d[0], d[1])) : 6; let best = null, s = 1;
   for (const e of NEXT[from]) {
     const q = e.door || NODES[e.to], L = Math.hypot(q[0] - NODES[from][0], q[1] - NODES[from][1]), v = Math.abs(adiff(bearing(from, e), yaw)) / 48 + Math.max(0, L * .45 - far) * .8; if (v < s) { s = v; best = e.to; }
@@ -477,7 +498,7 @@ const turnKeys = () => (keys.has('ArrowLeft') || keys.has('q') ? 1 : 0) - (keys.
 function go(dir) { if (S.tr) return; const e = ahead(S.node, S.yaw + dir, null, 60); if (!e) return; const y = S.yaw; S.end = null; walkTo(e.to); if (dir) { S.steer = false; S.end = null; S.yaw = y; } }
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; if ($('plan').classList.contains('on')) { if (e.key === 'Escape') plan(false); return; } if (e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
-  if (T.on && tourKey(e)) return; if (C.on && casKey(e)) return;
+  if (T.on && tourKey(e)) return; if (C.on && casKey(e)) return; if (K.on && e.key === 'Escape') { e.preventDefault(); if (K.sel || K.lista) chiudi(); else mobili(false); return; }
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd', 'q', 'e', 'm', 'l', 'k'].includes(k)) return; e.preventDefault(); DRIFT.on = false; hideHint();
   if (k === 'm') { plan(true); return; } if (k === 'l') { light(S.mode === 'd' ? 'e' : 'd'); return; } if (k === 'k') { style(other(S.style)); return; } if (keys.has(k)) return; keys.add(k);
   if (k === 'ArrowUp' || k === 'w') { S.hold = true; go(0); } else if (k === 'ArrowDown' || k === 's') go(180); else if (k === 'a') go(90); else if (k === 'd') go(-90); wake();
@@ -514,7 +535,7 @@ async function grow(a) {
 /* ---------- realistica o kawaii: stessa casa, stesso punto, altre immagini ---------- */
 const other = k => k === 'k' ? 'f' : 'k', worn = k => { $('real').setAttribute('aria-pressed', k === 'f'); $('kaw').setAttribute('aria-pressed', k === 'k'); }; let look = null; // l'ultimo stile chiesto
 async function style(k) {
-  look = k; worn(k); if (k === 'f' && C.on) casetta(false); if (S.tr) { S.wantStyle = k; return; } if (S.style === k) return;
+  look = k; worn(k); if (k === 'f' && C.on) casetta(false); if (k === 'k') mobili(false); if (S.tr) { S.wantStyle = k; return; } if (S.style === k) return;
   const key = keyOf(S.node, S.mode, S.age, k); try { await loadLo(key); } catch (e) { if (look === k) worn(S.style); return; }
   if (look === k && !S.tr) { wantHD(key); await sharp(key, 1200); }   // si aspetta un attimo l'immagine nitida, poi la dissolvenza
   if (look !== k || S.style === k) return; if (S.tr) { S.wantStyle = k; return; } if (!has(keyOf(S.node, S.mode, S.age, k))) return style(k);
@@ -589,7 +610,7 @@ async function awake(on) { try { if (on && !T.lock && navigator.wakeLock) { cons
 function tourUI() {
   document.body.classList.toggle('touring', T.on); const b = $('tp'); b.setAttribute('aria-label', T.play ? 'Pausa' : 'Riprendi il tour'); b.classList.toggle('play', !T.play); ageUI(); awake(T.play);
 }
-function tourStart(i = 0) { casetta(false); hideHint(); DRIFT.on = false; if ($('plan').classList.contains('on')) plan(false); T.on = T.play = true; T.i = i; T.t = 0; tb = ''; tourGo(); tourUI(); address(); if (typed) $('tp').focus({ preventScroll: true }); }
+function tourStart(i = 0) { casetta(false); mobili(false); hideHint(); DRIFT.on = false; if ($('plan').classList.contains('on')) plan(false); T.on = T.play = true; T.i = i; T.t = 0; tb = ''; tourGo(); tourUI(); address(); if (typed) $('tp').focus({ preventScroll: true }); }
 function tourPause() { if (!T.play) return; T.play = false; if (S.tr) { S.queue = []; S.end = null; } else turn = null; tourUI(); wake(); }
 function tourPlay() { if (T.play) return; T.play = true; tourGo(true); tourUI(); }
 function tourMove(d) { if (d < 0 && (T.t > 2.5 || T.i === 0)) d = 0; if (T.i + d >= TOUR.length) { tourStop(); return; } T.i += d; T.t = 0; T.play = true; tourGo(true); tourUI(); }
@@ -601,7 +622,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && T.
 
 $('day').onclick = () => light('d'); $('eve').onclick = () => light('e'); $('real').onclick = () => style('f'); $('kaw').onclick = () => style('k');
 $('room').onclick = () => { const b = $('room'); b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); };
-let back = null; function plan(on) { if (on) tourPause(); $('plan').classList.toggle('on', on); if (on) { back = document.activeElement; $('close').focus(); } else if (back) back.focus({ preventScroll: true }); }
+let back = null; function plan(on) { if (on) { tourPause(); chiudi(); } $('plan').classList.toggle('on', on); if (on) { back = document.activeElement; $('close').focus(); } else if (back) back.focus({ preventScroll: true }); }
 $('map').onclick = () => plan(true); $('close').onclick = () => plan(false);
 $('big').style.setProperty('--ar', (PLAN.y1 - PLAN.y0) / (PLAN.x1 - PLAN.x0));
 for (const r in ROOMS) {
@@ -610,7 +631,7 @@ for (const r in ROOMS) {
 }
 function visit(r) { tourStop(); walkTo(ROOMS[r].at, yawOf(r)); }
 for (const e of [$('me1'), $('me2')]) e.innerHTML = '<svg viewBox="-28 -28 56 56"><path d="M0 0-14-24A28 28 0 0 1 14-24Z" opacity=".45"/><circle r="6" stroke="#fff" stroke-width="2.4"/></svg>';
-addEventListener('hashchange', () => { if (/-kawaii$|-casetta$/.test(location.hash)) style('k'); { const h = /-casetta$/.test(location.hash) && parse(location.hash); if (h) { if (h.a !== null) grow(h.a); casetta(true, h.r); return; } } if (/^#tour(-kawaii)?$/.test(location.hash)) { if (!T.on) tourStart(); return; } const h = parse(location.hash); if (h && h.r + (h.a ? '-' + h.a : '') !== shown) { if (h.a !== null) grow(h.a); if (NODES[S.node][2] !== h.r) visit(h.r); } });
+addEventListener('hashchange', () => { if (/-kawaii$|-casetta$/.test(location.hash)) style('k'); { const h = /-mobili$/.test(location.hash) && parse(location.hash); if (h) { style('f'); mobili(true); if (h.a !== null) grow(h.a); if (NODES[S.node][2] !== h.r) visit(h.r); address(); return; } } { const h = /-casetta$/.test(location.hash) && parse(location.hash); if (h) { if (h.a !== null) grow(h.a); casetta(true, h.r); return; } } if (/^#tour(-kawaii)?$/.test(location.hash)) { if (!T.on) tourStart(); return; } const h = parse(location.hash); if (h && h.r + (h.a ? '-' + h.a : '') !== shown) { if (h.a !== null) grow(h.a); if (NODES[S.node][2] !== h.r) visit(h.r); } });
 
 /* ---------- la casetta: la stanza vista da fuori, come in un videogioco (solo kawaii) ---------- */
 const VIE = ['salotto', 'cucina', 'camera', 'neonata', 'studio', 'corridoio', 'bagno', 'attesa', 'sedute', 'wc']; // giro delle stanze
@@ -661,23 +682,99 @@ function ingrandisci(k, x, y) { const z = clamp(C.z * k, 1, 4), q = z / C.z, a =
   $('iso').onclick = () => casetta(!C.on); $('cpr').onclick = () => passa(-1); $('cne').onclick = () => passa(1); $('cgi').onclick = () => gira(1); $('cin').onclick = entra;
 }
 
+/* ---------- i mobili veri: si tocca un mobile e compare quello che si puo' comprare (solo realistica) ---------- */
+const NEGOZI = { m: ['Mondo Convenienza', 'Trasporto e montaggio a parte'], d: ['Deghi', ''], i: ['IKEA', 'Consegna a parte, oppure ritiro in negozio'] };
+const K = { on: false, f: 0, sel: null, lista: false, pin: [], dati: null, alt: {}, j: 0 }; try { K.alt = JSON.parse(localStorage.getItem('casa-mobili')) || {}; } catch (e) { }
+const euro = (v, tondo) => { const [a, b] = (tondo || Number.isInteger(v) ? Math.round(v) + '' : v.toFixed(2)).split('.'); return a.replace(/\B(?=(\d{3})+$)/g, '.') + (b ? ',' + b : '') + '\u00a0€'; };
+const mid = m => m.r + '-' + m.i, scelto = m => m.p[K.alt[mid(m)] && m.p[1] ? 1 : 0], costo = m => { const [s, q] = scelto(m); return K.dati.prodotti[s].p * q; }; // il prodotto scelto: il primo, oppure l'alternativa
+const ce = m => m.e === undefined || m.e === S.age, qui = () => K.dati ? K.dati.mobili.filter(m => m.r === NODES[S.node][2] && ce(m)) : [];
+const E = (t, c, x, ...f) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; e.append(...f); return e; };
+const fotina = (p, grande) => { const b = E('span', 'fo'), i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.loading = grande ? 'eager' : 'lazy'; i.decoding = 'async'; i.onerror = () => { i.remove(); b.classList.add('no'); b.textContent = grande ? 'La foto è sul sito del negozio' : ''; }; i.src = p.f + (p.s === 'i' ? '?f=' + (grande ? 'm' : 'xxs') : ''); b.append(i); return b; };
+async function mobili(on) {
+  if (on === K.on) return; if (on && (S.style === 'k' || T.on) && look !== 'f') return; const b = $('mob');
+  K.on = on; b.setAttribute('aria-pressed', on); document.body.classList.toggle('mobing', on); if (!on) { chiudi(); pallini(); suggerisci(''); address(); wake(); return; }
+  DRIFT.on = false; $('room').setAttribute('aria-expanded', false); address();
+  if (!K.dati) { b.setAttribute('aria-busy', true); try { const r = await fetch('mobili.json'); if (!r.ok) throw Error(r.status); K.dati = await r.json(); } catch (e) { if (K.on) { mobili(false); suggerisci('Non riesco a caricare i mobili: controlla la connessione e riprova', 4000); } return; } finally { b.removeAttribute('aria-busy'); } }
+  if (K.on) { pallini(); suggerisci('Tocca un mobile per vedere quello vero', 7000); wake(); }
+}
+let sugT = 0; function suggerisci(t, ms) { const h = $('hint'); clearTimeout(sugT); if (t) { h.textContent = t; h.classList.remove('off'); sugT = setTimeout(() => h.classList.add('off'), ms); } else h.classList.add('off'); }
+function pallini() {                 // un pallino su ogni mobile che si vede da qui, e il totale della stanza
+  $('pins').textContent = ''; K.pin = []; const on = K.on && K.dati; $('pil').hidden = !on; if (!on) return; if (K.sel && !ce(K.sel)) chiudi();
+  for (const [k, j, ...x] of K.dati.punti[dk(S.node)] || []) { const m = K.dati.mobili[k], el = E('button', 'pin'); el.setAttribute('aria-label', m.n); el.title = m.n; el.tabIndex = -1; el.onclick = () => scheda(m, j); $('pins').append(el); const p = []; for (let i = 0; i < x.length; i += 3) p.push(x.slice(i, i + 3)); K.pin.push({ el, p, k: 0, on: false }); }
+  const q = qui(); $('pn').textContent = q.length + ' mobili qui'; $('pe').textContent = 'circa ' + euro(q.reduce((s, m) => s + costo(m), 0), true) + ' in tutto'; document.body.classList.toggle('culla', NODES[S.node][2] === 'neonata'); if (K.lista) elenco();
+}
+/* dove tocca un raggio: prima la geometria della casa, poi la scatola piu' piccola che contiene quel punto */
+function raggio(o, d) {
+  let t = 1e9; const prova = (v, I, n) => {
+    for (let k = 0; k < n; k += 3) {
+      const a = I[k] * 3, b = I[k + 1] * 3, c = I[k + 2] * 3, ax = v[a], ay = v[a + 1], az = v[a + 2], ux = v[b] - ax, uy = v[b + 1] - ay, uz = v[b + 2] - az, wx = v[c] - ax, wy = v[c + 1] - ay, wz = v[c + 2] - az;
+      const px = d[1] * wz - d[2] * wy, py = d[2] * wx - d[0] * wz, pz = d[0] * wy - d[1] * wx, det = ux * px + uy * py + uz * pz; if (det > -1e-9 && det < 1e-9) continue;
+      const sx = o[0] - ax, sy = o[1] - ay, sz = o[2] - az, u = (sx * px + sy * py + sz * pz) / det; if (u < 0 || u > 1) continue;
+      const qx = sy * uz - sz * uy, qy = sz * ux - sx * uz, qz = sx * uy - sy * ux, w = (d[0] * qx + d[1] * qy + d[2] * qz) / det; if (w < 0 || u + w > 1) continue;
+      const r = (wx * qx + wy * qy + wz * qz) / det; if (r > .05 && r < t) t = r;
+    }
+  };
+  prova(geoData.v, geoData.i, S.age ? geoData.nb : geoData.i.length); const g = S.age && ageData[S.age]; if (g) prova(g.v, g.i, g.i.length); return t < 1e9 ? [0, 1, 2].map(i => o[i] + d[i] * t) : null;
+}
+const dentro = (b, p) => {           // scatola dritta, tonda (1) o tonda appesa al muro (2)
+  const x = p[0] - b[0], y = p[1] - b[1], z = p[2] - b[2], c = Math.cos(b[6] * D2R), n = Math.sin(b[6] * D2R), u = (c * x + n * y) / b[3], v = (c * y - n * x) / b[4], w = z / b[5];
+  return b[7] === 1 ? u * u + v * v <= 1 && Math.abs(w) <= 1 : b[7] === 2 ? u * u + w * w <= 1 && Math.abs(v) <= 1 : Math.abs(u) <= 1 && Math.abs(v) <= 1 && Math.abs(w) <= 1;
+};
+function tocca(d) {
+  if (!K.dati || !geoData) return null; const p = raggio([S.pos[0], S.pos[1], EYE], d); if (!p) return null; let m = null, s = 1e9;
+  for (const q of K.dati.mobili) if (ce(q)) q.b.forEach((b, j) => { const v = b[3] * b[4] * b[5]; if (v < s && dentro(b, p)) { s = v; m = [q, j]; } });
+  return m;
+}
+const libero = (x, y) => { const c = H <= 480; return x > 14 && x < W - 14 && y > 14 && y < H - 14 && !(x > W - (c ? 244 : 134) && y < (c ? 134 : 244)) && !(x < 200 && y < 96) && !(y > H - 166 && x < (W < 800 ? 114 : 152)) && !(y > H - 104 && x > W - 104); }; // lontano dai comandi
+const basso = () => W < 700 && H > 480; // telefono in verticale: la scheda sta sotto, altrimenti di lato
+function guarda(m, j) {             // gira lo sguardo: il mobile resta nella parte di schermo libera dalla scheda
+  const b = m.b[j], dx = b[0] - S.pos[0], dy = b[1] - S.pos[1], [tx, ty] = tans(), r = $('sch').getBoundingClientRect(); let yaw = Math.atan2(dy, dx) / D2R, pitch = Math.atan2(b[2] - EYE, Math.max(.6, Math.hypot(dx, dy))) / D2R;
+  if (basso()) pitch -= Math.atan(r.height / H * .92 * ty) / D2R; else yaw += Math.atan(r.right / W * tx) / D2R; turnTo(yaw, clamp(pitch, -70, 40));
+}
+const ico = (l, p, f) => { const b = E('button', 'ib'); b.setAttribute('aria-label', l); b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`; b.onclick = f; return b; };
+const ICX = 'M5 5l14 14M19 5 5 19', ICB = 'M14.5 5 8 12l6.5 7';
+function apri(...f) { const s = $('sch'); if (s.hidden) K.da = document.activeElement; s.replaceChildren(...f); s.hidden = false; s.scrollTop = 0; document.body.classList.add('scheda'); $('room').setAttribute('aria-expanded', false); suggerisci(''); if (typed) s.querySelector('.ib:last-child').focus({ preventScroll: true }); }
+function chiudi() {
+  if (!K.sel && !K.lista) return; const f = typed && $('sch').contains(document.activeElement); K.sel = null; K.lista = K.daLista = false; $('sch').hidden = true; document.body.classList.remove('scheda'); if (f) (K.da && K.da.isConnected ? K.da : $('mob')).focus({ preventScroll: true }); wake();
+}
+function scheda(m, j = 0) {
+  const c = K.alt[mid(m)] && m.p[1] ? 1 : 0, [id, n] = m.p[c], p = K.dati.prodotti[id], [neg, tra] = NEGOZI[p.s], nuovo = K.sel !== m || K.j !== j; K.sel = m; K.j = j; const daL = K.daLista; K.lista = false;
+  const su = E('header', '', '', ...(daL ? [ico('Torna alla lista', ICB, elenco)] : []), E('p', '', 'Al posto di: ' + m.n.toLowerCase(), E('small', '', /\d$/.test(m.d) ? m.d + ' cm' : m.d)), ico('Chiudi', ICX, chiudi));
+  const fo = fotina(p, true), fb = E('button', 'fb', '', fo); fb.setAttribute('aria-label', 'Ingrandisci la foto'); fb.onclick = () => { const g = $('sch').classList.toggle('foto'); fb.setAttribute('aria-label', g ? 'Rimpicciolisci la foto' : 'Ingrandisci la foto'); };
+  const pr = E('p', 'pr', '', E('b', '', euro(p.p))); if (p.o) pr.append(E('s', '', euro(p.o)), E('em', '', '−' + Math.round((1 - p.p / p.o) * 100) + '%'));
+  const te = E('div', 'te', '', E('span', 'ne', neg), E('h2', '', p.n), pr); if (n > 1) te.append(E('p', 'qt', `Ne servono ${n}: ${euro(Math.round(p.p * n * 100) / 100)}`));
+  const al = []; if (m.p[1]) al.push(E('div', 'al', '', ...m.p.map(([s, q], k) => { const o = K.dati.prodotti[s], b = E('button', '', '', fotina(o), E('span', '', k ? 'Alternativa' : 'Prima scelta', E('small', '', euro(Math.round(o.p * q * 100) / 100)))); b.setAttribute('aria-pressed', k === c); b.onclick = () => { K.alt[mid(m)] = k; try { localStorage.setItem('casa-mobili', JSON.stringify(K.alt)); } catch (e) { } const y = $('sch').scrollTop; scheda(m, j); $('sch').scrollTop = y; if (typed) $('sch').querySelectorAll('.al button')[k].focus({ preventScroll: true }); pallini(); }; return b; })));
+  const dl = E('dl'); for (const [t, d] of [['Misure', /\d$/.test(p.m) || /\)$/.test(p.m) || /telo$/.test(p.m) ? p.m.replace(/( \(altezza\)| \(larghezza\)| a telo)?$/, ' cm$1') : p.m], ['Materiali', p.a], ['Spedizione', p.sp ? euro(p.sp) : tra], ['Codice', p.c]]) if (d) dl.append(E('div', '', '', E('dt', '', t), E('dd', '', d)));
+  const no = [p.x, m.w].filter(Boolean).join(' '), pz = []; if (no) pz.push(E('p', 'no', no));
+  const a = E('a', 'va', 'Vedi su ' + neg); a.href = p.u; a.target = '_blank'; a.rel = 'noopener noreferrer'; const [Y, M, D] = K.dati.visto.split('-');
+  $('sch').classList.remove('foto'); $('sch').setAttribute('aria-label', m.n + ': mobile vero'); apri(su, E('div', 'pz', '', fb, te), ...al, dl, ...pz, E('p', 'vi', `Prezzo visto il ${+D}/${+M}/${Y}: può cambiare.`), E('footer', '', '', a)); K.daLista = daL;
+  $('live').textContent = `${m.n}: ${p.n}, ${euro(p.p)}, ${neg}`; if (nuovo) guarda(m, j); wake();
+}
+function elenco() {                  // tutti i mobili della stanza, con il totale
+  const q = qui(), t = l => euro(l.reduce((s, m) => s + costo(m), 0), true), tutti = K.dati.mobili.filter(ce); K.sel = null; K.lista = true;
+  apri(E('header', '', '', E('p', '', nameOf(NODES[S.node][2]) + ': circa ' + t(q), E('small', '', 'Tutta la casa: circa ' + t(tutti))), ico('Chiudi', ICX, chiudi)),
+    E('ul', '', '', ...q.map(m => { const [s, n] = scelto(m), p = K.dati.prodotti[s], b = E('button', '', '', fotina(p), E('span', '', m.n, E('small', '', p.n + (n > 1 ? `, ${n} pezzi` : ''))), E('b', '', euro(costo(m), true))); b.onclick = () => { K.daLista = true; scheda(m); }; return E('li', '', '', b); })),
+    E('p', 'vi', 'Spedizione e montaggio esclusi.')); $('sch').classList.remove('foto'); $('sch').setAttribute('aria-label', 'Mobili della stanza'); K.daLista = false; wake();
+}
+$('mob').onclick = () => mobili(!K.on); $('pil').onclick = elenco;
+
 /* ---------- avvio ---------- */
 const fonts = new Set(); function font(f) { if (!inked || fonts.has(f)) return; fonts.add(f); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${f}&display=swap`; document.head.append(l); }
 let inked = false; // i caratteri arrivano dopo la prima immagine
 async function start() {
   gl = cv.getContext('webgl2', { alpha: false, antialias: true, depth: true, powerPreference: 'high-performance' });
   if (!gl) { $('err').style.display = 'grid'; return; }
-  try { if (localStorage.getItem('casa-hint')) { hinted = true; $('hint').classList.add('off'); } if (localStorage.getItem('casa-luce') === 'e') { S.mode = 'e'; $('day').setAttribute('aria-pressed', false); $('eve').setAttribute('aria-pressed', true); } if (localStorage.getItem('casa-stile') === 'k') S.style = 'k'; } catch (e) { } if (/-kawaii$|-casetta$/.test(location.hash)) S.style = 'k'; worn(S.style); const fuori = /-casetta$/.test(location.hash);
+  try { if (localStorage.getItem('casa-hint')) { hinted = true; $('hint').classList.add('off'); } if (localStorage.getItem('casa-luce') === 'e') { S.mode = 'e'; $('day').setAttribute('aria-pressed', false); $('eve').setAttribute('aria-pressed', true); } if (localStorage.getItem('casa-stile') === 'k') S.style = 'k'; } catch (e) { } if (/-kawaii$|-casetta$/.test(location.hash)) S.style = 'k'; if (/-mobili$/.test(location.hash)) S.style = 'f'; worn(S.style); const veri = /-mobili$/.test(location.hash) && parse(location.hash); const fuori = /-casetta$/.test(location.hash);
   const auto = /^#tour(-kawaii)?$/.test(location.hash), h = parse(location.hash) || { r: START }; S.age = goal = h.a || 0; S.node = ROOMS[h.r].at; S.yaw = yawOf(h.r); if (auto) { S.node = TOUR[0].n; S.yaw = TOUR[0].y[0]; S.pitch = TOUR[0].p; } S.pos = NODES[S.node].slice(0, 2);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; });
   cv.addEventListener('webglcontextrestored', () => { POOL = 2; resScale = Math.min(resScale, .8); S.tr = null; S.queue = []; S.pos = NODES[S.node].slice(0, 2); setupGL(); size(); arrive(); onRest(); });
   setupGL(); new ResizeObserver(size).observe(cv); size(); dress(); arrive(); if (fuori && parse(location.hash)) casetta(true, h.r);
   const first = loadLo(keyOf(S.node)); wantHD(keyOf(S.node));
-  try { await first; } catch (e) { } inked = true; font('Zen+Kaku+Gothic+New:wght@400;500;700'); dress(); wake(); onRest(); if (auto && !T.on) tourStart();
+  try { await first; } catch (e) { } inked = true; font('Zen+Kaku+Gothic+New:wght@400;500;700'); dress(); wake(); onRest(); if (auto && !T.on) tourStart(); if (veri) mobili(true);
   loadGeo().catch(() => setTimeout(() => loadGeo().catch(() => { }), 3000));
   for (const n of Object.keys(NODES)) { try { await loadLo(keyOf(n)); } catch (e) { } }
 }
 window.casa = { S, wake, near: n => { const e = NEXT[n][0]; return { to: e.to, yaw: bearing(n, e) }; }, N: NODES, hd: n => { loadLo(keyOf(n)); wantHD(keyOf(n), false); }, reset: () => { S.tr = null; S.queue = []; arrive(); onRest(); wake(); },
-  pose: (b, u) => { const a = S.tr ? S.tr.a : S.node, c = NEXT[a].find(e => e.to === b).c; S.tr = { a, b, c, s: c.len * u }; S.pos = along(c, c.len * u); S.rings = 0; frozen = true; draw(); marker(); }, visit, walkTo, light, grow, style, key: keyOf, C, casetta, gira, passa, entra, T, TOUR, tour: tourStart, tourMove, slots: () => slots, ready: () => ({ geo: !!geo, depth: Object.values(depth).filter(d => d.k > 5).length, lo: Object.values(lo).filter(l => l.tex).length, hd: slots.map(s => [s.key, s.up.join('')]) }) };
+  pose: (b, u) => { const a = S.tr ? S.tr.a : S.node, c = NEXT[a].find(e => e.to === b).c; S.tr = { a, b, c, s: c.len * u }; S.pos = along(c, c.len * u); S.rings = 0; frozen = true; draw(); marker(); }, visit, walkTo, light, grow, style, key: keyOf, C, K, mobili, scheda, elenco, chiudi, tocca, verso, casetta, gira, passa, entra, T, TOUR, tour: tourStart, tourMove, slots: () => slots, ready: () => ({ geo: !!geo, depth: Object.values(depth).filter(d => d.k > 5).length, lo: Object.values(lo).filter(l => l.tex).length, hd: slots.map(s => [s.key, s.up.join('')]) }) };
 start();
 }

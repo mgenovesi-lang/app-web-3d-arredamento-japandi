@@ -4,6 +4,7 @@ Tour 3D di una casa con studio professionale, arredata in stile japandi con dett
 
 - **Realistica o kawaii**: un pulsante cambia tutta la casa restando nello stesso punto. La versione kawaii sembra un videogioco accogliente: luce calda, forme cicciotte, legno color miele, tende a quadretti e cuscini a margherita. L'app ricorda la scelta; un link che finisce con `-kawaii` (per esempio `#salotto-kawaii`) si apre direttamente così.
 - **Casetta** (solo in kawaii): ogni stanza vista da fuori, come una casetta in miniatura. Si gira scorrendo, si ingrandisce pizzicando, con le frecce si passa alla stanza dopo e con *Entra* ci si ritrova dentro. Il link che finisce con `-casetta` (per esempio `#camera-casetta`) la apre subito.
+- **Mobili** (solo in realistica): si tocca un mobile e si apre la scheda di uno vero, simile e a basso costo, con foto, prezzo, misure, materiali, codice, spedizione e link al negozio (Mondo Convenienza, Deghi, IKEA). Per molti c'è anche un'alternativa; in basso si legge quanto costa la stanza e, toccando, si apre l'elenco. Il link che finisce con `-mobili` (per esempio `#salotto-mobili`) la apre subito. I prezzi sono quelli letti il giorno indicato nella scheda e possono cambiare; le foto si caricano dai siti dei negozi.
 - **Tour**: la casa si visita da sola, con didascalie, pausa, avanti e indietro. Il link che finisce con `#tour` lo fa partire subito.
 - **La cameretta cresce**: nella stanza della neonata un cursore la mostra a 0, 3 e 6 anni. Si può aprire direttamente con `#neonata`, `#neonata-3` o `#neonata-6`.
 
@@ -21,6 +22,7 @@ Poi si apre http://localhost:8000. Serve un browser con WebGL 2.
 
 - `index.html`, `app.js`: pagina e visualizzatore
 - `geo.json`: geometria semplificata della casa, per camminare; `geo-3.json` e `geo-6.json` sono la cameretta a 3 e 6 anni
+- `mobili.json`: i mobili veri, dove stanno nella casa e da quali punti si vedono
 - `plan.webp`: pianta vista dall'alto, con `plan-3.webp` e `plan-6.webp` per il riquadro della cameretta; `plan-k*.webp` sono le stesse in versione kawaii
 - `t/`: le immagini dei 20 punti di vista, di giorno (`d-`) e di sera (`e-`); `d3-`, `e3-`, `d6-` ed `e6-` sono le viste in cui la cameretta è cambiata
 - `k/`: le stesse immagini in versione kawaii
@@ -50,8 +52,9 @@ python gains.py && python pack.py             # allinea le luci e copia tutto ne
 - Gli arredi sono in `house/rooms.py`, una funzione per stanza (macchina da ricamo, iMac e mobili della neonata in `house/nuovi.py`, personaggi kawaii e mobili per i 3 e 6 anni in `house/kawaii.py`); muri, porte e finestre in `house/shell.py`; i punti di vista in `house/nodes.py` e in cima ad `app.js`. Le tappe del tour sono in `TOUR`, in `app.js`.
 - Il volume degli oggetti viene da due cose: gli spessori dei modelli (cornici in `pic`, stoffe imbottite in `imbottito`, tappeti in `rug`, mensole in `shelf`) e le ombre di contatto, che `render.ombre` calcola in alta definizione e `tiles.py` applica; la loro forza è in `OMB`, in `tiles.py`.
 - Per provare in fretta: `house/anteprima.py` fa una vista singola, `house/controllo.py` cerca oggetti sospesi o compenetrati.
+- I mobili veri sono in `mobili/`: `prodotti.json` ha prezzi, misure e link, `casa.py` dice quale prodotto sta al posto di quale mobile e dove si trova. Dopo una modifica, `cd mobili && STILE=foto python genera.py` riscrive `mobili.json` (servono `geo*.npz` e `walls.json` in `CASA_LAVORO`).
 - Per la pianta: `house/planrender.py`, poi `planimg.py` e `planpost.py`.
 - Con la variabile `CASA_LAVORO` si sceglie un'altra cartella per i file pesanti.
-- Le prove sono in `sorgenti/test/` e usano Playwright, per esempio `node e2e.js st1 '#studio' sedute`, `node stile.js uno` e `node stile.js due` (realistica e kawaii), `node casetta.js uno` e `node casetta.js due` (casette), `node eta.js` (cursore) e `node tour.js tutto` (tour completo).
+- Le prove sono in `sorgenti/test/` e usano Playwright, per esempio `node e2e.js st1 '#studio' sedute`, `node stile.js uno` e `node stile.js due` (realistica e kawaii), `node casetta.js uno` e `node casetta.js due` (casette), `node mobili.js uno`, `due`, `tre` e `quattro` (mobili veri), `node eta.js` (cursore) e `node tour.js tutto` (tour completo).
 
 Le misure vengono da una planimetria in scala 1:200: vanno verificate sul posto prima di ordinare gli arredi.
