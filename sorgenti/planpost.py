@@ -1,6 +1,6 @@
 """pianta: immagine renderizzata dall'alto (se c'e') + muri pieni dal modello"""
 import json,os,numpy as np; from PIL import Image,ImageDraw
-from percorsi import S,O,KAW,PK; NERO,CHIARO,FONDO=('#8f6a75','#fff6f0','#fbe9e2') if KAW else ('#191917','#f4f1ea','#e4ddd2')   # muri, soglie, sfondo
+from percorsi import S,O,KAW,PK; NERO,CHIARO,FONDO=('#d6a48b','#fff6ea','#fbe9e2') if KAW else ('#191917','#f4f1ea','#e4ddd2')   # muri, soglie, sfondo
 X0,X1,Y0,Y1=-.6,18.5,-2.6,8.5; K=4; PX=66; W,H=int((Y1-Y0)*PX),int((X1-X0)*PX)
 P=lambda p:((p[1]-Y0)*PX*K,(p[0]-X0)*PX*K)
 def furniture(im):   # mobili alti tagliati dalla sezione: legno invece di nero

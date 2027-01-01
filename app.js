@@ -26,13 +26,13 @@ const SEE = {
   se3: ['se1', 'se2', 'se4'], se4: ['se1', 'se2', 'se3']
 };
 const ROOMS = {
-  salotto: { n: 'Salotto', m: '13,4 m²', at: 'sa1', yaw: 252, p: [9.2, 2.1], d: 'Divano in bouclé su base di rovere, boiserie a listelli dietro la TV e lampade di carta. Una poltrona da orsetto, un capibara e un onigiri di peluche; scacchiera sul tavolino e balcone con vista sui tetti.', k: 'Divano panna dalle forme tonde, tappeto a quadretti pesca e lampade di carta. Una poltrona da orsetto, un capibara e un onigiri di peluche; dal balcone si vedono tetti, cupola e colline di pasta modellabile.' },
-  cucina: { n: 'Cucina', m: '14,5 m²', at: 'cu2', yaw: 62, p: [12.35, 1.3], d: 'Fronti neri, piano effetto cemento e colonne in rovere. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; tazze con le orecchie da gatto e un poster di sushi sorridenti.', k: 'Fronti rosa confetto, piastrelle a quadretti bianchi e rosa, colonne color biscotto. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; tazze con le orecchie da gatto e un poster di sushi sorridenti.' },
-  camera: { n: 'Camera', m: '15,9 m²', at: 'ca2', yaw: 42, p: [5.75, 2.1], d: 'Letto basso con pedana in rovere, testata a listelli e fasi lunari. Armadio a tutta parete con ante effetto shoji; sul comodino il globo è un D20 e un axolotl aspetta fra i cuscini.' },
-  studio: { n: 'Studio', m: '11,9 m²', at: 'st1', yaw: 338, p: [2.0, 1.4], d: 'Due scrivanie una di fronte all’altra. Da un lato il computer da gaming davanti ai listelli; dall’altro la macchina da ricamo Brother Innov-is NV880E e un iMac rosa, con i fili ordinati per colore alla parete. L’angolo retrogaming è fra le due, accanto alla finestra, e la sedia ha le orecchie da gatto.' },
+  salotto: { n: 'Salotto', m: '13,4 m²', at: 'sa1', yaw: 252, p: [9.2, 2.1], d: 'Divano in bouclé su base di rovere, boiserie a listelli dietro la TV e lampade di carta. Una poltrona da orsetto, un capibara e un onigiri di peluche; scacchiera sul tavolino e balcone con vista sui tetti.', k: 'Divano rosa cicciotto, tappeto scozzese, tende a quadretti e lampade di carta. Una poltrona da orsetto, un capibara e un onigiri di peluche; dal balcone si vedono tetti, cupola e colline di pasta modellabile.' },
+  cucina: { n: 'Cucina', m: '14,5 m²', at: 'cu2', yaw: 62, p: [12.35, 1.3], d: 'Fronti neri, piano effetto cemento e colonne in rovere. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; tazze con le orecchie da gatto e un poster di sushi sorridenti.', k: 'Fronti corallo, piastrelle bianche e rosa, colonne color panna e sedie con il cuscino a margherita. Tavolo tondo con panca imbottita sotto un lampadario a forma di dado da venti; tazze con le orecchie da gatto e un poster di sushi sorridenti.' },
+  camera: { n: 'Camera', m: '15,9 m²', at: 'ca2', yaw: 42, p: [5.75, 2.1], d: 'Letto basso con pedana in rovere, testata a listelli e fasi lunari. Armadio a tutta parete con ante effetto shoji; sul comodino il globo è un D20 e un axolotl aspetta fra i cuscini.', k: 'Letto basso con copriletto rosa, coperte a quadretti e scozzesi e cuscini colorati. Perlinato di legno chiaro dietro la testata, tappeto a scacchi e armadio con ante effetto shoji; fra i cuscini aspetta un axolotl.' },
+  studio: { n: 'Studio', m: '11,9 m²', at: 'st1', yaw: 338, p: [2.0, 1.4], d: 'Due scrivanie una di fronte all’altra. Da un lato il computer da gaming davanti ai listelli; dall’altro la macchina da ricamo Brother Innov-is NV880E e un iMac rosa, con i fili ordinati per colore alla parete. L’angolo retrogaming è fra le due, accanto alla finestra, e la sedia ha le orecchie da gatto.', k: 'Due scrivanie una di fronte all’altra, tutte tonde. Da un lato il computer da gaming, con la sedia verde dalle orecchie da gatto; dall’altro la macchina da ricamo Brother Innov-is NV880E e un iMac rosa, con una poltroncina a margherita. Accanto alla finestra, un piccolo televisore sorride.' },
   neonata: { n: 'Stanza della neonata', m: '5,9 m²', at: 'bi1', yaw: 128, p: [1.0, 4.6], d: 'Lettino a sbarre lontano dalla finestra, con dentro solo il materasso. Poltrona a dondolo per allattare, fasciatoio con cassetti e palestrina in legno; sulla parete colline, luna e Orsa minore, in alto un sistema solare di feltro.' },
   corridoio: { n: 'Corridoio', m: '10,9 m²', at: 'co1', yaw: 8, p: [6.6, 5.0], d: 'Mensola lunga quasi cinque metri con luce sotto: robot, razzi, macchine fotografiche e piccoli mochi. Sopra, il codice Konami, un labirinto e l’attrattore di Lorenz.' },
-  bagno: { n: 'Bagno', m: '4,5 m²', at: 'ba1', yaw: 62, p: [9.9, 6.95], d: 'Mobile in rovere con lavabo d’appoggio, specchio tondo retroilluminato con le orecchie da gatto e doccia in mosaico bianco con un cuore a pixel.', k: 'Mobile color biscotto con lavabo d’appoggio, specchio tondo retroilluminato con le orecchie da gatto e doccia in mosaico chiaro con un cuore a pixel.' },
+  bagno: { n: 'Bagno', m: '4,5 m²', at: 'ba1', yaw: 62, p: [9.9, 6.95], d: 'Mobile in rovere con lavabo d’appoggio, specchio tondo retroilluminato con le orecchie da gatto e doccia in mosaico bianco con un cuore a pixel.', k: 'Mobile color biscotto con lavabo d’appoggio, specchio tondo retroilluminato con le orecchie da gatto e doccia in piastrelle rosa e crema con un cuore a pixel. Il pavimento è a scacchi azzurri.' },
   attesa: { n: 'Sala d’attesa', m: '9 m²', at: 'at1', yaw: 335, p: [13.65, 5.2], s: 1, d: 'Due poltrone davanti alla boiserie, sgabelli a fungo per i più piccoli, scaffale di giochi da tavolo, angolo tisane. È cieca, quindi la luce è pensata anche per il giorno.' },
   wc: { n: 'Antibagno e WC', m: '2,4 m²', at: 'wc1', yaw: 40, p: [11.75, 7.2], s: 1, d: 'Lavabo con mensola in rovere e specchio ovale; il WC è un piccolo ambiente color argilla con un gatto a pixel.', k: 'Lavabo con mensola in legno chiaro e specchio ovale; il WC è un piccolo ambiente color pesca con un gatto a pixel.' },
   sedute: { n: 'Sala sedute', m: '18,7 m²', at: 'se4', yaw: 263, p: [15.85, 1.75], s: 1, d: 'Verso la finestra la zona gioco: tenda per leggere, trenino, tavolo della sabbia, lavagna, tavolino da disegno e quattro mochi delle emozioni. Verso l’ingresso la scrivania per i colloqui, con due sedie per i genitori.' }
@@ -102,8 +102,8 @@ const FACE = ['px', 'nx', 'py', 'ny', 'pz', 'nz'], HD = 2048, LO = 256, DS = 512
 const FDIR = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 const HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp samplerCube;precision highp samplerCubeShadow;\n';
 const CUBE = `
-uniform samplerCube aH,aL,bH,bL; uniform float mA[6],mB[6]; uniform vec3 gA,gB; // gA,gB: adattamento dell'occhio fra i due punti
-vec3 tone(vec3 c){c=1.-pow(1.-clamp(c,0.,1.),vec3(1.16));float l=dot(c,vec3(.2126,.7152,.0722));return mix(vec3(l),c,1.05);} // un filo piu' luminoso
+uniform samplerCube aH,aL,bH,bL; uniform float mA[6],mB[6]; uniform vec3 gA,gB; uniform float dolce; // gA,gB: adattamento dell'occhio fra i due punti; dolce: luci alte smorzate (kawaii)
+vec3 tone(vec3 c){c=1.-pow(1.-clamp(c,0.,1.),vec3(1.16));float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.05);float m=max(c.r,max(c.g,c.b));return c*(1.-dolce*.45*max(m-.83,0.)/max(m,.01));} // un filo piu' luminoso
 int face(vec3 d){vec3 a=abs(d);return a.x>=a.y&&a.x>=a.z?(d.x>0.?0:1):a.y>=a.z?(d.y>0.?2:3):(d.z>0.?4:5);}
 vec3 colA(vec3 d){float k=mA[face(d)];vec3 l=textureLod(aL,d,0.).rgb;return gA*(k>0.?mix(l,textureLod(aH,d,0.).rgb,k):l);}
 vec3 colB(vec3 d){float k=mB[face(d)];vec3 l=textureLod(bL,d,0.).rgb;return gB*(k>0.?mix(l,textureLod(bH,d,0.).rgb,k):l);}
@@ -309,7 +309,7 @@ function draw() {
   if (S.tr) { a = keyOf(S.tr.a); b = keyOf(S.tr.b); s = smooth(.12, .88, S.tr.s / S.tr.c.len); if (!lo[b] || !lo[b].tex) s = 0; }
   else if (S.fade) { a = S.fade.from; s = smooth(0, 1, S.fade.t); }
   let g = S.tr && geoData && geoData.g[S.style][S.tr.a + S.tr.b]; g = g ? g[S.mode] : [1, 1, 1];
-  const gains = p => { gl.uniform3f(p.u.gA, ...g.map(v => Math.pow(v, s))); gl.uniform3f(p.u.gB, ...g.map(v => Math.pow(v, s - 1))); };
+  const kw = k => k.endsWith('~') ? 1 : 0, dolce = kw(a) * (1 - s) + kw(b) * s, gains = p => { gl.uniform1f(p.u.dolce, dolce); gl.uniform3f(p.u.gA, ...g.map(v => Math.pow(v, s))); gl.uniform3f(p.u.gB, ...g.map(v => Math.pow(v, s - 1))); };
   gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
   const deep = !!(S.tr && geo && depthFaces(S.tr.a, 6) & depthFaces(S.tr.b, 6)); gl.viewport(0, 0, cv.width, cv.height); gl.disable(gl.DEPTH_TEST);
   const bindDepth = () => { gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_CUBE_MAP, deep ? depth[dk(S.tr.a)].tex : dummyDepth()); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_CUBE_MAP, deep ? depth[dk(S.tr.b)].tex : dummyDepth()); };
@@ -345,13 +345,13 @@ function arrive() {
     const r = NODES[e.to][2]; if (done.has(r)) continue; done.add(r); const el = document.createElement('button'), sp = document.createElement('span'); el.className = 'tag'; sp.textContent = nameOf(r); el.append(sp);
     el.onclick = () => { S.end = null; walkTo(e.to); }; $('tags').append(el); const p = e.door || NODES[e.to]; tagEls.push({ el, p: [p[0], p[1], 1.18] });
   }
-  roomInfo(here); ageUI();
+  if (!C.on) roomInfo(here); ageUI();
   const m = S.wantMode, a = S.wantAge, k = S.wantStyle; S.wantMode = S.wantAge = S.wantStyle = null; if (m) light(m); if (a !== null) grow(a); if (k) style(k);
 }
 const yawOf = r => r === 'neonata' && S.age ? 150 : ROOMS[r].yaw; // da grande si guarda verso la finestra: scrivania e letto insieme
 const nameOf = r => r === 'neonata' ? GROWN[S.age].n : ROOMS[r].n, slug = r => r === 'neonata' && S.age ? r + '-' + S.age : r;
-function address() { try { history.replaceState(null, '', '#' + (T.on ? 'tour' : shown) + (S.style === 'k' ? '-kawaii' : '')); } catch (e) { } }
-function parse(h) { const m = /^#?([a-z]+)(?:-(3|6))?(?:-kawaii)?$/.exec(h), r = m && ROOMS[m[1]]; return r && NODES[r.at] ? { r: m[1], a: m[1] === 'neonata' ? +(m[2] || 0) : null } : null; }
+function address() { try { history.replaceState(null, '', '#' + (T.on ? 'tour' : shown) + (C.on ? '-casetta' : S.style === 'k' ? '-kawaii' : '')); } catch (e) { } }
+function parse(h) { const m = /^#?([a-z]+)(?:-(3|6))?(?:-kawaii|-casetta)?$/.exec(h), r = m && ROOMS[m[1]]; return r && NODES[r.at] ? { r: m[1], a: m[1] === 'neonata' ? +(m[2] || 0) : null } : null; }
 const dressed = (o, k = 'd') => S.style === 'k' && o.k || o[k]; // il testo giusto per lo stile
 let shown = null, told = '';
 function roomInfo(r) {
@@ -477,7 +477,7 @@ const turnKeys = () => (keys.has('ArrowLeft') || keys.has('q') ? 1 : 0) - (keys.
 function go(dir) { if (S.tr) return; const e = ahead(S.node, S.yaw + dir, null, 60); if (!e) return; const y = S.yaw; S.end = null; walkTo(e.to); if (dir) { S.steer = false; S.end = null; S.yaw = y; } }
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; if ($('plan').classList.contains('on')) { if (e.key === 'Escape') plan(false); return; } if (e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
-  if (T.on && tourKey(e)) return;
+  if (T.on && tourKey(e)) return; if (C.on && casKey(e)) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd', 'q', 'e', 'm', 'l', 'k'].includes(k)) return; e.preventDefault(); DRIFT.on = false; hideHint();
   if (k === 'm') { plan(true); return; } if (k === 'l') { light(S.mode === 'd' ? 'e' : 'd'); return; } if (k === 'k') { style(other(S.style)); return; } if (keys.has(k)) return; keys.add(k);
   if (k === 'ArrowUp' || k === 'w') { S.hold = true; go(0); } else if (k === 'ArrowDown' || k === 's') go(180); else if (k === 'a') go(90); else if (k === 'd') go(-90); wake();
@@ -491,7 +491,7 @@ wb.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') &
 const lit = m => { $('day').setAttribute('aria-pressed', m === 'd'); $('eve').setAttribute('aria-pressed', m === 'e'); };
 const has = key => lo[key] && lo[key].tex; let sun = null; // l'ultima luce chiesta
 async function light(m) {
-  sun = m; lit(m); if (S.tr) { S.wantMode = m; return; } if (S.mode === m) return; // camminando si aspetta l'arrivo
+  sun = m; lit(m); if (C.on) mostra(); if (S.tr) { S.wantMode = m; return; } if (S.mode === m) return; // camminando si aspetta l'arrivo
   try { await loadLo(keyOf(S.node, m)); } catch (e) { if (sun === m) lit(S.mode); return; }
   if (sun !== m || S.mode === m) return; if (S.tr) { S.wantMode = m; return; } if (!has(keyOf(S.node, m))) return light(m); // vince l'ultimo tocco; se intanto e' cambiato altro si ricomincia
   const from = keyOf(S.node); S.mode = m; S.fade = { from, t: 0 };
@@ -501,24 +501,24 @@ async function light(m) {
 const sharp = (key, ms) => new Promise(ok => { const t0 = performance.now(), f = () => { const s = slots.find(q => q.key === key); if (!s || s.up.every(x => x) || performance.now() - t0 > ms) ok(); else setTimeout(f, 40); }; f(); });
 let goal = 0;
 async function grow(a) {
-  goal = a; ageUI(); if (S.tr) { S.wantAge = a; return; } if (S.age === a) return; const n = S.node, m = S.mode;
+  goal = a; ageUI(); if (C.on) mostra(); if (S.tr) { S.wantAge = a; return; } if (S.age === a) return; const n = S.node, m = S.mode;
   if (GROWS[n]) {                   // prima si preparano immagine e geometria, poi la dissolvenza
     const k = keyOf(n, m, a); try { await Promise.all([loadLo(k), a ? loadAge(a).catch(() => { }) : 0]); } catch (e) { if (goal === a) { goal = S.age; ageUI(); } return; }
     if (goal !== a) return; if (!S.tr && S.node === n && S.mode === m) { wantHD(k); await sharp(k, 1200); }
     if (goal !== a) return; if (S.tr) { S.wantAge = a; return; } if (!has(keyOf(S.node, S.mode, a))) return grow(a);
   } else if (a) loadAge(a).catch(() => { });
   const from = keyOf(S.node); S.age = a; if (keyOf(S.node) !== from) S.fade = { from, t: 0 };
-  dress();
+  dress(); if (C.on) roomInfo(C.r);
   if (GROWS[S.node]) arrive(); onRest(); wake();
 }
 /* ---------- realistica o kawaii: stessa casa, stesso punto, altre immagini ---------- */
 const other = k => k === 'k' ? 'f' : 'k', worn = k => { $('real').setAttribute('aria-pressed', k === 'f'); $('kaw').setAttribute('aria-pressed', k === 'k'); }; let look = null; // l'ultimo stile chiesto
 async function style(k) {
-  look = k; worn(k); if (S.tr) { S.wantStyle = k; return; } if (S.style === k) return;
+  look = k; worn(k); if (k === 'f' && C.on) casetta(false); if (S.tr) { S.wantStyle = k; return; } if (S.style === k) return;
   const key = keyOf(S.node, S.mode, S.age, k); try { await loadLo(key); } catch (e) { if (look === k) worn(S.style); return; }
   if (look === k && !S.tr) { wantHD(key); await sharp(key, 1200); }   // si aspetta un attimo l'immagine nitida, poi la dissolvenza
   if (look !== k || S.style === k) return; if (S.tr) { S.wantStyle = k; return; } if (!has(keyOf(S.node, S.mode, S.age, k))) return style(k);
-  const from = keyOf(S.node); S.style = k; S.fade = { from, t: 0 }; dress(); roomInfo(NODES[S.node][2]); if (T.on) tourText(); onRest();
+  const from = keyOf(S.node); S.style = k; S.fade = { from, t: 0 }; dress(); roomInfo(C.on ? C.r : NODES[S.node][2]); if (T.on) tourText(); onRest();
   try { localStorage.setItem('casa-stile', k); } catch (e) { } wake();
   setTimeout(() => { const pin = pinned(), twin = keyOf(S.node, S.mode, S.age, other(S.style)); for (const q in lo) if (has(q) && q.endsWith('~') !== (S.style === 'k') && q !== twin && !pin.has(q)) { gl.deleteTexture(lo[q].tex); delete lo[q]; } }, 2500); // le miniature dell'altro stile non servono piu'
 }
@@ -528,7 +528,7 @@ function dress() {                  // pianta, colori dei comandi ed etichette s
 }
 const ag = $('age'); let agp = null; // null, oppure la posizione del dito sul cursore (0-2)
 function ageUI() {
-  const on = !T.on && NODES[S.tr ? S.tr.b : S.node][2] === 'neonata'; ag.classList.toggle('off', !on); ag.tabIndex = on ? 0 : -1;
+  const on = !T.on && (C.on ? C.r : NODES[S.tr ? S.tr.b : S.node][2]) === 'neonata'; ag.classList.toggle('off', !on); ag.tabIndex = on ? 0 : -1;
   const i = AGES.indexOf(goal); ag.style.setProperty('--i', agp ?? i); ag.setAttribute('aria-valuenow', goal); ag.setAttribute('aria-valuetext', goal ? goal + ' anni' : 'neonata'); [...ag.children].slice(1).forEach((c, k) => c.classList.toggle('on', k === Math.round(agp ?? i)));
 }
 const agAt = e => { const b = ag.getBoundingClientRect(); return clamp((e.clientX - b.left - 4) / (b.width - 8) * 3 - .5, 0, 2); };
@@ -540,9 +540,9 @@ ag.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, Arr
 
 /* ---------- la visita guidata ---------- */
 const TOUR = [
-  { n: 'sa1', y: [298, 215], p: -9, s: 9, r: 'Salotto', t: 'Boiserie a listelli dietro la TV, balcone in fondo e un divano in bouclé su base di rovere.', k: 'Tutto più tondo e color pastello: listelli biscotto, tappeto a quadretti e il balcone sui tetti.' },
+  { n: 'sa1', y: [298, 215], p: -9, s: 9, r: 'Salotto', t: 'Boiserie a listelli dietro la TV, balcone in fondo e un divano in bouclé su base di rovere.', k: 'Tutto più tondo e colorato: divano rosa, tappeto scozzese, tende a quadretti e il balcone sui tetti.' },
   { n: 'sa2', y: [152, 78], p: -9, s: 8, r: 'Salotto', t: 'La poltrona è un orsetto. Sul divano abitano un onigiri e un capibara con lo yuzu in testa.' },
-  { n: 'cu2', y: [98, 18], p: -9, s: 9, r: 'Cucina', t: 'Fronti neri e colonne in rovere. Le tazze hanno le orecchie da gatto e i mochi in tavola sorridono.', k: 'Fronti rosa confetto e piastrelle a quadretti. Le tazze hanno le orecchie da gatto e i mochi in tavola sorridono.' },
+  { n: 'cu2', y: [98, 18], p: -9, s: 9, r: 'Cucina', t: 'Fronti neri e colonne in rovere. Le tazze hanno le orecchie da gatto e i mochi in tavola sorridono.', k: 'Fronti corallo, piastrelle rosa e cuscini a margherita. Le tazze hanno le orecchie da gatto e i mochi in tavola sorridono.' },
   { n: 'ba1', y: [82, 2], p: -4, s: 7, r: 'Bagno', t: 'Doccia in mosaico con un cuore a pixel. Lo specchio retroilluminato ha le orecchie.' },
   { n: 'ca2', y: [84, 14], p: -9, s: 8, r: 'Camera', t: 'Letto basso, testata a listelli e fasi lunari. Un axolotl e un gatto dormono fra i cuscini.' },
   { n: 'st1', y: [228, 146], p: -9, s: 8, r: 'Studio', t: 'Il lato gaming: tre schermi, sedia con le orecchie e la libreria dei giochi.' },
@@ -589,7 +589,7 @@ async function awake(on) { try { if (on && !T.lock && navigator.wakeLock) { cons
 function tourUI() {
   document.body.classList.toggle('touring', T.on); const b = $('tp'); b.setAttribute('aria-label', T.play ? 'Pausa' : 'Riprendi il tour'); b.classList.toggle('play', !T.play); ageUI(); awake(T.play);
 }
-function tourStart(i = 0) { hideHint(); DRIFT.on = false; if ($('plan').classList.contains('on')) plan(false); T.on = T.play = true; T.i = i; T.t = 0; tb = ''; tourGo(); tourUI(); address(); if (typed) $('tp').focus({ preventScroll: true }); }
+function tourStart(i = 0) { casetta(false); hideHint(); DRIFT.on = false; if ($('plan').classList.contains('on')) plan(false); T.on = T.play = true; T.i = i; T.t = 0; tb = ''; tourGo(); tourUI(); address(); if (typed) $('tp').focus({ preventScroll: true }); }
 function tourPause() { if (!T.play) return; T.play = false; if (S.tr) { S.queue = []; S.end = null; } else turn = null; tourUI(); wake(); }
 function tourPlay() { if (T.play) return; T.play = true; tourGo(true); tourUI(); }
 function tourMove(d) { if (d < 0 && (T.t > 2.5 || T.i === 0)) d = 0; if (T.i + d >= TOUR.length) { tourStop(); return; } T.i += d; T.t = 0; T.play = true; tourGo(true); tourUI(); }
@@ -610,7 +610,56 @@ for (const r in ROOMS) {
 }
 function visit(r) { tourStop(); walkTo(ROOMS[r].at, yawOf(r)); }
 for (const e of [$('me1'), $('me2')]) e.innerHTML = '<svg viewBox="-28 -28 56 56"><path d="M0 0-14-24A28 28 0 0 1 14-24Z" opacity=".45"/><circle r="6" stroke="#fff" stroke-width="2.4"/></svg>';
-addEventListener('hashchange', () => { if (/-kawaii$/.test(location.hash)) style('k'); if (/^#tour(-kawaii)?$/.test(location.hash)) { if (!T.on) tourStart(); return; } const h = parse(location.hash); if (h && h.r + (h.a ? '-' + h.a : '') !== shown) { if (h.a !== null) grow(h.a); if (NODES[S.node][2] !== h.r) visit(h.r); } });
+addEventListener('hashchange', () => { if (/-kawaii$|-casetta$/.test(location.hash)) style('k'); { const h = /-casetta$/.test(location.hash) && parse(location.hash); if (h) { if (h.a !== null) grow(h.a); casetta(true, h.r); return; } } if (/^#tour(-kawaii)?$/.test(location.hash)) { if (!T.on) tourStart(); return; } const h = parse(location.hash); if (h && h.r + (h.a ? '-' + h.a : '') !== shown) { if (h.a !== null) grow(h.a); if (NODES[S.node][2] !== h.r) visit(h.r); } });
+
+/* ---------- la casetta: la stanza vista da fuori, come in un videogioco (solo kawaii) ---------- */
+const VIE = ['salotto', 'cucina', 'camera', 'neonata', 'studio', 'corridoio', 'bagno', 'attesa', 'sedute', 'wc']; // giro delle stanze
+const LATO = { salotto: 2, neo6: 3 }; // da che lato si comincia (0 se non c'e'); ogni casetta ne ha quattro
+const C = { on: false, r: null, l: 0, z: 1, x: 0, y: 0, su: 0, key: '', p: new Map(), d: 0, m: 0, t: 0 };
+const casa_ = r => r === 'neonata' && goal ? 'neo' + goal : r, foto = (r, l, m) => `c/${m}-${casa_(r)}${(l + 4) % 4}.webp`, cs = $('cst'), ci = [...cs.children], luce = () => sun || S.mode;
+const posa = () => { const q = C.q * (C.z - 1) / 2 + C.q * .12 * (C.z > 1.01); C.x = clamp(C.x, -q, q); C.y = clamp(C.y, -q, q); cs.style.transform = `translate3d(${C.x.toFixed(1)}px,${C.y.toFixed(1)}px,0) scale(${C.z.toFixed(3)})`; };
+function misura() { const w = innerWidth, h = innerHeight, basso = h < 480; C.q = Math.min(w, h - (basso ? 0 : w < 700 ? 150 : 100)); cs.style.setProperty('--lato', C.q + 'px'); cs.style.marginTop = (basso ? -C.q / 2 : -C.q / 2 - 10) + 'px'; posa(); }
+async function mostra() {             // si aspetta l'immagine pronta, poi la dissolvenza
+  const m = luce(), src = foto(C.r, C.l, m); $('cas').classList.toggle('sera', m === 'e'); $('cas').classList.toggle('bimba', C.r === 'neonata'); if (C.key === src) return; C.key = src; const i = 1 - C.su, im = ci[i]; im.classList.remove('su'); im.src = src; $('cas').setAttribute('aria-busy', true);
+  try { await im.decode(); } catch (e) { if (C.key === src) { C.key = ''; $('cas').removeAttribute('aria-busy'); } return; }
+  if (C.key !== src) return; $('cas').removeAttribute('aria-busy'); C.su = i; im.style.zIndex = 1; ci[1 - i].style.zIndex = 0; im.classList.add('su'); im.alt = `${nameOf(C.r)} vista da fuori, come una casetta`; ci[1 - i].alt = '';
+  clearTimeout(C.w); C.w = setTimeout(() => { if (C.su === i) ci[1 - i].classList.remove('su'); }, 300);
+  const v = VIE[(VIE.indexOf(C.r) + 1) % VIE.length]; clearTimeout(C.pre); C.pre = setTimeout(() => { if (C.on) { C.cache = [foto(C.r, C.l + 1, m), foto(C.r, C.l - 1, m), foto(C.r, C.l, m === 'd' ? 'e' : 'd'), foto(v, lato0(v), m)].map(u => { const q = new Image(); q.src = u; return q; }); loadLo(keyOf(ROOMS[C.r].at)).catch(() => { }); } }, 350);
+}
+const lato0 = r => LATO[casa_(r)] || 0;
+function stanza(r) { C.r = r; C.l = lato0(r); C.z = 1; C.x = C.y = 0; posa(); roomInfo(r); ageUI(); address(); mostra(); }
+function casetta(on, r) {
+  if (on === C.on) { if (on && r && r !== C.r) stanza(r); return; } if (on && S.style !== 'k' && look !== 'k') return;
+  C.on = on; document.body.classList.toggle('casing', on); $('iso').setAttribute('aria-pressed', on);
+  if (on) { if (T.on) { C.on = false; tourStop(); C.on = true; } hideHint(); DRIFT.on = false; S.queue = []; misura(); stanza(r || NODES[S.tr ? S.tr.b : S.node][2]); } else { C.key = ''; ci.forEach(i => i.classList.remove('su')); roomInfo(NODES[S.node][2]); ageUI(); address(); size(); }
+}
+function gira(d) { C.l = (C.l + d + 4) % 4; C.z = 1; C.x = C.y = 0; posa(); scoperto(); mostra(); }
+function scoperto() { $('ch').classList.add('off'); try { localStorage.setItem('casa-giro', '1'); } catch (e) { } }
+function passa(d) { stanza(VIE[(VIE.indexOf(C.r) + d + VIE.length) % VIE.length]); }
+async function entra() {              // dentro la stanza, senza attraversare la casa
+  const r = C.r, n = ROOMS[r].at; try { await loadLo(keyOf(n)); } catch (e) { return; } if (!C.on || C.r !== r || !has(keyOf(n))) return;
+  S.tr = null; S.queue = []; S.end = null; S.v = S.vy = S.vp = 0; S.fade = null; turn = null; S.node = n; S.pos = NODES[n].slice(0, 2); S.yaw = yawOf(r); S.pitch = -7; S.zoom = 1; arrive(); onRest(); casetta(false); wake();
+}
+function casKey(e) { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, f = { ArrowLeft: () => passa(-1), ArrowRight: () => passa(1), ArrowUp: () => gira(1), ArrowDown: () => gira(-1), r: () => gira(1), Enter: entra, Escape: () => casetta(false), c: () => casetta(false) }[k]; if (k === 'l' || k === 'k') return false; if (f) { e.preventDefault(); f(); } return true; }
+function ingrandisci(k, x, y) { const z = clamp(C.z * k, 1, 4), q = z / C.z, a = x - innerWidth / 2, b = y - innerHeight / 2; C.x = a - (a - C.x) * q; C.y = b - (b - C.y) * q; C.z = z; if (z === 1) C.x = C.y = 0; posa(); }
+{
+  const el = $('cas'), due = () => { const [a, b] = [...C.p.values()]; return [Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; try { el.setPointerCapture(e.pointerId); } catch (x) { } C.p.set(e.pointerId, [e.clientX, e.clientY]); if (C.p.size === 1) { C.d = C.m = 0; C.solo = true; } else { C.solo = false; C.due = due(); } });
+  el.addEventListener('pointermove', e => {
+    const p = C.p.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; C.m += Math.abs(dx) + Math.abs(dy);
+    if (C.p.size > 1) { const n = due(), o = C.due; C.x += n[1] - o[1]; C.y += n[2] - o[2]; ingrandisci(n[0] / o[0], n[1], n[2]); C.due = n; scoperto(); return; }
+    if (C.z > 1.01) { C.x += dx; C.y += dy; posa(); } else if (C.solo) { C.d += dx; cs.style.transform = `translate3d(${(C.d * .25).toFixed(1)}px,0,0)`; }
+  });
+  const fine = e => {
+    if (!C.p.delete(e.pointerId) || C.p.size) { if (C.p.size === 1) C.solo = false; return; }
+    if (C.solo && C.z <= 1.01 && Math.abs(C.d) > 44 && e.type === 'pointerup') { gira(C.d < 0 ? 1 : -1); return; } posa();
+    if (C.solo && C.m < 8 && e.type === 'pointerup') { if (e.timeStamp - C.t < 330) { C.t = 0; ingrandisci(C.z > 1.3 ? 1 / C.z : 2.3, e.clientX, e.clientY); } else C.t = e.timeStamp; }
+  };
+  el.addEventListener('pointerup', fine); el.addEventListener('pointercancel', fine);
+  el.addEventListener('wheel', e => { e.preventDefault(); ingrandisci(Math.exp(-e.deltaY * .0016), e.clientX, e.clientY); }, { passive: false });
+  addEventListener('resize', () => { if (C.on) misura(); }); try { if (localStorage.getItem('casa-giro')) $('ch').classList.add('off'); } catch (e) { }
+  $('iso').onclick = () => casetta(!C.on); $('cpr').onclick = () => passa(-1); $('cne').onclick = () => passa(1); $('cgi').onclick = () => gira(1); $('cin').onclick = entra;
+}
 
 /* ---------- avvio ---------- */
 const fonts = new Set(); function font(f) { if (!inked || fonts.has(f)) return; fonts.add(f); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${f}&display=swap`; document.head.append(l); }
@@ -618,17 +667,17 @@ let inked = false; // i caratteri arrivano dopo la prima immagine
 async function start() {
   gl = cv.getContext('webgl2', { alpha: false, antialias: true, depth: true, powerPreference: 'high-performance' });
   if (!gl) { $('err').style.display = 'grid'; return; }
-  try { if (localStorage.getItem('casa-hint')) { hinted = true; $('hint').classList.add('off'); } if (localStorage.getItem('casa-luce') === 'e') { S.mode = 'e'; $('day').setAttribute('aria-pressed', false); $('eve').setAttribute('aria-pressed', true); } if (localStorage.getItem('casa-stile') === 'k') S.style = 'k'; } catch (e) { } if (/-kawaii$/.test(location.hash)) S.style = 'k'; worn(S.style);
+  try { if (localStorage.getItem('casa-hint')) { hinted = true; $('hint').classList.add('off'); } if (localStorage.getItem('casa-luce') === 'e') { S.mode = 'e'; $('day').setAttribute('aria-pressed', false); $('eve').setAttribute('aria-pressed', true); } if (localStorage.getItem('casa-stile') === 'k') S.style = 'k'; } catch (e) { } if (/-kawaii$|-casetta$/.test(location.hash)) S.style = 'k'; worn(S.style); const fuori = /-casetta$/.test(location.hash);
   const auto = /^#tour(-kawaii)?$/.test(location.hash), h = parse(location.hash) || { r: START }; S.age = goal = h.a || 0; S.node = ROOMS[h.r].at; S.yaw = yawOf(h.r); if (auto) { S.node = TOUR[0].n; S.yaw = TOUR[0].y[0]; S.pitch = TOUR[0].p; } S.pos = NODES[S.node].slice(0, 2);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; });
   cv.addEventListener('webglcontextrestored', () => { POOL = 2; resScale = Math.min(resScale, .8); S.tr = null; S.queue = []; S.pos = NODES[S.node].slice(0, 2); setupGL(); size(); arrive(); onRest(); });
-  setupGL(); new ResizeObserver(size).observe(cv); size(); dress(); arrive();
+  setupGL(); new ResizeObserver(size).observe(cv); size(); dress(); arrive(); if (fuori && parse(location.hash)) casetta(true, h.r);
   const first = loadLo(keyOf(S.node)); wantHD(keyOf(S.node));
   try { await first; } catch (e) { } inked = true; font('Zen+Kaku+Gothic+New:wght@400;500;700'); dress(); wake(); onRest(); if (auto && !T.on) tourStart();
   loadGeo().catch(() => setTimeout(() => loadGeo().catch(() => { }), 3000));
   for (const n of Object.keys(NODES)) { try { await loadLo(keyOf(n)); } catch (e) { } }
 }
 window.casa = { S, wake, near: n => { const e = NEXT[n][0]; return { to: e.to, yaw: bearing(n, e) }; }, N: NODES, hd: n => { loadLo(keyOf(n)); wantHD(keyOf(n), false); }, reset: () => { S.tr = null; S.queue = []; arrive(); onRest(); wake(); },
-  pose: (b, u) => { const a = S.tr ? S.tr.a : S.node, c = NEXT[a].find(e => e.to === b).c; S.tr = { a, b, c, s: c.len * u }; S.pos = along(c, c.len * u); S.rings = 0; frozen = true; draw(); marker(); }, visit, walkTo, light, grow, style, key: keyOf, T, TOUR, tour: tourStart, tourMove, slots: () => slots, ready: () => ({ geo: !!geo, depth: Object.values(depth).filter(d => d.k > 5).length, lo: Object.values(lo).filter(l => l.tex).length, hd: slots.map(s => [s.key, s.up.join('')]) }) };
+  pose: (b, u) => { const a = S.tr ? S.tr.a : S.node, c = NEXT[a].find(e => e.to === b).c; S.tr = { a, b, c, s: c.len * u }; S.pos = along(c, c.len * u); S.rings = 0; frozen = true; draw(); marker(); }, visit, walkTo, light, grow, style, key: keyOf, C, casetta, gira, passa, entra, T, TOUR, tour: tourStart, tourMove, slots: () => slots, ready: () => ({ geo: !!geo, depth: Object.values(depth).filter(d => d.k > 5).length, lo: Object.values(lo).filter(l => l.tex).length, hd: slots.map(s => [s.key, s.up.join('')]) }) };
 start();
 }

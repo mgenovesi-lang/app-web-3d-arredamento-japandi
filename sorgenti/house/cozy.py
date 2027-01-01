@@ -51,10 +51,18 @@ def pianta_cascata(pick=None,skip=None):
     with at(s_=2.1): edera(.10,5,CRE,4)
 def ficus(h=1.5):
     """pianta alta: tronco e foglie grandi e tonde (senza vaso, terra a z=0)"""
-    tr=K('#b98562'); m=[K('#7fb57c'),K('#94c68d'),K('#a9d39c')]; rr=random.Random(6); T=[(0,0,-.02),(.02,.01,h*.25),(-.02,0,h*.52),(.01,.01,h*.80)]; tube(T,.022,tr,seg=12,smooth_curve=True); n=34
-    for i in range(n):
-        q=i/(n-1); a=2.4*i; z=h*(.30+.66*q); d=(.10+.20*math.sin(math.pi*min(1,q*.85+.18))); px,py=d*math.cos(a),d*math.sin(a); tube([(0,0,z-.10),(px*.55,py*.55,z-.02),(px,py,z)],.0062,tr,seg=7,smooth_curve=True)
-        with at(px,py,z,math.degrees(a)-90,rx=-18+38*q+rr.uniform(-8,8)): pal(0,.085,0,.066,.105,.015,m[i%3],seg=20); tube([(0,-.01,.008),(0,.085,.0155),(0,.165,.007)],.0034,K('#c5e3b4'),seg=6,smooth_curve=True)
+    tr=K('#b98562'); m=[K('#76ad74'),K('#8cc287'),K('#a4d198')]; v=K('#c5e3b4'); rr=random.Random(6); up=Vector((0,0,1)); F=[]
+    for i,(a,r,k) in enumerate(((20,.05,1.),(150,.20,.84),(262,.19,.72),(65,.22,.62),(330,.17,.52))):   # cinque fusti che si aprono a ventaglio
+        a=math.radians(a); c,q=math.cos(a),math.sin(a); G=lambda t: Vector((r*c*t**1.5,r*q*t**1.5,h*k*t)); tube([tuple(G(t)) for t in (0,.25,.5,.75,.97)],.0135 if i else .018,tr,seg=10,smooth_curve=True)
+        n=10 if i<2 else 8
+        for l in range(n):
+            t=.34+.66*l/(n-1); b=a+2.4*l+.7; su=.55+.9*max(0,t-.62); F.append((G(t),Vector((math.cos(b),math.sin(b),su)).normalized(),(1.05-.30*t)*rr.uniform(.88,1.12),m[(l+i)%3],l==n-1))
+        F.append((G(1.),Vector((.15*c,.15*q,1)),.62,m[2],True))
+    for p,d,k,mt,cima in F:   # foglia larga e tonda: parte dal fusto, si apre e ricade un poco, la pagina guarda fuori e in alto
+        g=p+d*(.05 if cima else .12)*k; tube([tuple(p),tuple(p+(g-p)*.5+up*.012),tuple(g)],.0052,tr,seg=6,smooth_curve=True); y=(d+up*(.10 if cima else -.12)).normalized(); x=y.cross(up); x=x.normalized() if x.length>.05 else Vector((1,0,0)); z=x.cross(y)
+        L=.195*k; M=Matrix(((x.x,y.x,z.x,g.x),(x.y,y.y,z.y,g.y),(x.z,y.z,z.z,g.z),(0,0,0,1))); STACK.append(STACK[-1]@M)
+        try: pal(0,L*.92,0,L*.70,L,.019,mt,seg=20); tube([(0,-.004,.006),(0,L*.9,.0205),(0,L*1.72,.011)],.0042,v,seg=6,smooth_curve=True)
+        finally: STACK.pop()
 @cozy('wicker_basket_01')
 def cesto(pick=None,skip=None): cestone(.165,.120,.110,BUR if dado(2,pick) else ROSA)
 @cozy('wicker_basket_02')

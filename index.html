@@ -28,6 +28,22 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #style{top:calc(72px + var(--t));right:calc(12px + var(--r));width:102px;display:grid;padding:4px;gap:2px}
 #style button{height:44px;border-radius:var(--rin);display:grid;place-items:center;font-size:15px;font-weight:500;color:var(--dim)}
 #style button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+#iso{top:calc(178px + var(--t));right:calc(12px + var(--r));width:102px;height:48px;display:none;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500}
+.kw #iso{display:flex}.kw .touring #iso{display:none}
+#iso[aria-pressed=true]{background:var(--accent);color:var(--act)}
+#cas{--z:1;position:fixed;inset:0;display:none;overflow:hidden;background:var(--cb);touch-action:none;cursor:grab;transition:background .3s;--cb:#ecd9c0}
+#cas.sera{--cb:#6f5039}
+.casing #cas{display:block}.casing #go,.casing #walk,.casing #map,.casing #tags,.casing #hint,.casing #bar{display:none}
+#cst{position:absolute;left:50%;top:50%;width:var(--lato);height:var(--lato);margin:calc(var(--lato)/-2) 0 0 calc(var(--lato)/-2);will-change:transform}
+#cst img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .28s;pointer-events:none;-webkit-user-drag:none}
+#cst img.su{opacity:1}
+#cb{position:absolute;left:calc(16px + var(--l));right:calc(16px + var(--r));bottom:calc(16px + var(--b));max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+#cb button{background:var(--ink);height:56px;min-width:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:700}
+#cb #cin{background:var(--accent);color:var(--act);padding:0 24px 1px}
+#cb button:active{background:var(--btn)}#cb #cin:active{filter:brightness(.93)}
+#ch{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(88px + var(--b));font-size:15px;width:max-content;max-width:calc(100vw - 32px);color:#6b4452;transition:opacity .4s;pointer-events:none}
+.bimba #ch{bottom:calc(150px + var(--b))}.sera #ch{color:#fff0dc}#ch.off{opacity:0}
+.casing #age{left:50%;bottom:calc(88px + var(--b));width:min(270px,calc(100vw - 32px))}
 #light button{width:46px;height:44px;border-radius:var(--rin);display:grid;place-items:center;color:var(--dim)}
 #light button[aria-pressed=true]{background:var(--on);color:var(--onink)}
 svg{display:block}
@@ -92,11 +108,16 @@ svg{display:block}
 @media(min-width:800px){#map{width:124px}#hint{bottom:calc(90px + var(--b))}#age{width:270px}.touring #map{display:block}}
 @media(max-width:359px){#age small{display:none}}
 @media(max-width:380px){#big button span{font-size:12.5px;padding:2px 7px 3px}}
-@media(max-height:480px){#map{width:62px}#hint{max-width:calc(100vw - 240px)}#tour{max-width:560px;padding:9px 12px 5px}#tour p{min-height:0;font-size:14px}#ts{margin-bottom:6px}#hint{bottom:calc(90px + var(--b))}#plan footer p{display:none}#big button span{font-size:13px;padding:1px 6px 2px}}
+@media(max-height:480px){#iso{top:calc(72px + var(--t));right:calc(122px + var(--r))}#ch{display:none}.casing #age{left:auto;right:calc(16px + var(--r));transform:none}#cb{max-width:168px;margin:0;flex-wrap:wrap;gap:10px;justify-content:flex-start}#cb #cin{order:-1;padding:0 20px 1px}#cb #cgi{order:-1}#map{width:62px}#hint{max-width:calc(100vw - 240px)}#tour{max-width:560px;padding:9px 12px 5px}#tour p{min-height:0;font-size:14px}#ts{margin-bottom:6px}#hint{bottom:calc(90px + var(--b))}#plan footer p{display:none}#big button span{font-size:13px;padding:1px 6px 2px}}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="Vista 3D della casa. Frecce sinistra e destra per girarti, su e giù per camminare."></canvas>
+<section id="cas" aria-label="Casetta: la stanza vista da fuori"><div id="cst"><img alt=""><img alt=""></div><div id="ch">Scorri per girarla, pizzica per ingrandire</div>
+<div id="cb"><button id="cpr" aria-label="Stanza precedente"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 12l6.5 7"/></svg></button>
+<button id="cgi" aria-label="Gira la casetta" title="Gira la casetta"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.8v4.4h-4.4"/></svg></button>
+<button id="cin">Entra</button>
+<button id="cne" aria-label="Stanza successiva"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5 16 12l-6.5 7"/></svg></button></div></section>
 <div id="bar"></div>
 <div id="tags"></div>
 <button class="ui" id="room" aria-expanded="false"><h1 id="rn">Salotto</h1><p id="rm">13,4 m²</p><div class="more" id="rd"></div></button>
@@ -105,6 +126,7 @@ svg{display:block}
 <button id="eve" aria-pressed="false" aria-label="Sera" title="Sera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>
 </div>
 <div class="ui" id="style" role="group" aria-label="Stile delle immagini"><button id="real" aria-pressed="true">Realistica</button><button id="kaw" aria-pressed="false">Kawaii</button></div>
+<button class="ui" id="iso" hidden aria-pressed="false" aria-label="Casetta: guarda la stanza da fuori">Casetta</button>
 <button class="ui" id="map" aria-label="Apri la pianta della casa"><span class="pl"><img class="all" src="plan.webp" alt="" width="640" height="1101"><img class="grow" alt="" hidden><span class="me" id="me1"></span></span></button>
 <button class="ui" id="walk" aria-label="Tieni premuto per camminare in avanti" title="Tieni premuto per camminare"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 <button class="ui" id="go" aria-label="Avvia il tour automatico della casa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6Z"/></svg><span>Tour</span></button>
