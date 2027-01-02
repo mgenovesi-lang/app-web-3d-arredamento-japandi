@@ -1,6 +1,16 @@
 {
  "visto": "2027-01-02",
- "novita": [],
+ "novita": [
+  {
+   "d": "2027-01-02",
+   "r": "studio",
+   "i": "sedia",
+   "m": "Sedia da gaming",
+   "via": "Poltrona da scrivania Magnus",
+   "ora": "Poltrona da ufficio girevole Aracne",
+   "t": "finito"
+  }
+ ],
  "scelte": {
   "salotto-divano": {
    "k": "divano",
@@ -1027,23 +1037,21 @@
    "p": [
     "d-SLE-UV",
     "d-MN-SVV",
-    "b-723710",
     "o-51890",
-    "m-6OAH"
+    "m-6OAH",
+    "d-AR-PGC"
    ],
    "quanti": {
     "d-SLE-UV": 1,
     "d-MN-SVV": 1
    },
    "ris": [
-    "d-AR-PGC",
     "i-50556431",
     "b-711471"
    ],
    "ordine": [
     "d-SLE-UV",
     "d-MN-SVV",
-    "b-723710",
     "o-51890",
     "m-6OAH",
     "d-AR-PGC",
@@ -1106,7 +1114,6 @@
     "d-NFA-UE": 1
    },
    "ris": [
-    "b-723710",
     "b-711471",
     "b-814439"
    ],
@@ -1116,7 +1123,6 @@
     "m-6OAH",
     "d-AR-PGC",
     "i-50556431",
-    "b-723710",
     "b-711471",
     "b-814439"
    ]
@@ -6741,23 +6747,6 @@
     null
    ],
    "b": 94
-  },
-  "b-723710": {
-   "s": "b",
-   "c": "723710",
-   "u": "https://www.beliani.it/poltrona-da-scrivania-magnus-lino-beige-chiaro-723605.html",
-   "p": 179.99,
-   "v": "2027-01-02",
-   "n": "Poltrona da scrivania Magnus",
-   "m": "70 × 70 × 116",
-   "a": "Lino, beige",
-   "d": [
-    70.0,
-    70.0,
-    116.0
-   ],
-   "f": "https://pictureserver.net/pic_storage/pic/28/2b/undef_src_sa_picid_1063025_x_1000_type_whitesh_image.webp?ver=22",
-   "b": 179.99
   },
   "o-51890": {
    "s": "o",
